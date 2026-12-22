@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>অনলাইন রেজিস্ট্রেশন ফর্ম — ঢাকা টিম</title>
+  <title>অনলাইন রেজিস্ট্রেশন ফর্ম — ঢাকা টিম ২০২৬</title>
 
   <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,7 +47,6 @@
       from { opacity: 0; transform: scale(0.95) translateY(10px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    /* Smooth FAQ accordion */
     .faq-content {
       display: grid;
       grid-template-rows: 0fr;
@@ -59,14 +58,9 @@
     .faq-item[data-open="true"] .faq-icon {
       transform: rotate(180deg);
     }
-    /* Print Styling for Digital Receipt */
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #receiptPrintArea, #receiptPrintArea * {
-        visibility: visible;
-      }
+      body * { visibility: hidden; }
+      #receiptPrintArea, #receiptPrintArea * { visibility: visible; }
       #receiptPrintArea {
         position: fixed;
         left: 0;
@@ -75,9 +69,7 @@
         box-shadow: none !important;
         border: 1px solid #cbd5e1 !important;
       }
-      .no-print {
-        display: none !important;
-      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
@@ -92,8 +84,7 @@
       <div class="absolute -left-6 -bottom-6 w-20 h-20 rounded-full bg-white/5 pointer-events-none"></div>
 
       <div class="relative z-10 flex items-center justify-between gap-2 mb-3">
-        <!-- Live Status Badge -->
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/10 border border-white/20 text-emerald-100 px-2.5 py-1 rounded-full backdrop-blur-xs">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/10 border border-white/20 text-emerald-100 px-2.5 py-1 rounded-full">
           <span class="relative flex h-2 w-2">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
@@ -112,7 +103,7 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-bold leading-tight tracking-wide">অনলাইন রেজিস্ট্রেশন ফর্ম</h1>
+          <h1 id="uiTitle" title="৫ বার ট্যাপ করলে অ্যাডমিন লগইন" class="text-lg font-bold leading-tight tracking-wide cursor-pointer select-none">অনলাইন রেজিস্ট্রেশন ফর্ম</h1>
           <p class="text-xs text-emerald-100/85 mt-0.5">সহজ, নিরাপদ ও দ্রুত টিম জয়েনিং প্রক্রিয়া</p>
         </div>
       </div>
@@ -145,25 +136,25 @@
       </div>
     </header>
 
-    <!-- TRUST BANNER (No office address anywhere) -->
+    <!-- TRUST BANNER -->
     <section class="bg-creamLight border-b border-softGold/25 px-4 sm:px-5 py-3">
       <div class="grid grid-cols-3 gap-2">
-        <div class="bg-white rounded-xl border border-softGold/25 px-2 py-2 text-center shadow-xs">
+        <div class="bg-white rounded-xl border border-softGold/25 px-2 py-2 text-center">
           <span class="block text-[10px] font-bold text-forest">বিশ্বস্ত প্রতিষ্ঠান</span>
           <span class="block text-[9px] text-slate-500 mt-0.5">নিরাপদ পরিবেশ</span>
         </div>
-        <div class="bg-white rounded-xl border border-softGold/25 px-2 py-2 text-center shadow-xs">
+        <div class="bg-white rounded-xl border border-softGold/25 px-2 py-2 text-center">
           <span class="block text-[10px] font-bold text-forest">দীর্ঘদিনের অভিজ্ঞতা</span>
           <span class="block text-[9px] text-slate-500 mt-0.5">সুনামের সাথে</span>
         </div>
-        <div class="bg-white rounded-xl border border-softGold/25 px-2 py-2 text-center shadow-xs">
+        <div class="bg-white rounded-xl border border-softGold/25 px-2 py-2 text-center">
           <span class="block text-[10px] font-bold text-forest">১০০% স্বচ্ছতা</span>
           <span class="block text-[9px] text-slate-500 mt-0.5">সময়মতো পেমেন্ট</span>
         </div>
       </div>
     </section>
 
-    <!-- HOW TO JOIN: 3 SIMPLE STEPS -->
+    <!-- HOW TO JOIN -->
     <section class="bg-white border-b border-softGold/20 px-4 sm:px-5 py-3">
       <p class="text-[11px] font-bold text-forest mb-2 text-center">কীভাবে জয়েন করবেন (৩টি সহজ ধাপ)</p>
       <div class="grid grid-cols-3 gap-2 text-center">
@@ -188,7 +179,7 @@
     <!-- ==================== REGISTRATION FORM BODY ==================== -->
     <form id="registrationForm" novalidate class="p-4 sm:p-5 space-y-5">
 
-      <!-- STEP 1: ব্যক্তিগত তথ্য -->
+      <!-- STEP 1 -->
       <section class="space-y-3">
         <div class="flex items-center gap-2 border-b border-slate-100 pb-1.5">
           <span class="w-5 h-5 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center">১</span>
@@ -196,61 +187,42 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <!-- আপনার নাম -->
           <div>
             <label for="fullName" class="block text-xs font-semibold text-slate-700 mb-1">
               আপনার নাম <span class="text-red-500">*</span>
             </label>
-            <input
-              type="text"
-              id="fullName"
-              placeholder="পূর্ণ নাম লিখুন"
-              class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition"
-            />
+            <input type="text" id="fullName" placeholder="পূর্ণ নাম লিখুন"
+              class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition" />
             <p id="err-fullName" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
           </div>
 
-          <!-- মোবাইল নম্বর -->
           <div>
             <label for="phoneNumber" class="block text-xs font-semibold text-slate-700 mb-1">
               মোবাইল নম্বর <span class="text-red-500">*</span>
             </label>
-            <input
-              type="tel"
-              id="phoneNumber"
-              placeholder="01XXXXXXXXX"
-              class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition"
-            />
+            <input type="tel" id="phoneNumber" placeholder="01XXXXXXXXX"
+              class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition" />
             <p id="err-phoneNumber" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
           </div>
         </div>
 
-        <!-- বয়স ও বর্তমান পেশা -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="col-span-1">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
             <label for="ageInput" class="block text-xs font-semibold text-slate-700 mb-1">
               বয়স <span class="text-red-500">*</span>
             </label>
-            <input
-              type="number"
-              id="ageInput"
-              min="18"
-              max="60"
-              placeholder="যেমন: ২২"
-              class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition"
-            />
+            <input type="number" id="ageInput" min="18" max="60" placeholder="যেমন: ২২"
+              class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition" />
             <p id="err-ageInput" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
           </div>
 
-          <div class="col-span-2">
+          <div>
             <label for="professionSelect" class="block text-xs font-semibold text-slate-700 mb-1">
               বর্তমান পেশা <span class="text-red-500">*</span>
             </label>
-            <select
-              id="professionSelect"
-              class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition"
-            >
-              <option value="স্টুডেন্ট">স্টুডেন্ট (ছাত্র/ছাত্রী)</option>
+            <select id="professionSelect"
+              class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition">
+              <option value="স্টুডেন্ট (ছাত্র/ছাত্রী)">স্টুডেন্ট (ছাত্র/ছাত্রী)</option>
               <option value="চাকরিজীবী">চাকরিজীবী</option>
               <option value="গৃহিণী">গৃহিণী</option>
               <option value="অন্যান্য">অন্যান্য</option>
@@ -258,108 +230,70 @@
           </div>
         </div>
 
-        <!-- অভিজ্ঞতার ধরন -->
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1.5">
             অভিজ্ঞতার ধরন <span class="text-red-500">*</span>
           </label>
           <div class="grid grid-cols-2 gap-2 bg-creamLight p-1 rounded-xl border border-softGold/30">
-            <button
-              type="button"
-              id="exp-new"
-              onclick="setExperience('নতুন (কাজ শিখতে চাই)')"
-              class="py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white shadow-xs"
-            >
-              নতুন
-            </button>
-            <button
-              type="button"
-              id="exp-pro"
-              onclick="setExperience('অভিজ্ঞ (আগে কাজ করেছি)')"
-              class="py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest"
-            >
-              অভিজ্ঞ
-            </button>
+            <button type="button" id="exp-new" onclick="setExperience('নতুন (কাজ শিখতে চাই)')"
+              class="py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white">নতুন</button>
+            <button type="button" id="exp-pro" onclick="setExperience('অভিজ্ঞ (আগে কাজ করেছি)')"
+              class="py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest">অভিজ্ঞ</button>
           </div>
         </div>
 
-        <!-- নিজের এরিয়া + Quick Chips -->
         <div>
           <label for="areaInput" class="block text-xs font-semibold text-slate-700 mb-1">
             নিজের এরিয়া (ঢাকার যেকোনো এলাকা) <span class="text-red-500">*</span>
           </label>
-          <input
-            type="text"
-            id="areaInput"
-            placeholder="আপনার এলাকার নাম লিখুন বা নিচ থেকে সিলেক্ট করুন"
-            class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition"
-          />
+          <input type="text" id="areaInput" placeholder="আপনার এলাকার নাম লিখুন বা নিচ থেকে সিলেক্ট করুন"
+            class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition" />
           <div class="flex flex-wrap gap-1.5 mt-2">
-            <button type="button" onclick="selectArea('গুলশান')" class="area-chip text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">গুলশান</button>
-            <button type="button" onclick="selectArea('বনানী')" class="area-chip text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">বনানী</button>
-            <button type="button" onclick="selectArea('উত্তরা')" class="area-chip text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">উত্তরা</button>
-            <button type="button" onclick="selectArea('ধানমন্ডি')" class="area-chip text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">ধানমন্ডি</button>
-            <button type="button" onclick="selectArea('মিরপুর')" class="area-chip text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">মিরপুর</button>
-            <button type="button" onclick="selectArea('বাড্ডা')" class="area-chip text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">বাড্ডা</button>
+            <button type="button" onclick="selectArea('গুলশান')" class="text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">গুলশান</button>
+            <button type="button" onclick="selectArea('বনানী')" class="text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">বনানী</button>
+            <button type="button" onclick="selectArea('উত্তরা')" class="text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">উত্তরা</button>
+            <button type="button" onclick="selectArea('ধানমন্ডি')" class="text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">ধানমন্ডি</button>
+            <button type="button" onclick="selectArea('মিরপুর')" class="text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">মিরপুর</button>
+            <button type="button" onclick="selectArea('বাড্ডা')" class="text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">বাড্ডা</button>
           </div>
           <p id="err-areaInput" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
         </div>
       </section>
 
-      <!-- STEP 2: প্যাকেজ ও কাজের সময় -->
+      <!-- STEP 2 -->
       <section class="space-y-3 pt-1">
         <div class="flex items-center gap-2 border-b border-slate-100 pb-1.5">
           <span class="w-5 h-5 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center">২</span>
           <h2 class="text-sm font-bold text-forest">প্যাকেজ ও কাজের সময়</h2>
         </div>
 
-        <!-- কাজের সময় -->
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1.5">
             কাজের সময় <span class="text-red-500">*</span>
           </label>
           <div class="grid grid-cols-2 gap-2 bg-creamLight p-1 rounded-xl border border-softGold/30">
-            <button
-              type="button"
-              id="shift-day"
-              onclick="setShift('দিন (Day)')"
-              class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white shadow-xs"
-            >
-              <svg class="w-4 h-4 text-softGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
+            <button type="button" id="shift-day" onclick="setShift('দিন (Day)')"
+              class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white">
               দিন (Day)
             </button>
-            <button
-              type="button"
-              id="shift-night"
-              onclick="setShift('রাত (Night)')"
-              class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-              </svg>
+            <button type="button" id="shift-night" onclick="setShift('রাত (Night)')"
+              class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest">
               রাত (Night)
             </button>
           </div>
         </div>
 
-        <!-- রেজিস্ট্রেশন অপশন -->
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1.5">
             রেজিস্ট্রেশন অপশন <span class="text-red-500">*</span>
           </label>
           <div class="grid grid-cols-2 gap-2.5">
-            <!-- VIP Card -->
-            <label
-              id="card-vip"
-              onclick="selectPackage('vip')"
-              class="relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none shadow-xs"
-            >
+            <label id="card-vip" onclick="selectPackage('vip')"
+              class="relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none">
               <input type="radio" name="regType" value="vip" class="sr-only" checked />
-              <span class="inline-block text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-softGold text-white mb-1.5">VIP</span>
-              <p class="text-xs font-bold text-slate-900 leading-snug">ভিআইপি সার্ভিস</p>
-              <p class="text-base font-extrabold text-forest mt-1">৩,০০০ টাকা</p>
+              <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-softGold text-white mb-1.5">VIP</span>
+              <p class="text-xs font-bold text-slate-900">ভিআইপি সার্ভিস</p>
+              <p id="uiVipPrice" class="text-base font-extrabold text-forest mt-1">৩,০০০ টাকা</p>
               <p class="text-[10px] text-slate-700 font-semibold mt-1">মাসে ৬–৮টি কাজ</p>
               <p class="text-[10px] text-forest font-bold">পেমেন্ট: ২০–২৫ হাজার টাকা</p>
               <span id="check-vip" class="absolute top-3 right-3 w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center">
@@ -369,16 +303,12 @@
               </span>
             </label>
 
-            <!-- Normal Card -->
-            <label
-              id="card-normal"
-              onclick="selectPackage('normal')"
-              class="relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none"
-            >
+            <label id="card-normal" onclick="selectPackage('normal')"
+              class="relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none">
               <input type="radio" name="regType" value="normal" class="sr-only" />
-              <span class="inline-block text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 mb-1.5">Normal</span>
-              <p class="text-xs font-bold text-slate-900 leading-snug">নরমাল রেজিস্ট্রেশন</p>
-              <p class="text-base font-extrabold text-slate-800 mt-1">২,০০০ টাকা</p>
+              <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 mb-1.5">Normal</span>
+              <p class="text-xs font-bold text-slate-900">নরমাল রেজিস্ট্রেশন</p>
+              <p id="uiNormalPrice" class="text-base font-extrabold text-slate-800 mt-1">২,০০০ টাকা</p>
               <p class="text-[10px] text-slate-700 font-semibold mt-1">নিয়মিত কাজের সুযোগ</p>
               <p class="text-[10px] text-slate-800 font-bold">পেমেন্ট: ১৫–২০ হাজার+ টাকা</p>
               <span id="check-normal" class="hidden absolute top-3 right-3 w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center">
@@ -389,778 +319,721 @@
             </label>
           </div>
         </div>
-
-        <!-- VIP vs Normal Comparison Table -->
-        <div class="rounded-2xl border border-softGold/30 bg-white overflow-hidden">
-          <div class="bg-creamLight px-3 py-1.5 border-b border-softGold/25">
-            <p class="text-[11px] font-bold text-forest">প্যাকেজ তুলনা (ভিআইপি বনাম নরমাল)</p>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-[11px] text-left">
-              <thead class="bg-slate-50 text-slate-600 border-b border-slate-100">
-                <tr>
-                  <th class="py-1.5 px-2.5 font-semibold">সুবিধা</th>
-                  <th class="py-1.5 px-2 font-bold text-forest text-center">ভিআইপি</th>
-                  <th class="py-1.5 px-2 font-bold text-slate-700 text-center">নরমাল</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-700">
-                <tr>
-                  <td class="py-1.5 px-2.5 font-medium">রেজিস্ট্রেশন ফি</td>
-                  <td class="py-1.5 px-2 text-center font-bold text-forest">৩,০০০৳</td>
-                  <td class="py-1.5 px-2 text-center font-semibold">২,০০০৳</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 px-2.5 font-medium">মাসিক কাজ</td>
-                  <td class="py-1.5 px-2 text-center">৬–৮টি কাজ</td>
-                  <td class="py-1.5 px-2 text-center">নিয়মিত কাজ</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 px-2.5 font-medium">সম্ভাব্য আয়</td>
-                  <td class="py-1.5 px-2 text-center font-bold text-forest">২০–২৫ হাজার</td>
-                  <td class="py-1.5 px-2 text-center font-semibold">১৫–২০ হাজার+</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 px-2.5 font-medium">সাপোর্ট</td>
-                  <td class="py-1.5 px-2 text-center">প্রায়োরিটি</td>
-                  <td class="py-1.5 px-2 text-center">স্ট্যান্ডার্ড</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </section>
 
-      <!-- STEP 3: পেমেন্ট তথ্য -->
+      <!-- STEP 3: পেমেন্ট ও যাচাই -->
       <section class="space-y-3 pt-1">
         <div class="flex items-center gap-2 border-b border-slate-100 pb-1.5">
-          <span class="w-5 h-5 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center">৩</span>
-          <h2 class="text-sm font-bold text-forest">বিকাশ পেমেন্ট তথ্য</h2>
+          <span class="w-5 h-5 rounded-full bg-bkashPink text-white text-[11px] font-bold flex items-center justify-center">৩</span>
+          <h2 class="text-sm font-bold text-bkashPink">বিকাশ পেমেন্ট ও যাচাই</h2>
         </div>
 
-        <div class="rounded-2xl border border-bkashPink/30 bg-bkashBg p-3.5 space-y-3">
+        <div class="rounded-2xl bg-bkashBg border border-bkashPink/25 p-3.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <span class="inline-block w-2 h-2 rounded-full bg-bkashPink"></span>
-              <span class="text-xs font-bold text-bkashPink">বিকাশ সেন্ড মানি (Personal)</span>
-            </div>
-            <span id="feePill" class="text-[11px] font-bold bg-white text-forest border border-forest/20 px-2.5 py-0.5 rounded-full shadow-xs">
-              ফি: ৩,০০০ টাকা
-            </span>
-          </div>
-
-          <div class="flex items-center justify-between bg-white rounded-xl border border-bkashPink/20 px-3 py-2.5">
             <div>
-              <span class="block text-[10px] text-slate-500 leading-none">সেন্ড মানি নম্বর</span>
-              <span class="text-base font-bold tracking-wider text-slate-900">01402-187045</span>
+              <p class="text-[11px] font-bold text-bkashPink">Send Money / বিকাশ নম্বর</p>
+              <p id="uiBkash" class="text-base font-extrabold text-slate-900 tracking-wide">01402-187045</p>
             </div>
-            <button
-              type="button"
-              id="copyBkashBtn"
-              onclick="copyBkashNumber()"
-              class="flex items-center gap-1 bg-bkashPink hover:bg-bkashPink/90 active:scale-95 text-white text-xs font-semibold px-3 py-2 rounded-lg transition"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <span id="copyBkashText">কপি করুন</span>
+            <button type="button" onclick="copyBkash()"
+              class="px-3 py-1.5 rounded-xl bg-bkashPink text-white text-xs font-bold hover:opacity-95 transition">
+              কপি করুন
             </button>
           </div>
+          <p id="copyMsg" class="text-[11px] text-emerald-700 font-semibold mt-1.5 hidden">নম্বর কপি হয়েছে!</p>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label for="senderBkash" class="block text-[11px] font-semibold text-slate-700 mb-1">
-                যে নম্বর থেকে টাকা পাঠিয়েছেন <span class="text-red-500">*</span>
-              </label>
-              <input
-                type="tel"
-                id="senderBkash"
-                placeholder="01XXXXXXXXX"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-bkashPink/25 focus:border-bkashPink transition"
-              />
-              <p id="err-senderBkash" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
-            </div>
-            <div>
-              <label for="trxId" class="block text-[11px] font-semibold text-slate-700 mb-1">
-                ট্রানজেকশন আইডি (TrxID) <span class="text-slate-400 font-normal">(ঐচ্ছিক)</span>
-              </label>
-              <input
-                type="text"
-                id="trxId"
-                placeholder="যেমন: B8K49X2P"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-bkashPink/25 focus:border-bkashPink transition"
-              />
-            </div>
-          </div>
+        <div>
+          <label for="trxId" class="block text-xs font-semibold text-slate-700 mb-1">
+            বিকাশ TrxID / শেষ ৪ সংখ্যা <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="trxId" placeholder="যেমন: 9ABC1234"
+            class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-bkashPink/25 focus:border-bkashPink transition" />
+          <p id="err-trxId" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
+        </div>
 
-          <!-- Payment Screenshot Upload (Optional) -->
-          <div>
-            <label for="paymentScreenshot" class="block text-[11px] font-semibold text-slate-700 mb-1">
-              পেমেন্ট স্ক্রিনশট আপলোড করুন <span class="text-slate-400 font-normal">(ঐচ্ছিক)</span>
-            </label>
-            <input
-              type="file"
-              id="paymentScreenshot"
-              accept="image/*"
-              class="w-full text-[11px] text-slate-600 bg-white border border-dashed border-bkashPink/40 rounded-xl p-2 file:mr-2.5 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-bkashPink/10 file:text-bkashPink hover:file:bg-bkashPink/20 cursor-pointer"
-            />
-            <div id="screenshotPreviewWrap" class="hidden mt-2 flex items-center gap-2 bg-white border border-bkashPink/20 rounded-xl p-1.5">
-              <img id="screenshotPreview" src="" alt="স্ক্রিনশট প্রিভিউ" class="w-10 h-10 object-cover rounded-lg border border-slate-200" />
-              <div class="flex-1 min-w-0">
-                <p id="screenshotName" class="text-[10px] font-semibold text-slate-700 truncate"></p>
-                <p class="text-[9px] text-emerald-600 font-semibold">✓ স্ক্রিনশট যুক্ত হয়েছে</p>
-              </div>
-              <button type="button" onclick="clearScreenshot()" class="text-[10px] font-bold text-red-500 px-2 py-1 hover:bg-red-50 rounded-lg">বাদ</button>
-            </div>
-          </div>
+        <div>
+          <label for="photoInput" class="block text-xs font-semibold text-slate-700 mb-1">
+            পেমেন্ট স্ক্রিনশট (ঐচ্ছিক)
+          </label>
+          <input type="file" id="photoInput" accept="image/*"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-forest file:text-white file:font-semibold" />
         </div>
       </section>
 
-      <!-- REQUIRED TERMS & ACCURACY CHECKBOX -->
-      <section>
-        <label class="flex items-start gap-2.5 cursor-pointer bg-creamLight/80 border border-softGold/30 rounded-xl p-3 select-none">
-          <input
-            type="checkbox"
-            id="termsCheck"
-            class="mt-0.5 w-4 h-4 rounded border-slate-300 text-forest focus:ring-forest accent-[#2D4A3E] shrink-0"
-          />
-          <span class="text-xs text-slate-700 leading-relaxed">
-            আমি নিশ্চিত করছি যে উপরের সকল তথ্য সঠিক এবং আমি প্রতিষ্ঠানের নিয়মকানুন ও পেমেন্ট নীতিমালা মেনে রেজিস্ট্রেশন করছি।
-          </span>
-        </label>
-        <p id="err-termsCheck" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
-      </section>
-
-      <!-- SUBMIT BUTTON WITH LOADING SPINNER -->
-      <button
-        type="submit"
-        id="submitBtn"
-        class="w-full bg-forest hover:bg-forestDark active:scale-[0.99] text-white font-bold text-sm py-3.5 rounded-2xl shadow-lg shadow-forest/20 transition flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed"
-      >
-        <svg id="submitIcon" class="w-4 h-4 text-softGold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-        <svg id="submitSpinner" class="hidden animate-spin w-4 h-4 text-softGold" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-        </svg>
-        <span id="submitBtnText">রেজিস্ট্রেশন কনফার্ম করুন</span>
+      <!-- SUBMIT BUTTON -->
+      <button type="submit" id="submitBtn"
+        class="w-full py-3.5 rounded-2xl bg-forest hover:bg-forestDark text-white font-bold text-sm shadow-lg shadow-forest/20 transition">
+        তথ্য রিভিউ ও সাবমিট করুন
       </button>
+
+      <p id="formStatus" class="text-center text-xs font-semibold hidden"></p>
     </form>
 
-    <!-- ==================== পেমেন্ট স্বচ্ছতা ও নিয়মাবলি ==================== -->
-    <section class="border-t border-softGold/25 bg-creamLight/60 px-4 sm:px-5 py-4 space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-bold text-forest flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-softGold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-          পেমেন্ট স্বচ্ছতা ও নিশ্চয়তা
-        </h2>
-        <span class="text-[10px] font-bold text-forest bg-white border border-softGold/30 px-2 py-0.5 rounded-full">১০০% স্বচ্ছ</span>
-      </div>
-
-      <div class="grid grid-cols-1 gap-2 text-xs">
-        <div class="bg-white rounded-xl border border-softGold/20 p-2.5 flex items-start gap-2.5">
-          <span class="w-5 h-5 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0 mt-0.5 font-bold text-[10px]">✓</span>
-          <p class="text-slate-700 leading-relaxed">
-            <strong class="text-slate-900">গ্যারান্টিসহ কাজের নিশ্চয়তা:</strong> দীর্ঘদিন কাজ করার সুবাদে আমাদের এখানে গ্যারান্টি দিয়ে সার্ভিস করানো হয়। ভিআইপি-তে মাসে ৬–৮টি কাজ (২০–২৫ হাজার টাকা) এবং নরমাল-এ ১৫–২০ হাজার+ টাকা আয়ের সুযোগ রয়েছে।
-          </p>
-        </div>
-        <div class="bg-white rounded-xl border border-softGold/20 p-2.5 flex items-start gap-2.5">
-          <span class="w-5 h-5 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0 mt-0.5 font-bold text-[10px]">✓</span>
-          <p class="text-slate-700 leading-relaxed">
-            <strong class="text-slate-900">সময়মতো পেমেন্ট ও স্বচ্ছ হিসাব:</strong> প্রতিটি কাজের হিসাব পরিষ্কার রাখা হয় এবং নির্ধারিত সময়ে পেমেন্ট পরিশোধ করা হয়।
-          </p>
-        </div>
-        <div class="bg-white rounded-xl border border-softGold/20 p-2.5 flex items-start gap-2.5">
-          <span class="w-5 h-5 rounded-full bg-forest/10 text-forest flex items-center justify-center shrink-0 mt-0.5 font-bold text-[10px]">✓</span>
-          <p class="text-slate-700 leading-relaxed">
-            <strong class="text-slate-900">স্টুডেন্ট ও সবার জন্য সুযোগ:</strong> পড়াশোনার পাশাপাশি পার্ট-টাইম বা ফুল-টাইম করার সুবিধা। ঢাকার যেকোনো এরিয়া থেকে যুক্ত হওয়া যাবে।
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ) ==================== -->
+    <!-- ==================== FAQ / প্রশ্নোত্তর সেকশন ==================== -->
     <section class="border-t border-softGold/25 bg-white px-4 sm:px-5 py-4 space-y-2.5">
-      <h2 class="text-sm font-bold text-forest flex items-center gap-1.5 mb-2">
-        <svg class="w-4 h-4 text-softGold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)
-      </h2>
-
-      <!-- FAQ 1 -->
-      <div class="faq-item border border-slate-200 rounded-xl overflow-hidden" data-open="false">
-        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-slate-800 hover:bg-creamLight/60 transition">
-          <span>নতুনরা কি এখানে কাজ করতে পারবে?</span>
-          <svg class="faq-icon w-4 h-4 text-forest transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <div class="faq-content">
-          <div class="overflow-hidden">
-            <p class="px-3.5 pb-3 text-xs text-slate-600 leading-relaxed">
-              হ্যাঁ, অবশ্যই পারবে। কোনো পূর্ব অভিজ্ঞতা না থাকলেও সমস্যা নেই, সব নিয়ম খুব সহজে বুঝিয়ে দেওয়া হয়।
-            </p>
-          </div>
-        </div>
+      <div class="flex items-center justify-between mb-1">
+        <h3 class="text-xs font-bold text-forest">সচরাচর জিজ্ঞাসিত প্রশ্ন ও উত্তর (FAQ)</h3>
+        <span class="text-[10px] font-semibold text-softGold">ক্লিক করে দেখুন</span>
       </div>
 
-      <!-- FAQ 2 -->
-      <div class="faq-item border border-slate-200 rounded-xl overflow-hidden" data-open="false">
-        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-slate-800 hover:bg-creamLight/60 transition">
-          <span>স্টুডেন্টরা কি পড়াশোনার পাশাপাশি করতে পারবে?</span>
-          <svg class="faq-icon w-4 h-4 text-forest transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <div class="faq-content">
-          <div class="overflow-hidden">
-            <p class="px-3.5 pb-3 text-xs text-slate-600 leading-relaxed">
-              জি, আপনি আপনার সুবিধামতো দিন অথবা রাতের শিফট বেছে নিতে পারবেন, ফলে ক্লাস বা পড়ায় কোনো ক্ষতি হবে না।
-            </p>
+      <div class="space-y-2">
+        <div class="faq-item rounded-xl border border-softGold/30 bg-creamLight/40 overflow-hidden" data-open="true">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-bold text-slate-800">
+            <span>১. রেজিস্ট্রেশন করার কতক্ষণ পর কনফার্মেশন পাব?</span>
+            <span class="faq-icon transition-transform text-forest text-[10px]">▼</span>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-3 pb-2.5 text-[11px] text-slate-600 leading-relaxed">
+                বিকাশ TrxID যাচাই করার পর সাধারণত ১৫–৩০ মিনিটের মধ্যে আপনার দেওয়া মোবাইল নম্বর বা টেলিগ্রামে যোগাযোগ করে কনফার্ম করা হয়।
+              </p>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- FAQ 3 -->
-      <div class="faq-item border border-slate-200 rounded-xl overflow-hidden" data-open="false">
-        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-3.5 py-2.5 text-left text-xs font-bold text-slate-800 hover:bg-creamLight/60 transition">
-          <span>রেজিস্ট্রেশন কনফার্ম হতে কতক্ষণ সময় লাগে?</span>
-          <svg class="faq-icon w-4 h-4 text-forest transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <div class="faq-content">
-          <div class="overflow-hidden">
-            <p class="px-3.5 pb-3 text-xs text-slate-600 leading-relaxed">
-              বিকাশে সেন্ড মানি করে ফর্ম সাবমিট করার পর সাধারণত ১০–৩০ মিনিটের মধ্যেই যাচাই করে কনফার্মেশন জানানো হয়।
-            </p>
+        <div class="faq-item rounded-xl border border-softGold/30 bg-creamLight/40 overflow-hidden" data-open="false">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-bold text-slate-800">
+            <span>২. নতুন বা স্টুডেন্ট হলে কি কাজ করা যাবে?</span>
+            <span class="faq-icon transition-transform text-forest text-[10px]">▼</span>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-3 pb-2.5 text-[11px] text-slate-600 leading-relaxed">
+                হ্যাঁ, অবশ্যই। আপনি ফর্মে “নতুন” এবং আপনার সুবিধামতো দিন/রাত শিফট বেছে নিতে পারবেন—প্রয়োজনীয় গাইডলাইন শুরুতেই দেওয়া হবে।
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-xl border border-softGold/30 bg-creamLight/40 overflow-hidden" data-open="false">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-bold text-slate-800">
+            <span>৩. VIP ও Normal প্যাকেজের মধ্যে পার্থক্য কী?</span>
+            <span class="faq-icon transition-transform text-forest text-[10px]">▼</span>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-3 pb-2.5 text-[11px] text-slate-600 leading-relaxed">
+                VIP (৩,০০০ টাকা) প্যাকেজে অগ্রাধিকার ভিত্তিতে মাসে ৬–৮টি কাজ (২০–২৫ হাজার টাকা) এবং Normal (২,০০০ টাকা) প্যাকেজে নিয়মিত কাজের সুযোগ (১৫–২০ হাজার+ টাকা) থাকে।
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item rounded-xl border border-softGold/30 bg-creamLight/40 overflow-hidden" data-open="false">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-bold text-slate-800">
+            <span>৪. টেলিগ্রাম লিংক ওপেন না হলে কী করব?</span>
+            <span class="faq-icon transition-transform text-forest text-[10px]">▼</span>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-3 pb-2.5 text-[11px] text-slate-600 leading-relaxed">
+                নিচের “ইউজারনেম কপি করুন” বাটনে চেপে <b>@Boy_Service_O</b> কপি করে সরাসরি আপনার Telegram অ্যাপের সার্চ বারে পেস্ট করুন।
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ৫টি সহজ ও বিশ্বস্ত রিভিউ ==================== -->
-    <section class="border-t border-softGold/25 bg-creamLight/40 px-4 sm:px-5 py-4 space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm font-bold text-forest">আগে যারা রেজিস্ট্রেশন করে কাজ করেছেন</h2>
-          <p class="text-[11px] text-slate-500">একদম সহজ ভাষায় যাচাইকৃত ৫টি রিভিউ</p>
-        </div>
-        <div class="text-right shrink-0 bg-white border border-softGold/40 rounded-xl px-2.5 py-1 shadow-xs">
-          <span class="block text-xs font-extrabold text-forest leading-tight">★ ৪.৯/৫.০</span>
-          <span class="block text-[9px] font-semibold text-slate-500">৫টি রিভিউ</span>
-        </div>
-      </div>
-
+    <!-- ==================== REVIEWS & FEEDBACK ==================== -->
+    <section class="border-t border-softGold/25 bg-creamLight/60 px-4 sm:px-5 py-4 space-y-4">
+      <!-- সদস্যদের রিভিউ (ছেলেদের নাম, নিয়মিত কাজ ও পেমেন্ট এবং বিশ্বস্ত জায়গা) -->
       <div class="space-y-2.5">
-        <article class="rounded-xl border border-softGold/25 bg-white p-3 space-y-1.5 shadow-xs">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center shrink-0">র</div>
-              <div>
-                <p class="text-xs font-bold text-slate-900 leading-tight">রাকিব হাসান</p>
-                <p class="text-[10px] text-slate-500">বনানী, ঢাকা • ভিআইপি (দিন)</p>
-              </div>
-            </div>
-            <span class="text-amber-500 text-xs tracking-tight">★★★★★</span>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            "আমি খুব সহজে ফর্ম পূরণ করে কাজ পেয়েছি। কাজ শেষে টাকা একদম সময়মতো দেয়। এখানে কোনো ঝামেলা নেই, আমি খুব খুশি।"
-          </p>
-        </article>
-
-        <article class="rounded-xl border border-softGold/25 bg-white p-3 space-y-1.5 shadow-xs">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center shrink-0">ত</div>
-              <div>
-                <p class="text-xs font-bold text-slate-900 leading-tight">তানভীর আহমেদ</p>
-                <p class="text-[10px] text-slate-500">উত্তরা, ঢাকা • স্টুডেন্ট (রাত)</p>
-              </div>
-            </div>
-            <span class="text-amber-500 text-xs tracking-tight">★★★★★</span>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            "আমি একজন ছাত্র, পড়াশোনার পাশাপাশি এখানে কাজ করি। রাতের শিফট বেছে নেওয়ায় ক্লাস করতেও কোনো সমস্যা হয় না। সবাই খুব ভালো ব্যবহার করে।"
-          </p>
-        </article>
-
-        <article class="rounded-xl border border-softGold/25 bg-white p-3 space-y-1.5 shadow-xs">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center shrink-0">স</div>
-              <div>
-                <p class="text-xs font-bold text-slate-900 leading-tight">সাবরিনা আক্তার</p>
-                <p class="text-[10px] text-slate-500">বাড্ডা, ঢাকা • নরমাল (দিন)</p>
-              </div>
-            </div>
-            <span class="text-amber-500 text-xs tracking-tight">★★★★★</span>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            "জায়গাটা একদম নিরাপদ। আমি আগে ভয় পাচ্ছিলাম, কিন্তু এখানে এসে দেখি সব নিয়ম খুব পরিষ্কার। নিশ্চিন্তে কাজ করা যায়।"
-          </p>
-        </article>
-
-        <article class="rounded-xl border border-softGold/25 bg-white p-3 space-y-1.5 shadow-xs">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center shrink-0">ম</div>
-              <div>
-                <p class="text-xs font-bold text-slate-900 leading-tight">মেহেদী ইসলাম</p>
-                <p class="text-[10px] text-slate-500">মিরপুর, ঢাকা • ভিআইপি (দিন)</p>
-              </div>
-            </div>
-            <span class="text-amber-500 text-xs tracking-tight">★★★★★</span>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            "বিকাশে টাকা পাঠানোর কিছুক্ষণের মধ্যেই আমার নাম কনফার্ম হয়ে গেছে। যা কথা দিয়েছিল, ঠিক তাই পেয়েছি। পেমেন্ট নিয়ে কোনো চিন্তা নেই।"
-          </p>
-        </article>
-
-        <article class="rounded-xl border border-softGold/25 bg-white p-3 space-y-1.5 shadow-xs">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center shrink-0">ফ</div>
-              <div>
-                <p class="text-xs font-bold text-slate-900 leading-tight">ফারহানা রহমান</p>
-                <p class="text-[10px] text-slate-500">ধানমন্ডি, ঢাকা • স্টুডেন্ট (রাত)</p>
-              </div>
-            </div>
-            <span class="text-amber-500 text-xs tracking-tight">★★★★★</span>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            "ঢাকার যেকোনো এলাকা থেকেই এখানে কাজ করা যায়। নিজের সুবিধা মতো সময় ঠিক করা যায়। আমি আমার পরিচিত সবাইকে এই ফর্মের কথা বলি।"
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== সন্তুষ্ট মহিলা ক্লায়েন্টদের ফিডব্যাক ==================== -->
-    <section class="border-t border-softGold/25 bg-white px-4 sm:px-5 py-4 space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm font-bold text-forest flex items-center gap-1.5">
-            <svg class="w-4 h-4 text-softGold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-            </svg>
-            মহিলা ক্লায়েন্টদের মতামত ও ফিডব্যাক
-          </h2>
-          <p class="text-[11px] text-slate-500">আমাদের সার্ভিস পেয়ে যারা সন্তুষ্ট হয়েছেন</p>
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-forest">সদস্যদের মতামত ও রিভিউ</h3>
+          <span class="text-[10px] font-semibold text-forest bg-white px-2 py-0.5 rounded-full border border-softGold/30">ভেরিফায়েড</span>
         </div>
-        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">ভেরিফায়েড</span>
-      </div>
 
-      <div class="space-y-2.5">
-        <article class="rounded-xl border border-softGold/30 bg-creamLight/50 p-3 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-softGold text-white text-xs font-bold flex items-center justify-center shrink-0">ন</div>
-              <div>
-                <p class="text-xs font-bold text-slate-900 leading-tight">নুসরাত জাহান</p>
-                <p class="text-[10px] text-slate-500">গুলশান, ঢাকা • নিজের লোকেশনে সার্ভিস</p>
+        <div class="space-y-2.5">
+          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-forest/10 text-forest font-bold text-xs flex items-center justify-center shrink-0">র</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">রাফিউল ইসলাম</p>
+                  <p class="text-[10px] text-slate-500">মিরপুর, ঢাকা • ভিআইপি (দিন)</p>
+                </div>
+                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
               </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"রেজিস্ট্রেশন করার পর থেকেই নিয়মিত সার্ভিস দিচ্ছি আর সময়মতো পেমেন্ট পাচ্ছি। ম্যাডামরাও আমার ব্যবহারে ও কাজে খুব খুশি। এমন বিশ্বস্ত জায়গা পাওয়া সত্যিই কঠিন।"</p>
             </div>
-            <span class="text-amber-500 text-xs tracking-tight">★★★★★</span>
           </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            "আমি আমার নিজের লোকেশনে সার্ভিস নিয়েছি। সময়মতো এসেছে, ব্যবহারও খুব ভালো ছিল। সবকিছু একদম পরিষ্কার আর নিরাপদ—আমি খুব খুশি।"
-          </p>
-        </article>
 
-        <article class="rounded-xl border border-softGold/30 bg-creamLight/50 p-3 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-softGold text-white text-xs font-bold flex items-center justify-center shrink-0">স</div>
-              <div>
-                <p class="text-xs font-bold text-slate-900 leading-tight">সাদিয়া আফরিন</p>
-                <p class="text-[10px] text-slate-500">বনানী, ঢাকা • হোটেল বুকিং করে সার্ভিস</p>
+          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-forest/10 text-forest font-bold text-xs flex items-center justify-center shrink-0">ত</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">তানভীর আহমেদ</p>
+                  <p class="text-[10px] text-slate-500">ধানমন্ডি, ঢাকা • স্টুডেন্ট (রাত)</p>
+                </div>
+                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
               </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"পড়াশোনার পাশাপাশি নিয়মিত কাজ করে আমাদের এখান থেকে ঠিকমতো পেমেন্ট পাচ্ছি। সার্ভিস দিয়ে ম্যাডামদের সন্তুষ্ট রাখতে পারছি, আর জায়গাটাও একদম নিরাপদ ও বিশ্বস্ত।"</p>
             </div>
-            <span class="text-amber-500 text-xs tracking-tight">★★★★★</span>
           </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            "আমি একটা ভালো হোটেল বুকিং করে ওনাদের সার্ভিস নিয়েছি। কোনো ঝামেলা হয়নি, খুব সুন্দরভাবে সার্ভিস পেয়েছি। আগে থেকেই বিশ্বাস করে নিতে পারেন।"
-          </p>
-        </article>
 
-        <article class="rounded-xl border border-softGold/30 bg-creamLight/50 p-3 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-full bg-softGold text-white text-xs font-bold flex items-center justify-center shrink-0">ত</div>
-              <div>
-                <p class="text-xs font-bold text-slate-900 leading-tight">তাসনিম হক</p>
-                <p class="text-[10px] text-slate-500">উত্তরা, ঢাকা • নিজের লোকেশনে সার্ভিস</p>
+          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-forest/10 text-forest font-bold text-xs flex items-center justify-center shrink-0">স</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">সাব্বির হোসেন</p>
+                  <p class="text-[10px] text-slate-500">গুলশান, ঢাকা • নরমাল (দিন)</p>
+                </div>
+                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
               </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"আগে অনেক জায়গায় দেখেছি, কিন্তু রেজিস্ট্রেশন করে এখানেই সবচেয়ে ভালো ও বিশ্বস্ত পরিবেশ পেয়েছি। নিয়মিত সার্ভিস দিচ্ছি, ম্যাডামরা খুশি থাকেন এবং পেমেন্ট নিয়ে কখনো ঝামেলা হয়নি।"</p>
             </div>
-            <span class="text-amber-500 text-xs tracking-tight">★★★★★</span>
           </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
-            "প্রথমবার নিজের বাসায় সার্ভিস নিয়েই খুব ভালো লেগেছে। একদম ভদ্র ব্যবহার ও নিরাপদ। পরে হোটেল বুকিং করেও আরেকবার নেব ইনশাআল্লাহ।"
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- FOOTER (No office address) -->
-    <footer class="bg-forest text-emerald-100/90 px-4 py-4 text-center text-[11px] space-y-2.5">
-      <a
-        href="https://t.me/Boy_Service_O"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 bg-[#229ED9] hover:bg-[#1c8ec4] active:scale-95 text-white font-bold text-xs px-4 py-2 rounded-full shadow-sm transition"
-      >
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-        </svg>
-        টেলিগ্রামে যোগাযোগ করুন (@Boy_Service_O)
-      </a>
-      <div>
-        <p class="font-semibold text-white">দীর্ঘদিনের অভিজ্ঞতা • নিরাপদ ও স্বচ্ছ ব্যবস্থাপনা</p>
-        <p class="text-[10px] text-emerald-100/70 mt-0.5">© ২০২৬ অনলাইন রেজিস্ট্রেশন পোর্টাল</p>
-      </div>
-    </footer>
-  </main>
-
-  <!-- FLOATING TELEGRAM SUPPORT BUTTON -->
-  <a
-    href="https://t.me/Boy_Service_O"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="টেলিগ্রাম সাপোর্ট"
-    class="no-print fixed bottom-4 right-4 z-40 flex items-center gap-1.5 bg-[#229ED9] hover:bg-[#1c8ec4] active:scale-95 text-white font-bold text-xs px-3.5 py-2.5 rounded-full shadow-lg shadow-[#229ED9]/35 border border-white/30 transition"
-  >
-    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-    </svg>
-    <span>টেলিগ্রাম হেল্প</span>
-  </a>
-
-  <!-- PREMIUM TOAST NOTIFICATION -->
-  <div id="toast" class="no-print fixed bottom-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-250 bg-forestDark text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-softGold/40 flex items-center gap-2 whitespace-nowrap">
-    <span class="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">✓</span>
-    <span id="toastMessage">কপি হয়েছে!</span>
-  </div>
-
-  <!-- ==================== DIGITAL CONFIRMATION RECEIPT MODAL ==================== -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-forestDark/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-    <div id="receiptPrintArea" class="modal-enter w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-softGold/40 overflow-hidden my-auto">
-
-      <!-- Receipt Header -->
-      <div class="bg-forest text-white px-5 py-4 text-center relative">
-        <div class="w-11 h-11 mx-auto rounded-full bg-emerald-400/20 border border-softGold/60 flex items-center justify-center mb-2">
-          <svg class="w-6 h-6 text-softGold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
         </div>
-        <h2 class="text-base font-bold leading-tight">রেজিস্ট্রেশন রিসিট</h2>
-        <p class="text-[11px] text-emerald-100/85 mt-0.5">আপনার আবেদন সফলভাবে প্রস্তুত হয়েছে</p>
       </div>
 
-      <!-- Receipt Highlight ID Bar -->
-      <div class="bg-creamLight border-b border-softGold/30 px-4 py-2.5 flex items-center justify-between text-xs">
-        <span class="text-slate-600 font-semibold">আবেদন আইডি:</span>
-        <span id="receiptAppId" class="font-extrabold text-forest tracking-wider bg-white px-2.5 py-0.5 rounded-lg border border-softGold/40">REG-2026-0000</span>
-      </div>
+      <!-- মহিলা ক্লায়েন্টদের মতামত ও ফিডব্যাক -->
+      <div class="space-y-2.5 pt-1">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xs font-bold text-forest flex items-center gap-1.5">
+              <span>♡</span>
+              <span>মহিলা ক্লায়েন্টদের মতামত ও ফিডব্যাক</span>
+            </h3>
+            <p class="text-[10px] text-slate-500">আমাদের সার্ভিস পেয়ে যারা সন্তুষ্ট হয়েছেন</p>
+          </div>
+          <span class="text-[10px] font-semibold text-forest bg-white px-2.5 py-0.5 rounded-full border border-softGold/30 shrink-0">ভেরিফায়েড</span>
+        </div>
 
-      <!-- Receipt Body -->
-      <div class="p-4 space-y-3.5">
-        <pre id="summaryBox" class="bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 text-xs text-slate-800 whitespace-pre-wrap font-sans leading-relaxed"></pre>
-
-        <!-- Action Buttons (hidden on print) -->
-        <div class="no-print space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onclick="copySummaryText()"
-              class="flex items-center justify-center gap-1.5 bg-creamLight hover:bg-cream text-forest font-bold text-xs py-2.5 px-3 rounded-xl border border-softGold/40 transition active:scale-95"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <span id="copySummaryLabel">রিসিট কপি করুন</span>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.print()"
-              class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 px-3 rounded-xl border border-slate-200 transition active:scale-95"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-              </svg>
-              <span>প্রিন্ট / সেভ করুন</span>
-            </button>
+        <div class="space-y-2.5">
+          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-softGold/20 text-forest font-bold text-xs flex items-center justify-center shrink-0">ন</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">নুসরাত জাহান</p>
+                  <p class="text-[10px] text-slate-500">গুলশান, ঢাকা • নিজের লোকেশনে সার্ভিস</p>
+                </div>
+                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"আমি আমার নিজের লোকেশনে সার্ভিস নিয়েছি। সময়মতো এসেছে, ব্যবহারও খুব ভালো ছিল। সবকিছু একদম পরিষ্কার আর নিরাপদ—আমি খুব খুশি।"</p>
+            </div>
           </div>
 
-          <a
-            id="whatsappLink"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.99] text-white font-bold text-xs py-3 px-4 rounded-xl shadow-sm transition"
-          >
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-            </svg>
-            সরাসরি হোয়াটসঅ্যাপে পাঠান
-          </a>
+          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-softGold/20 text-forest font-bold text-xs flex items-center justify-center shrink-0">স</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">সাদিয়া আফরিন</p>
+                  <p class="text-[10px] text-slate-500">বনানী, ঢাকা • হোটেল বুকিং করে সার্ভিস</p>
+                </div>
+                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"আমি একটা ভালো হোটেল বুকিং করে ওনাদের সার্ভিস নিয়েছি। কোনো ঝামেলা হয়নি, খুব সুন্দরভাবে সার্ভিস পেয়েছি। আগে থেকেই বিশ্বাস করে নিতে পারেন।"</p>
+            </div>
+          </div>
 
-          <a
-            href="https://t.me/Boy_Service_O"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full flex items-center justify-center gap-2 bg-[#229ED9] hover:bg-[#1c8ec4] active:scale-[0.99] text-white font-bold text-xs py-3 px-4 rounded-xl shadow-sm transition"
-          >
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-            </svg>
-            টেলিগ্রামে যোগাযোগ করুন (@Boy_Service_O)
-          </a>
+          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-softGold/20 text-forest font-bold text-xs flex items-center justify-center shrink-0">ত</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">তাসনিম হক</p>
+                  <p class="text-[10px] text-slate-500">উত্তরা, ঢাকা • নিজের লোকেশনে সার্ভিস</p>
+                </div>
+                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"প্রথমবার নিজের বাসায় সার্ভিস নিয়েই খুব ভালো লেগেছে। একদম ভদ্র ব্যবহার ও নিরাপদ। পরে হোটেল বুকিং করেও আরেকবার নেব ইনশাআল্লাহ।"</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-          <button
-            type="button"
-            onclick="resetForm()"
-            class="w-full text-xs font-semibold text-slate-500 hover:text-forest py-2 rounded-xl hover:bg-slate-100 transition"
-          >
-            নতুন ফর্ম পূরণ করুন
+      <!-- Telegram CTA Bar with Fallback Copy -->
+      <div class="space-y-2 pt-1">
+        <a id="uiTelegramLink" href="https://t.me/Boy_Service_O" target="_blank" rel="noopener"
+          class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-forest hover:bg-forestDark text-white font-bold text-xs transition shadow-sm">
+          <span class="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[10px]">✈</span>
+          <span id="uiTelegramText">টেলিগ্রামে যোগাযোগ করুন (@Boy_Service_O)</span>
+        </a>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="openTgApp()"
+            class="py-2 rounded-xl bg-white border border-softGold/40 text-forest font-bold text-[11px] hover:bg-cream transition">
+            অ্যাপে সরাসরি খুলুন
+          </button>
+          <button type="button" onclick="copyTgHandle()"
+            class="py-2 rounded-xl bg-white border border-softGold/40 text-forest font-bold text-[11px] hover:bg-cream transition">
+            ইউজারনেম কপি করুন
           </button>
         </div>
+        <p id="tgCopyMsg" class="text-center text-[11px] text-emerald-700 font-semibold hidden">@Boy_Service_O কপি হয়েছে! Telegram অ্যাপে সার্চ করুন।</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRE-SUBMIT REVIEW / CONFIRM MODAL ==================== -->
+  <div id="previewModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="modal-enter w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl border border-softGold/40">
+      <div class="border-b border-slate-100 pb-2.5 mb-3">
+        <h3 class="text-base font-extrabold text-forest">তথ্য যাচাই (Review)</h3>
+        <p class="text-[11px] text-slate-500">সাবমিট করার আগে আপনার তথ্যগুলো আরেকবার মিলিয়ে নিন।</p>
+      </div>
+      <div id="previewBody" class="space-y-1.5 text-xs text-slate-700 bg-creamLight/60 rounded-2xl p-3 border border-softGold/25"></div>
+      <div class="mt-4 grid grid-cols-2 gap-2">
+        <button type="button" onclick="closePreview()" class="py-2.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs">এডিট করুন</button>
+        <button type="button" id="confirmSendBtn" onclick="confirmAndSend()" class="py-2.5 rounded-xl bg-forest text-white font-bold text-xs">কনফার্ম ও পাঠান</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <!-- ==================== DIGITAL RECEIPT MODAL (ALWAYS OPENS) ==================== -->
+  <div id="receiptModal" class="fixed inset-0 bg-black/55 z-50 hidden items-center justify-center p-4">
+    <div id="receiptPrintArea" class="modal-enter w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl border border-softGold/40">
+      <div class="text-center border-b border-dashed border-slate-200 pb-3 mb-3">
+        <span id="receiptBadge" class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 mb-1">সফলভাবে গৃহীত</span>
+        <h3 class="text-base font-extrabold text-forest">ডিজিটাল রেজিস্ট্রেশন রিসিট</h3>
+        <p id="receiptNote" class="text-[11px] text-slate-500 mt-1"></p>
+      </div>
+      <div id="receiptBody" class="space-y-1.5 text-xs text-slate-700"></div>
+      <div class="mt-4 space-y-2 no-print">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="window.print()" class="py-2 rounded-xl bg-forest text-white font-bold text-xs">প্রিন্ট / PDF</button>
+          <button type="button" onclick="copyReceiptText()" class="py-2 rounded-xl bg-creamLight border border-softGold/40 text-forest font-bold text-xs">তথ্য কপি করুন</button>
+        </div>
+        <button type="button" onclick="closeReceipt()" class="w-full py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5-TAP PASSWORD ADMIN MODAL ==================== -->
+  <div id="adminModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-enter w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl my-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
+        <h3 class="text-base font-extrabold text-forest">অ্যাডমিন প্যানেল (লোকাল)</h3>
+        <button type="button" onclick="closeAdmin()" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700">লক ও বন্ধ</button>
+      </div>
+
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="font-semibold text-slate-700">পাসওয়ার্ড (ডিফল্ট: 2026)</label>
+          <input id="cfgPass" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold text-slate-700">বিকাশ নম্বর</label>
+            <input id="cfgBkash" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700">টেলিগ্রাম লিংক</label>
+            <input id="cfgTg" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold text-slate-700">VIP মূল্য</label>
+            <input id="cfgVip" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700">Normal মূল্য</label>
+            <input id="cfgNormal" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-semibold text-slate-700">Bot Token</label>
+            <input id="cfgToken" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-700">Chat ID</label>
+            <input id="cfgChatId" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="saveAdminCfg()" class="mt-4 w-full py-2.5 rounded-xl bg-forest text-white font-bold text-xs">
+        সেভ করুন (শুধু এই ব্রাউজারে)
+      </button>
+      <p id="adminMsg" class="text-[11px] text-emerald-700 font-semibold mt-2 hidden"></p>
+
+      <div class="mt-4 border-t border-slate-100 pt-3">
+        <p class="text-xs font-bold text-forest mb-2">সাম্প্রতিক সাবমিট (এই ব্রাউজারে):</p>
+        <div id="submissionsBox" class="space-y-1.5 max-h-40 overflow-y-auto text-[11px]"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Telegram Bot Configuration (এখানে আপনার বট টোকেন ও চ্যাট আইডি বসান)
-    const TELEGRAM_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
-    const TELEGRAM_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+    const DEFAULTS = {
+      pass: "2026",
+      bkash: "01402-187045",
+      telegram: "https://t.me/Boy_Service_O",
+      vipPrice: "৩,০০০ টাকা",
+      normalPrice: "২,০০০ টাকা",
+      botToken: "9089667625:AAGRerV1Nb7nD2VI8kmnXn8irj1Yb90A7tQ",
+      chatId: "6585772121"
+    };
+    const CFG_KEY = "dhaka_team_reg_cfg_v4";
+    const SUB_KEY = "dhaka_team_subs_v4";
 
-    // Application State
-    let selectedShift = 'দিন (Day)';
-    let selectedPackage = 'vip';
-    let selectedExperience = 'নতুন (কাজ শিখতে চাই)';
-    let formattedSummary = '';
-    let toastTimer = null;
-    const DRAFT_STORAGE_KEY = 'regFormDraft_v1';
+    let state = {
+      experience: "নতুন (কাজ শিখতে চাই)",
+      shift: "দিন (Day)",
+      regType: "vip",
+      cfg: loadCfg(),
+      pendingPayload: null,
+      lastReceiptText: ""
+    };
 
-    // Save Form Draft to localStorage
-    function saveDraft() {
+    function loadCfg() {
       try {
-        const draft = {
-          fullName: document.getElementById('fullName').value,
-          phoneNumber: document.getElementById('phoneNumber').value,
-          ageInput: document.getElementById('ageInput').value,
-          professionSelect: document.getElementById('professionSelect').value,
-          areaInput: document.getElementById('areaInput').value,
-          senderBkash: document.getElementById('senderBkash').value,
-          trxId: document.getElementById('trxId').value,
-          selectedShift,
-          selectedPackage,
-          selectedExperience
-        };
-        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
-      } catch (e) {}
-    }
-
-    // Restore Form Draft on Page Load
-    function loadDraft() {
-      try {
-        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
-        if (!raw) return;
-        const draft = JSON.parse(raw);
-        if (draft.fullName) document.getElementById('fullName').value = draft.fullName;
-        if (draft.phoneNumber) document.getElementById('phoneNumber').value = draft.phoneNumber;
-        if (draft.ageInput) document.getElementById('ageInput').value = draft.ageInput;
-        if (draft.professionSelect) document.getElementById('professionSelect').value = draft.professionSelect;
-        if (draft.areaInput) document.getElementById('areaInput').value = draft.areaInput;
-        if (draft.senderBkash) document.getElementById('senderBkash').value = draft.senderBkash;
-        if (draft.trxId) document.getElementById('trxId').value = draft.trxId;
-        if (draft.selectedShift) setShift(draft.selectedShift);
-        if (draft.selectedPackage) selectPackage(draft.selectedPackage);
-        if (draft.selectedExperience) setExperience(draft.selectedExperience);
-        updateProgress();
-      } catch (e) {}
-    }
-
-    // Clear Saved Draft
-    function clearDraft() {
-      try {
-        localStorage.removeItem(DRAFT_STORAGE_KEY);
-      } catch (e) {}
-    }
-
-    // Premium Toast Notification Helper
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toastMessage');
-      if (!toast || !msgEl) return;
-      msgEl.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2200);
-    }
-
-    // Dynamic Form Completion Progress Bar
-    function updateProgress() {
-      const checks = [
-        Boolean(document.getElementById('fullName').value.trim()),
-        Boolean(document.getElementById('phoneNumber').value.trim()),
-        Boolean(document.getElementById('ageInput').value.trim()),
-        Boolean(document.getElementById('areaInput').value.trim()),
-        Boolean(document.getElementById('senderBkash').value.trim()),
-        document.getElementById('termsCheck').checked
-      ];
-      const completed = checks.filter(Boolean).length;
-      const pct = Math.round((completed / checks.length) * 100);
-      document.getElementById('progressBar').style.width = `${pct}%`;
-      document.getElementById('progressPercent').textContent = `${pct}%`;
-    }
-
-    // Payment Screenshot Upload Preview
-    document.getElementById('paymentScreenshot').addEventListener('change', function (e) {
-      const file = e.target.files[0];
-      const wrap = document.getElementById('screenshotPreviewWrap');
-      if (!file) {
-        wrap.classList.add('hidden');
-        return;
+        return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(CFG_KEY)) || {}) };
+      } catch {
+        return { ...DEFAULTS };
       }
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        document.getElementById('screenshotPreview').src = ev.target.result;
-        document.getElementById('screenshotName').textContent = file.name;
-        wrap.classList.remove('hidden');
-        showToast('পেমেন্ট স্ক্রিনশট যুক্ত হয়েছে!');
-      };
-      reader.readAsDataURL(file);
+    }
+
+    function getTgHandle() {
+      return state.cfg.telegram.replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "").replace(/\/$/, "");
+    }
+
+    function applyCfg() {
+      const c = state.cfg;
+      document.getElementById("uiBkash").textContent = c.bkash;
+      document.getElementById("uiVipPrice").textContent = c.vipPrice;
+      document.getElementById("uiNormalPrice").textContent = c.normalPrice;
+      const handle = getTgHandle();
+      const tg = document.getElementById("uiTelegramLink");
+      tg.href = `https://t.me/${handle}`;
+      document.getElementById("uiTelegramText").textContent = `টেলিগ্রামে যোগাযোগ করুন (@${handle})`;
+
+      document.getElementById("cfgPass").value = c.pass;
+      document.getElementById("cfgBkash").value = c.bkash;
+      document.getElementById("cfgTg").value = c.telegram;
+      document.getElementById("cfgVip").value = c.vipPrice;
+      document.getElementById("cfgNormal").value = c.normalPrice;
+      document.getElementById("cfgToken").value = c.botToken;
+      document.getElementById("cfgChatId").value = c.chatId;
+    }
+
+    function openTgApp() {
+      const handle = getTgHandle();
+      window.location.href = `tg://resolve?domain=${encodeURIComponent(handle)}`;
+    }
+
+    function copyTgHandle() {
+      const handle = "@" + getTgHandle();
+      navigator.clipboard?.writeText(handle);
+      const msg = document.getElementById("tgCopyMsg");
+      msg.textContent = `${handle} কপি হয়েছে! Telegram অ্যাপে সার্চ করুন।`;
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest(".faq-item");
+      const isOpen = item.getAttribute("data-open") === "true";
+      item.setAttribute("data-open", isOpen ? "false" : "true");
+    }
+
+    function setExperience(val) {
+      state.experience = val;
+      const isNew = val.startsWith("নতুন");
+      document.getElementById("exp-new").className = isNew
+        ? "py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
+        : "py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
+      document.getElementById("exp-pro").className = !isNew
+        ? "py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
+        : "py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
+    }
+
+    function setShift(val) {
+      state.shift = val;
+      const isDay = val.startsWith("দিন");
+      document.getElementById("shift-day").className = isDay
+        ? "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
+        : "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
+      document.getElementById("shift-night").className = !isDay
+        ? "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
+        : "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
+    }
+
+    function selectPackage(type) {
+      state.regType = type;
+      const vipCard = document.getElementById("card-vip");
+      const normalCard = document.getElementById("card-normal");
+      const vipCheck = document.getElementById("check-vip");
+      const normalCheck = document.getElementById("check-normal");
+
+      if (type === "vip") {
+        vipCard.className = "relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none";
+        normalCard.className = "relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none";
+        vipCheck.classList.remove("hidden");
+        normalCheck.classList.add("hidden");
+      } else {
+        normalCard.className = "relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none";
+        vipCard.className = "relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none";
+        normalCheck.classList.remove("hidden");
+        vipCheck.classList.add("hidden");
+      }
+    }
+
+    function selectArea(area) {
+      document.getElementById("areaInput").value = area;
+      updateProgress();
+    }
+
+    function copyBkash() {
+      navigator.clipboard?.writeText(state.cfg.bkash);
+      const msg = document.getElementById("copyMsg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2000);
+    }
+
+    function updateProgress() {
+      const fields = [
+        document.getElementById("fullName").value.trim(),
+        document.getElementById("phoneNumber").value.trim(),
+        document.getElementById("ageInput").value.trim(),
+        document.getElementById("areaInput").value.trim(),
+        document.getElementById("trxId").value.trim()
+      ];
+      const done = fields.filter(Boolean).length;
+      const pct = Math.round((done / fields.length) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressPercent").textContent = pct + "%";
+    }
+
+    ["fullName", "phoneNumber", "ageInput", "areaInput", "trxId"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateProgress);
     });
 
-    function clearScreenshot() {
-      document.getElementById('paymentScreenshot').value = '';
-      document.getElementById('screenshotPreviewWrap').classList.add('hidden');
-    }
-
-    // iFrame-safe Clipboard Copy Helper
-    function copyToClipboard(text) {
-      try {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.setAttribute('readonly', '');
-        temp.style.position = 'fixed';
-        temp.style.left = '-9999px';
-        document.body.appendChild(temp);
-        temp.select();
-        temp.setSelectionRange(0, 99999);
-        const ok = document.execCommand('copy');
-        document.body.removeChild(temp);
-        return ok;
-      } catch (e) {
-        return false;
+    function renderSubmissions() {
+      const box = document.getElementById("submissionsBox");
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(SUB_KEY)) || []; } catch { list = []; }
+      if (!list.length) {
+        box.innerHTML = '<p class="text-slate-400">এখনো কোনো সাবমিট সেভ হয়নি।</p>';
+        return;
       }
+      box.innerHTML = list.slice(0, 15).map(item => `
+        <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+          <b>${item.fullName}</b> (${item.phone}) • ${item.pkgLabel}<br>
+          এলাকা: ${item.area} • TrxID: ${item.trxId}<br>
+          <span class="text-slate-400">${item.time}</span>
+        </div>
+      `).join("");
     }
 
-    // Generate Unique Application ID (e.g., REG-2026-4829)
-    function generateAppId() {
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      return `REG-2026-${rand}`;
-    }
-
-    // Toggle FAQ Accordion
-    function toggleFaq(buttonEl) {
-      const item = buttonEl.closest('.faq-item');
-      const isOpen = item.getAttribute('data-open') === 'true';
-      document.querySelectorAll('.faq-item').forEach(el => el.setAttribute('data-open', 'false'));
-      item.setAttribute('data-open', isOpen ? 'false' : 'true');
-    }
-
-    // Experience Toggle
-    function setExperience(exp) {
-      selectedExperience = exp;
-      const newBtn = document.getElementById('exp-new');
-      const proBtn = document.getElementById('exp-pro');
-      if (exp.startsWith('নতুন')) {
-        newBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white shadow-xs';
-        proBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest';
-      } else {
-        proBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white shadow-xs';
-        newBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest';
-      }
-      saveDraft();
-    }
-
-    // Quick-select Area Chip
-    function selectArea(areaName) {
-      document.getElementById('areaInput').value = areaName;
-      clearFieldError('areaInput');
-      updateProgress();
-      saveDraft();
-      document.querySelectorAll('.area-chip').forEach(btn => {
-        if (btn.textContent.trim() === areaName) {
-          btn.className = 'area-chip text-[11px] font-bold px-3 py-1 rounded-lg bg-forest text-white border border-forest transition';
+    // 5-tap admin login
+    let tapCount = 0, tapTimer = null;
+    document.getElementById("uiTitle").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        const entered = prompt("অ্যাডমিন পাসওয়ার্ড দিন:");
+        if (entered === null) return;
+        if (entered.trim() === state.cfg.pass) {
+          renderSubmissions();
+          document.getElementById("adminModal").classList.remove("hidden");
+          document.getElementById("adminModal").classList.add("flex");
         } else {
-          btn.className = 'area-chip text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition';
+          alert("ভুল পাসওয়ার্ড!");
         }
+      }
+    });
+
+    function closeAdmin() {
+      document.getElementById("adminModal").classList.add("hidden");
+      document.getElementById("adminModal").classList.remove("flex");
+    }
+
+    function saveAdminCfg() {
+      state.cfg = {
+        pass: document.getElementById("cfgPass").value.trim() || DEFAULTS.pass,
+        bkash: document.getElementById("cfgBkash").value.trim() || DEFAULTS.bkash,
+        telegram: document.getElementById("cfgTg").value.trim() || DEFAULTS.telegram,
+        vipPrice: document.getElementById("cfgVip").value.trim() || DEFAULTS.vipPrice,
+        normalPrice: document.getElementById("cfgNormal").value.trim() || DEFAULTS.normalPrice,
+        botToken: document.getElementById("cfgToken").value.trim() || DEFAULTS.botToken,
+        chatId: document.getElementById("cfgChatId").value.trim() || DEFAULTS.chatId
+      };
+      localStorage.setItem(CFG_KEY, JSON.stringify(state.cfg));
+      applyCfg();
+      const msg = document.getElementById("adminMsg");
+      msg.textContent = "সেভ হয়েছে!";
+      msg.classList.remove("hidden");
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.add("hidden");
+      document.getElementById("previewModal").classList.remove("flex");
+    }
+
+    function closeReceipt() {
+      document.getElementById("receiptModal").classList.add("hidden");
+      document.getElementById("receiptModal").classList.remove("flex");
+    }
+
+    function copyReceiptText() {
+      if (state.lastReceiptText) {
+        navigator.clipboard?.writeText(state.lastReceiptText);
+        alert("রিসিটের তথ্য কপি হয়েছে! চাইলে Telegram-এ পেস্ট করে পাঠাতে পারেন।");
+      }
+    }
+
+    function showError(id, text) {
+      const el = document.getElementById("err-" + id);
+      if (el) { el.textContent = text; el.classList.remove("hidden"); }
+    }
+    function clearErrors() {
+      ["fullName", "phoneNumber", "ageInput", "areaInput", "trxId"].forEach(id => {
+        const el = document.getElementById("err-" + id);
+        if (el) el.classList.add("hidden");
       });
     }
 
-    // Work Shift Toggle
-    function setShift(shift) {
-      selectedShift = shift;
-      const dayBtn = document.getElementById('shift-day');
-      const nightBtn = document.getElementById('shift-night');
-      if (shift === 'দিন (Day)') {
-        dayBtn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white shadow-xs';
-        nightBtn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest';
-      } else {
-        nightBtn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white shadow-xs';
-        dayBtn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest';
-      }
-      saveDraft();
-    }
-
-    // Registration Package Selection
-    function selectPackage(pkg) {
-      selectedPackage = pkg;
-      const vipCard = document.getElementById('card-vip');
-      const normalCard = document.getElementById('card-normal');
-      const checkVip = document.getElementById('check-vip');
-      const checkNormal = document.getElementById('check-normal');
-      const feePill = document.getElementById('feePill');
-
-      if (pkg === 'vip') {
-        vipCard.className = 'relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none shadow-xs';
-        normalCard.className = 'relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none';
-        checkVip.classList.remove('hidden');
-        checkNormal.classList.add('hidden');
-        feePill.textContent = 'ফি: ৩,০০০ টাকা';
-      } else {
-        normalCard.className = 'relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none shadow-xs';
-        vipCard.className = 'relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none';
-        checkNormal.classList.remove('hidden');
-        checkVip.classList.add('hidden');
-        feePill.textContent = 'ফি: ২,০০০ টাকা';
-      }
-      saveDraft();
-    }
-
-    // Copy bKash Number (1-click)
-    function copyBkashNumber() {
-// ... existing code ... -->
-    // Load saved draft automatically when page opens
-    window.addEventListener('DOMContentLoaded', loadDraft);
-
-    // Handle Form Submission
-    document.getElementById('registrationForm').addEventListener('submit', function (e) {
+    document.getElementById("registrationForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      clearErrors();
 
-      const fullName = document.getElementById('fullName').value.trim();
-      const phoneNumber = document.getElementById('phoneNumber').value.trim();
-      const age = document.getElementById('ageInput').value.trim();
-// ... existing code ... -->
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phoneNumber").value.trim();
+      const age = document.getElementById("ageInput").value.trim();
+      const profession = document.getElementById("professionSelect").value;
+      const area = document.getElementById("areaInput").value.trim();
+      const trxId = document.getElementById("trxId").value.trim();
+      const photo = document.getElementById("photoInput").files[0] || null;
+
+      let valid = true;
+      if (!fullName) { showError("fullName", "নাম লিখুন"); valid = false; }
+      if (!/^01[3-9]\d{8}$/.test(phone.replace(/[-\s]/g, ""))) { showError("phoneNumber", "সঠিক ১১ সংখ্যার নম্বর দিন"); valid = false; }
+      if (!age || Number(age) < 18) { showError("ageInput", "১৮+ বয়স দিন"); valid = false; }
+      if (!area) { showError("areaInput", "এলাকা লিখুন বা সিলেক্ট করুন"); valid = false; }
+      if (!trxId) { showError("trxId", "TrxID দিন"); valid = false; }
+      if (!valid) return;
+
+      const pkgLabel = state.regType === "vip"
+        ? `VIP (${state.cfg.vipPrice})`
+        : `Normal (${state.cfg.normalPrice})`;
+
+      state.pendingPayload = {
+        fullName, phone, age, profession,
+        experience: state.experience,
+        area, shift: state.shift,
+        pkgLabel, trxId, photo,
+        time: new Date().toLocaleString("bn-BD")
+      };
+
+      document.getElementById("previewBody").innerHTML = `
+        <p><b>নাম:</b> ${fullName}</p>
+        <p><b>ফোন:</b> ${phone}</p>
+        <p><b>বয়স / পেশা:</b> ${age} • ${profession}</p>
+        <p><b>অভিজ্ঞতা:</b> ${state.experience}</p>
+        <p><b>এলাকা:</b> ${area}</p>
+        <p><b>শিফট:</b> ${state.shift}</p>
+        <p><b>প্যাকেজ:</b> ${pkgLabel}</p>
+        <p><b>বিকাশ TrxID:</b> ${trxId}</p>
+        <p><b>স্ক্রিনশট:</b> ${photo ? photo.name : "দেওয়া হয়নি"}</p>
+      `;
+
+      document.getElementById("previewModal").classList.remove("hidden");
+      document.getElementById("previewModal").classList.add("flex");
+    });
+
+    async function confirmAndSend() {
+      const p = state.pendingPayload;
+      if (!p) return;
+
+      const btn = document.getElementById("confirmSendBtn");
+      const status = document.getElementById("formStatus");
+      btn.disabled = true;
+      btn.textContent = "পাঠানো হচ্ছে...";
+
+      const caption = [
+        "নতুন রেজিস্ট্রেশন (ঢাকা টিম ২০২৬)",
+        "নাম: " + p.fullName,
+        "ফোন: " + p.phone,
+        "বয়স: " + p.age,
+        "পেশা: " + p.profession,
+        "অভিজ্ঞতা: " + p.experience,
+        "এলাকা: " + p.area,
+        "শিফট: " + p.shift,
+        "প্যাকেজ: " + p.pkgLabel,
+        "বিকাশ TrxID: " + p.trxId
+      ].join("\n");
+      state.lastReceiptText = caption;
+
+      let subs = [];
+      try { subs = JSON.parse(localStorage.getItem(SUB_KEY)) || []; } catch { subs = []; }
+      subs.unshift({
+        fullName: p.fullName, phone: p.phone, area: p.area,
+        pkgLabel: p.pkgLabel, trxId: p.trxId, time: p.time
+      });
+      localStorage.setItem(SUB_KEY, JSON.stringify(subs.slice(0, 50)));
+
+      let sentOk = false;
+      const base = `https://api.telegram.org/bot${state.cfg.botToken}`;
+      try {
+        let res;
+        if (p.photo) {
+          const fd = new FormData();
+          fd.append("chat_id", state.cfg.chatId);
+          fd.append("caption", caption);
+          fd.append("photo", p.photo);
+          res = await fetch(`${base}/sendPhoto`, { method: "POST", body: fd });
+        } else {
+          res = await fetch(`${base}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: state.cfg.chatId, text: caption })
+          });
+        }
+        const data = await res.json();
+        sentOk = Boolean(res.ok && data.ok);
+      } catch {
+        sentOk = false;
+      }
+
+      closePreview();
+
+      const badge = document.getElementById("receiptBadge");
+      const note = document.getElementById("receiptNote");
+      if (sentOk) {
+        badge.className = "inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 mb-1";
+        badge.textContent = "সফলভাবে গৃহীত";
+        note.textContent = "আপনার তথ্য টেলিগ্রামে পাঠানো হয়েছে।";
+        status.className = "text-center text-xs font-semibold text-emerald-700";
+        status.textContent = "সফল! তথ্য টেলিগ্রামে পাঠানো হয়েছে।";
+      } else {
+        badge.className = "inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 mb-1";
+        badge.textContent = "রিসিট তৈরি হয়েছে";
+        note.textContent = "বটে সরাসরি যায়নি—নিচের 'তথ্য কপি করুন' বাটন চেপে Telegram-এ পাঠান।";
+        status.className = "text-center text-xs font-semibold text-amber-700";
+        status.textContent = "রিসিট তৈরি হয়েছে (টেলিগ্রাম বটে Start দেওয়া আছে কি না চেক করুন)।";
+      }
+      status.classList.remove("hidden");
+
+      document.getElementById("receiptBody").innerHTML = `
+        <p><b>নাম:</b> ${p.fullName}</p>
+        <p><b>ফোন:</b> ${p.phone}</p>
+        <p><b>এলাকা:</b> ${p.area}</p>
+        <p><b>শিফট:</b> ${p.shift}</p>
+        <p><b>প্যাকেজ:</b> ${p.pkgLabel}</p>
+        <p><b>TrxID:</b> ${p.trxId}</p>
+        <p class="text-[10px] text-slate-400 pt-1">সময়: ${p.time}</p>
+      `;
+      document.getElementById("receiptModal").classList.remove("hidden");
+      document.getElementById("receiptModal").classList.add("flex");
+
+      document.getElementById("registrationForm").reset();
+      updateProgress();
+
+      btn.disabled = false;
+      btn.textContent = "কনফার্ম ও পাঠান";
+      state.pendingPayload = null;
+    }
+
+    applyCfg();
+  </script>
+</body>
+</html>
