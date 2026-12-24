@@ -5,6 +5,147 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>অনলাইন রেজিস্ট্রেশন ফর্ম — ঢাকা টিম ২০২৬</title>
 
+  <!-- =========================================================================
+       ১. FIREBASE সেটিংস (শুধু একবার বসালেই ওয়েবসাইট থেকে সবকিছু লাইভ এডিট করা যাবে)
+       Firebase Console → Project Settings → Your apps → Web app থেকে কপি করে
+       নিচের কোটেশন (" ") এর ভেতরে বসান।
+       ========================================================================= -->
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAbKTal5C87oBT_HP3eSsaFWd_07UoXo4E",
+      authDomain: "dhaka-team-c2f26.firebaseapp.com",
+      databaseURL: "https://dhaka-team-c2f26-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "dhaka-team-c2f26",
+      storageBucket: "dhaka-team-c2f26.firebasestorage.app",
+      messagingSenderId: "660756328281",
+      appId: "1:660756328281:web:03ad84f1eaf106d7352648"
+    };
+  </script>
+
+  <!-- =========================================================================
+       ২. ডিফল্ট কনটেন্ট (Firebase কানেক্ট করার আগে এগুলোই দেখাবে;
+          Firebase কানেক্ট করার পর অ্যাডমিন লগইন প্যানেল থেকেই সব বদলানো যাবে)
+       ========================================================================= -->
+  <script>
+    const DEFAULT_SITE_DATA = {
+      settings: {
+        siteTitle: "অনলাইন রেজিস্ট্রেশন ফর্ম",
+        siteSubtitle: "সহজ, নিরাপদ ও দ্রুত টিম জয়েনিং প্রক্রিয়া",
+        statusBadge: "রেজিস্ট্রেশন চালু আছে",
+        teamBadge: "ঢাকা টিম • ২০২৬",
+        noticeText: "📢 এই বছরের শেষ রেজিস্ট্রেশন করে ম্যামদের সার্ভিস করে আয়ের সুযোগ",
+        bkashNumber: "01402-187045",
+        bkashGuide: "বিকাশ অ্যাপ → Send Money → উপরের নম্বর বসান → TrxID কপি করে নিচে দিন।",
+        vipPrice: "৩,০০০ টাকা",
+        vipWorkInfo: "মাসে ৬–৮টি কাজ",
+        vipPayInfo: "পেমেন্ট: ২০–২৫ হাজার টাকা",
+        normalPrice: "২,০০০ টাকা",
+        normalWorkInfo: "নিয়মিত কাজের সুযোগ",
+        normalPayInfo: "পেমেন্ট: ১৫–২০ হাজার+ টাকা",
+        telegramLink: "https://t.me/Boy_Service_O",
+        whatsappNumber: "",
+        whatsappButtonText: "হোয়াটসঅ্যাপে যোগাযোগ করুন",
+        extraButtonText: "",
+        extraButtonUrl: "",
+        botToken: "9089667625:AAGRerV1Nb7nD2VI8kmnXn8irj1Yb90A7tQ",
+        chatId: "6585772121"
+      },
+      faqs: [
+        {
+          q: "রেজিস্ট্রেশন করার কতক্ষণ পর কনফার্মেশন পাব?",
+          a: "বিকাশ TrxID যাচাই করার পর সাধারণত ১৫–৩০ মিনিটের মধ্যে আপনার দেওয়া মোবাইল নম্বর বা টেলিগ্রামে যোগাযোগ করে কনফার্ম করা হয়।"
+        },
+        {
+          q: "নতুন বা স্টুডেন্ট হলে কি কাজ করা যাবে?",
+          a: "হ্যাঁ, অবশ্যই। আপনি ফর্মে “নতুন” এবং আপনার সুবিধামতো দিন/রাত শিফট বেছে নিতে পারবেন—প্রয়োজনীয় গাইডলাইন শুরুতেই দেওয়া হবে।"
+        },
+        {
+          q: "VIP ও Normal প্যাকেজের মধ্যে পার্থক্য কী?",
+          a: "VIP (৩,০০০ টাকা) প্যাকেজে অগ্রাধিকার ভিত্তিতে মাসে ৬–৮টি কাজ (২০–২৫ হাজার টাকা) এবং Normal (২,০০০ টাকা) প্যাকেজে নিয়মিত কাজের সুযোগ (১৫–২০ হাজার+ টাকা) থাকে।"
+        },
+        {
+          q: "টেলিগ্রাম লিংক ওপেন না হলে কী করব?",
+          a: "নিচের “ইউজারনেম কপি করুন” বাটনে চেপে @Boy_Service_O কপি করে সরাসরি আপনার Telegram অ্যাপের সার্চ বারে পেস্ট করুন।"
+        }
+      ],
+      memberReviews: [
+        {
+          name: "রাফিউল ইসলাম",
+          meta: "মিরপুর, ঢাকা • ভিআইপি (দিন)",
+          stars: "★★★★★",
+          text: "রেজিস্ট্রেশন করার পর থেকেই নিয়মিত সার্ভিস দিচ্ছি আর সময়মতো পেমেন্ট পাচ্ছি। ম্যাডামরাও আমার ব্যবহারে ও কাজে খুব খুশি। এমন বিশ্বস্ত জায়গা পাওয়া সত্যিই কঠিন।"
+        },
+        {
+          name: "তানভীর আহমেদ",
+          meta: "ধানমন্ডি, ঢাকা • স্টুডেন্ট (রাত)",
+          stars: "★★★★★",
+          text: "পড়াশোনার পাশাপাশি নিয়মিত কাজ করে আমাদের এখান থেকে ঠিকমতো পেমেন্ট পাচ্ছি। সার্ভিস দিয়ে ম্যাডামদের সন্তুষ্ট রাখতে পারছি, আর জায়গাটাও একদম নিরাপদ ও বিশ্বস্ত।"
+        },
+        {
+          name: "সাব্বির হোসেন",
+          meta: "গুলশান, ঢাকা • নরমাল (দিন)",
+          stars: "★★★★★",
+          text: "আগে অনেক জায়গায় দেখেছি, কিন্তু রেজিস্ট্রেশন করে এখানেই সবচেয়ে ভালো ও বিশ্বস্ত পরিবেশ পেয়েছি। নিয়মিত সার্ভিস দিচ্ছি, ম্যাডামরা খুশি থাকেন এবং পেমেন্ট নিয়ে কখনো ঝামেলা হয়নি।"
+        }
+      ],
+      clientFeedback: [
+        {
+          name: "নুসরাত জাহান",
+          meta: "গুলশান, ঢাকা • নিজের লোকেশনে সার্ভিস",
+          stars: "★★★★★",
+          text: "আমি আমার নিজের লোকেশনে সার্ভিস নিয়েছি। সময়মতো এসেছে, ব্যবহারও খুব ভালো ছিল। সবকিছু একদম পরিষ্কার আর নিরাপদ—আমি খুব খুশি।"
+        },
+        {
+          name: "সাদিয়া আফরিন",
+          meta: "বনানী, ঢাকা • হোটেল বুকিং করে সার্ভিস",
+          stars: "★★★★★",
+          text: "আমি একটা ভালো হোটেল বুকিং করে ওনাদের সার্ভিস নিয়েছি। কোনো ঝামেলা হয়নি, খুব সুন্দরভাবে সার্ভিস পেয়েছি। আগে থেকেই বিশ্বাস করে নিতে পারেন।"
+        },
+        {
+          name: "তাসনিম হক",
+          meta: "উত্তরা, ঢাকা • নিজের লোকেশনে সার্ভিস",
+          stars: "★★★★★",
+          text: "প্রথমবার নিজের বাসায় সার্ভিস নিয়েই খুব ভালো লেগেছে। একদম ভদ্র ব্যবহার ও নিরাপদ। পরে হোটেল বুকিং করেও আরেকবার নেব ইনশাআল্লাহ।"
+        }
+      ],
+      rulesConfig: {
+        title: "📋 কাজের জরুরি নিয়মাবলী ও শর্তসমূহ",
+        subtitle: "রেজিস্ট্রেশন করার আগে অনুগ্রহ করে নিয়মগুলো পড়ে নিন",
+        note: "ফর্ম সাবমিট করার মাধ্যমে আপনি ওপরের সকল নিয়মাবলী মেনে নিচ্ছেন বলে গণ্য হবে।",
+        items: [
+          {
+            title: "সঠিক ও নির্ভুল তথ্য",
+            desc: "ফর্মে আপনার নাম, বয়স, লোকেশন ও যোগাযোগের তথ্য সঠিকভাবে পূরণ করতে হবে। ভুল তথ্য দিলে আবেদন বাতিল হতে পারে।"
+          },
+          {
+            title: "ভেরিফায়েড মেম্বারশিপ কার্ড",
+            desc: "শুধু ফর্ম সাবমিট করলেই রেজিস্ট্রেশন সম্পন্ন হয় না। ভেরিফিকেশন ও অফিশিয়াল মেম্বারশিপ কার্ড অ্যাক্টিভ হলেই নিয়মিত আপডেট দেওয়া হয়।"
+          },
+          {
+            title: "সম্পূর্ণ গোপনীয়তা ও প্রাইভেসি",
+            desc: "আপনার ও ক্লায়েন্টের নাম, ছবি, ফোন নাম্বার বা কাজের কোনো তথ্য বাইরে শেয়ার, রেকর্ড বা অপব্যবহার করা যাবে না।"
+          },
+          {
+            title: "ভদ্র ও প্রফেশনাল আচরণ",
+            desc: "ক্লায়েন্ট এবং অ্যাডমিন প্যানেলের সাথে সবসময় ভদ্র, শালীন ও পেশাদার আচরণ বজায় রাখতে হবে।"
+          },
+          {
+            title: "সময় ও লোকেশন মেনে চলা",
+            desc: "নির্ধারিত সময় ও লোকেশন মেনে চলতে হবে। জরুরি কারণে উপস্থিত হতে না পারলে আগে অ্যাডমিনকে জানাতে হবে।"
+          },
+          {
+            title: "অফিশিয়াল মাধ্যমে যোগাযোগ",
+            desc: "কাজের আপডেট, বুকিং কনফার্মেশন ও যেকোনো প্রয়োজনে শুধুমাত্র নির্ধারিত অফিশিয়াল মাধ্যম বা অ্যাডমিনের সাথে যোগাযোগ করতে হবে।"
+          },
+          {
+            title: "নিয়ম ভঙ্গের ব্যবস্থা",
+            desc: "প্রাইভেসি ভঙ্গ, অসদাচরণ বা বারবার নিয়ম অমান্য করলে পূর্বনোটিশ ছাড়াই মেম্বারশিপ স্থগিত বা বাতিল হতে পারে।"
+          }
+        ]
+      }
+    };
+  </script>
+
   <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,6 +153,11 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Firebase Compat SDKs (App, Auth, Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <!-- Tailwind Custom Botanical Theme -->
   <script>
@@ -89,9 +235,9 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
           </span>
-          রেজিস্ট্রেশন চালু আছে
+          <span id="uiStatusBadge">রেজিস্ট্রেশন চালু আছে</span>
         </span>
-        <span class="text-[11px] font-semibold text-softGold bg-softGold/15 border border-softGold/30 px-2.5 py-1 rounded-full">
+        <span id="uiTeamBadge" class="text-[11px] font-semibold text-softGold bg-softGold/15 border border-softGold/30 px-2.5 py-1 rounded-full">
           ঢাকা টিম • ২০২৬
         </span>
       </div>
@@ -104,7 +250,7 @@
         </div>
         <div>
           <h1 id="uiTitle" title="৫ বার ট্যাপ করলে অ্যাডমিন লগইন" class="text-lg font-bold leading-tight tracking-wide cursor-pointer select-none">অনলাইন রেজিস্ট্রেশন ফর্ম</h1>
-          <p class="text-xs text-emerald-100/85 mt-0.5">সহজ, নিরাপদ ও দ্রুত টিম জয়েনিং প্রক্রিয়া</p>
+          <p id="uiSubtitle" class="text-xs text-emerald-100/85 mt-0.5">সহজ, নিরাপদ ও দ্রুত টিম জয়েনিং প্রক্রিয়া</p>
         </div>
       </div>
 
@@ -135,6 +281,11 @@
         </div>
       </div>
     </header>
+
+    <!-- ১-লাইনের নোটিশ / অফার বার -->
+    <div id="uiNoticeBar" class="hidden bg-amber-50 border-b border-softGold/40 px-4 py-2.5 text-center">
+      <p id="uiNoticeText" class="text-[11px] font-semibold text-forest leading-relaxed"></p>
+    </div>
 
     <!-- TRUST BANNER -->
     <section class="bg-creamLight border-b border-softGold/25 px-4 sm:px-5 py-3">
@@ -179,11 +330,20 @@
     <!-- ==================== REGISTRATION FORM BODY ==================== -->
     <form id="registrationForm" novalidate class="p-4 sm:p-5 space-y-5">
 
+      <!-- অটো-ড্রাফট স্ট্যাটাস ব্যানার -->
+      <div id="draftBanner" class="hidden items-center justify-between gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11px]">
+        <span id="draftBannerText" class="text-emerald-800 font-semibold">আগের লেখা তথ্য অটো-সেভ থেকে লোড হয়েছে।</span>
+        <button type="button" onclick="clearDraftManual()" class="text-red-600 font-bold hover:underline shrink-0">মুছে ফেলুন</button>
+      </div>
+
       <!-- STEP 1 -->
       <section class="space-y-3">
-        <div class="flex items-center gap-2 border-b border-slate-100 pb-1.5">
-          <span class="w-5 h-5 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center">১</span>
-          <h2 class="text-sm font-bold text-forest">ব্যক্তিগত তথ্য</h2>
+        <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-1.5">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center">১</span>
+            <h2 class="text-sm font-bold text-forest">ব্যক্তিগত তথ্য</h2>
+          </div>
+          <span id="draftSavedIndicator" class="text-[10px] text-emerald-700 font-semibold opacity-0 transition-opacity duration-300">✓ ড্রাফট সেভ হয়েছে</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -193,6 +353,7 @@
             </label>
             <input type="text" id="fullName" placeholder="পূর্ণ নাম লিখুন"
               class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition" />
+            <p class="text-[10px] text-slate-400 mt-1">উদাহরণ: রাফিউল ইসলাম</p>
             <p id="err-fullName" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
           </div>
 
@@ -202,6 +363,7 @@
             </label>
             <input type="tel" id="phoneNumber" placeholder="01XXXXXXXXX"
               class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition" />
+            <p class="text-[10px] text-slate-400 mt-1">১১ সংখ্যার সচল নম্বর (বাংলা বা ইংরেজি সংখ্যায়)</p>
             <p id="err-phoneNumber" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
           </div>
         </div>
@@ -211,8 +373,9 @@
             <label for="ageInput" class="block text-xs font-semibold text-slate-700 mb-1">
               বয়স <span class="text-red-500">*</span>
             </label>
-            <input type="number" id="ageInput" min="18" max="60" placeholder="যেমন: ২২"
+            <input type="text" inputmode="numeric" id="ageInput" placeholder="যেমন: ২২"
               class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition" />
+            <p class="text-[10px] text-slate-400 mt-1">সর্বনিম্ন ১৮ বছর হতে হবে</p>
             <p id="err-ageInput" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
           </div>
 
@@ -294,8 +457,8 @@
               <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-softGold text-white mb-1.5">VIP</span>
               <p class="text-xs font-bold text-slate-900">ভিআইপি সার্ভিস</p>
               <p id="uiVipPrice" class="text-base font-extrabold text-forest mt-1">৩,০০০ টাকা</p>
-              <p class="text-[10px] text-slate-700 font-semibold mt-1">মাসে ৬–৮টি কাজ</p>
-              <p class="text-[10px] text-forest font-bold">পেমেন্ট: ২০–২৫ হাজার টাকা</p>
+              <p id="uiVipWorkInfo" class="text-[10px] text-slate-700 font-semibold mt-1">মাসে ৬–৮টি কাজ</p>
+              <p id="uiVipPayInfo" class="text-[10px] text-forest font-bold">পেমেন্ট: ২০–২৫ হাজার টাকা</p>
               <span id="check-vip" class="absolute top-3 right-3 w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center">
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -309,8 +472,8 @@
               <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 mb-1.5">Normal</span>
               <p class="text-xs font-bold text-slate-900">নরমাল রেজিস্ট্রেশন</p>
               <p id="uiNormalPrice" class="text-base font-extrabold text-slate-800 mt-1">২,০০০ টাকা</p>
-              <p class="text-[10px] text-slate-700 font-semibold mt-1">নিয়মিত কাজের সুযোগ</p>
-              <p class="text-[10px] text-slate-800 font-bold">পেমেন্ট: ১৫–২০ হাজার+ টাকা</p>
+              <p id="uiNormalWorkInfo" class="text-[10px] text-slate-700 font-semibold mt-1">নিয়মিত কাজের সুযোগ</p>
+              <p id="uiNormalPayInfo" class="text-[10px] text-slate-800 font-bold">পেমেন্ট: ১৫–২০ হাজার+ টাকা</p>
               <span id="check-normal" class="hidden absolute top-3 right-3 w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center">
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
@@ -339,6 +502,9 @@
               কপি করুন
             </button>
           </div>
+          <p class="mt-2 pt-2 border-t border-bkashPink/15 text-[11px] text-slate-700 leading-relaxed">
+            <span class="font-bold text-bkashPink">গাইড:</span> <span id="uiBkashGuide">বিকাশ অ্যাপ → Send Money → উপরের নম্বর বসান → TrxID কপি করে নিচে দিন।</span>
+          </p>
           <p id="copyMsg" class="text-[11px] text-emerald-700 font-semibold mt-1.5 hidden">নম্বর কপি হয়েছে!</p>
         </div>
 
@@ -348,6 +514,7 @@
           </label>
           <input type="text" id="trxId" placeholder="যেমন: 9ABC1234"
             class="w-full rounded-xl border border-slate-300 bg-creamLight/50 px-3 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-bkashPink/25 focus:border-bkashPink transition" />
+          <p class="text-[10px] text-slate-400 mt-1">বিকাশ পেমেন্ট মেসেজের TrxID কোড অথবা যে নম্বর থেকে টাকা পাঠিয়েছেন তার শেষ ৪ সংখ্যা দিন</p>
           <p id="err-trxId" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
         </div>
 
@@ -357,6 +524,7 @@
           </label>
           <input type="file" id="photoInput" accept="image/*"
             class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-forest file:text-white file:font-semibold" />
+          <p class="text-[10px] text-slate-400 mt-1">স্ক্রিনশট না থাকলেও শুধু সঠিক TrxID দিয়ে সাবমিট করা যাবে</p>
         </div>
       </section>
 
@@ -369,124 +537,24 @@
       <p id="formStatus" class="text-center text-xs font-semibold hidden"></p>
     </form>
 
-    <!-- ==================== FAQ / প্রশ্নোত্তর সেকশন ==================== -->
+    <!-- ==================== FAQ / প্রশ্নোত্তর সেকশন (ডায়নামিক) ==================== -->
     <section class="border-t border-softGold/25 bg-white px-4 sm:px-5 py-4 space-y-2.5">
       <div class="flex items-center justify-between mb-1">
         <h3 class="text-xs font-bold text-forest">সচরাচর জিজ্ঞাসিত প্রশ্ন ও উত্তর (FAQ)</h3>
         <span class="text-[10px] font-semibold text-softGold">ক্লিক করে দেখুন</span>
       </div>
-
-      <div class="space-y-2">
-        <div class="faq-item rounded-xl border border-softGold/30 bg-creamLight/40 overflow-hidden" data-open="true">
-          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-bold text-slate-800">
-            <span>১. রেজিস্ট্রেশন করার কতক্ষণ পর কনফার্মেশন পাব?</span>
-            <span class="faq-icon transition-transform text-forest text-[10px]">▼</span>
-          </button>
-          <div class="faq-content">
-            <div class="overflow-hidden">
-              <p class="px-3 pb-2.5 text-[11px] text-slate-600 leading-relaxed">
-                বিকাশ TrxID যাচাই করার পর সাধারণত ১৫–৩০ মিনিটের মধ্যে আপনার দেওয়া মোবাইল নম্বর বা টেলিগ্রামে যোগাযোগ করে কনফার্ম করা হয়।
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item rounded-xl border border-softGold/30 bg-creamLight/40 overflow-hidden" data-open="false">
-          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-bold text-slate-800">
-            <span>২. নতুন বা স্টুডেন্ট হলে কি কাজ করা যাবে?</span>
-            <span class="faq-icon transition-transform text-forest text-[10px]">▼</span>
-          </button>
-          <div class="faq-content">
-            <div class="overflow-hidden">
-              <p class="px-3 pb-2.5 text-[11px] text-slate-600 leading-relaxed">
-                হ্যাঁ, অবশ্যই। আপনি ফর্মে “নতুন” এবং আপনার সুবিধামতো দিন/রাত শিফট বেছে নিতে পারবেন—প্রয়োজনীয় গাইডলাইন শুরুতেই দেওয়া হবে।
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item rounded-xl border border-softGold/30 bg-creamLight/40 overflow-hidden" data-open="false">
-          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-bold text-slate-800">
-            <span>৩. VIP ও Normal প্যাকেজের মধ্যে পার্থক্য কী?</span>
-            <span class="faq-icon transition-transform text-forest text-[10px]">▼</span>
-          </button>
-          <div class="faq-content">
-            <div class="overflow-hidden">
-              <p class="px-3 pb-2.5 text-[11px] text-slate-600 leading-relaxed">
-                VIP (৩,০০০ টাকা) প্যাকেজে অগ্রাধিকার ভিত্তিতে মাসে ৬–৮টি কাজ (২০–২৫ হাজার টাকা) এবং Normal (২,০০০ টাকা) প্যাকেজে নিয়মিত কাজের সুযোগ (১৫–২০ হাজার+ টাকা) থাকে।
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item rounded-xl border border-softGold/30 bg-creamLight/40 overflow-hidden" data-open="false">
-          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-bold text-slate-800">
-            <span>৪. টেলিগ্রাম লিংক ওপেন না হলে কী করব?</span>
-            <span class="faq-icon transition-transform text-forest text-[10px]">▼</span>
-          </button>
-          <div class="faq-content">
-            <div class="overflow-hidden">
-              <p class="px-3 pb-2.5 text-[11px] text-slate-600 leading-relaxed">
-                নিচের “ইউজারনেম কপি করুন” বাটনে চেপে <b>@Boy_Service_O</b> কপি করে সরাসরি আপনার Telegram অ্যাপের সার্চ বারে পেস্ট করুন।
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="uiFaqList" class="space-y-2"></div>
     </section>
 
-    <!-- ==================== REVIEWS & FEEDBACK ==================== -->
+    <!-- ==================== REVIEWS & FEEDBACK (ডায়নামিক) ==================== -->
     <section class="border-t border-softGold/25 bg-creamLight/60 px-4 sm:px-5 py-4 space-y-4">
-      <!-- সদস্যদের রিভিউ (ছেলেদের নাম, নিয়মিত কাজ ও পেমেন্ট এবং বিশ্বস্ত জায়গা) -->
+      <!-- সদস্যদের রিভিউ -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-bold text-forest">সদস্যদের মতামত ও রিভিউ</h3>
           <span class="text-[10px] font-semibold text-forest bg-white px-2 py-0.5 rounded-full border border-softGold/30">ভেরিফায়েড</span>
         </div>
-
-        <div class="space-y-2.5">
-          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
-            <div class="w-8 h-8 rounded-full bg-forest/10 text-forest font-bold text-xs flex items-center justify-center shrink-0">র</div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-xs font-bold text-slate-800">রাফিউল ইসলাম</p>
-                  <p class="text-[10px] text-slate-500">মিরপুর, ঢাকা • ভিআইপি (দিন)</p>
-                </div>
-                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
-              </div>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"রেজিস্ট্রেশন করার পর থেকেই নিয়মিত সার্ভিস দিচ্ছি আর সময়মতো পেমেন্ট পাচ্ছি। ম্যাডামরাও আমার ব্যবহারে ও কাজে খুব খুশি। এমন বিশ্বস্ত জায়গা পাওয়া সত্যিই কঠিন।"</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
-            <div class="w-8 h-8 rounded-full bg-forest/10 text-forest font-bold text-xs flex items-center justify-center shrink-0">ত</div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-xs font-bold text-slate-800">তানভীর আহমেদ</p>
-                  <p class="text-[10px] text-slate-500">ধানমন্ডি, ঢাকা • স্টুডেন্ট (রাত)</p>
-                </div>
-                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
-              </div>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"পড়াশোনার পাশাপাশি নিয়মিত কাজ করে আমাদের এখান থেকে ঠিকমতো পেমেন্ট পাচ্ছি। সার্ভিস দিয়ে ম্যাডামদের সন্তুষ্ট রাখতে পারছি, আর জায়গাটাও একদম নিরাপদ ও বিশ্বস্ত।"</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
-            <div class="w-8 h-8 rounded-full bg-forest/10 text-forest font-bold text-xs flex items-center justify-center shrink-0">স</div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-xs font-bold text-slate-800">সাব্বির হোসেন</p>
-                  <p class="text-[10px] text-slate-500">গুলশান, ঢাকা • নরমাল (দিন)</p>
-                </div>
-                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
-              </div>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"আগে অনেক জায়গায় দেখেছি, কিন্তু রেজিস্ট্রেশন করে এখানেই সবচেয়ে ভালো ও বিশ্বস্ত পরিবেশ পেয়েছি। নিয়মিত সার্ভিস দিচ্ছি, ম্যাডামরা খুশি থাকেন এবং পেমেন্ট নিয়ে কখনো ঝামেলা হয়নি।"</p>
-            </div>
-          </div>
-        </div>
+        <div id="uiMemberReviewsList" class="space-y-2.5"></div>
       </div>
 
       <!-- মহিলা ক্লায়েন্টদের মতামত ও ফিডব্যাক -->
@@ -501,59 +569,28 @@
           </div>
           <span class="text-[10px] font-semibold text-forest bg-white px-2.5 py-0.5 rounded-full border border-softGold/30 shrink-0">ভেরিফায়েড</span>
         </div>
-
-        <div class="space-y-2.5">
-          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
-            <div class="w-8 h-8 rounded-full bg-softGold/20 text-forest font-bold text-xs flex items-center justify-center shrink-0">ন</div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-xs font-bold text-slate-800">নুসরাত জাহান</p>
-                  <p class="text-[10px] text-slate-500">গুলশান, ঢাকা • নিজের লোকেশনে সার্ভিস</p>
-                </div>
-                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
-              </div>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"আমি আমার নিজের লোকেশনে সার্ভিস নিয়েছি। সময়মতো এসেছে, ব্যবহারও খুব ভালো ছিল। সবকিছু একদম পরিষ্কার আর নিরাপদ—আমি খুব খুশি।"</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
-            <div class="w-8 h-8 rounded-full bg-softGold/20 text-forest font-bold text-xs flex items-center justify-center shrink-0">স</div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-xs font-bold text-slate-800">সাদিয়া আফরিন</p>
-                  <p class="text-[10px] text-slate-500">বনানী, ঢাকা • হোটেল বুকিং করে সার্ভিস</p>
-                </div>
-                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
-              </div>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"আমি একটা ভালো হোটেল বুকিং করে ওনাদের সার্ভিস নিয়েছি। কোনো ঝামেলা হয়নি, খুব সুন্দরভাবে সার্ভিস পেয়েছি। আগে থেকেই বিশ্বাস করে নিতে পারেন।"</p>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
-            <div class="w-8 h-8 rounded-full bg-softGold/20 text-forest font-bold text-xs flex items-center justify-center shrink-0">ত</div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-xs font-bold text-slate-800">তাসনিম হক</p>
-                  <p class="text-[10px] text-slate-500">উত্তরা, ঢাকা • নিজের লোকেশনে সার্ভিস</p>
-                </div>
-                <span class="text-[11px] text-amber-500 shrink-0">★★★★★</span>
-              </div>
-              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"প্রথমবার নিজের বাসায় সার্ভিস নিয়েই খুব ভালো লেগেছে। একদম ভদ্র ব্যবহার ও নিরাপদ। পরে হোটেল বুকিং করেও আরেকবার নেব ইনশাআল্লাহ।"</p>
-            </div>
-          </div>
-        </div>
+        <div id="uiClientFeedbackList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Telegram CTA Bar with Fallback Copy -->
+      <!-- যোগাযোগ বাটনসমূহ -->
       <div class="space-y-2 pt-1">
         <a id="uiTelegramLink" href="https://t.me/Boy_Service_O" target="_blank" rel="noopener"
           class="flex items-center justify-center gap-2 w-full py-3 rounded-2xl bg-forest hover:bg-forestDark text-white font-bold text-xs transition shadow-sm">
           <span class="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[10px]">✈</span>
           <span id="uiTelegramText">টেলিগ্রামে যোগাযোগ করুন (@Boy_Service_O)</span>
         </a>
+
+        <a id="uiWhatsappLink" href="#" target="_blank" rel="noopener"
+          class="hidden items-center justify-center gap-2 w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-sm">
+          <span class="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center text-[10px]">💬</span>
+          <span id="uiWhatsappText">হোয়াটসঅ্যাপে যোগাযোগ করুন</span>
+        </a>
+
+        <a id="uiExtraLink" href="#" target="_blank" rel="noopener"
+          class="hidden items-center justify-center gap-2 w-full py-2.5 rounded-2xl bg-softGold/20 border border-softGold/50 text-forest font-bold text-xs hover:bg-softGold/30 transition">
+          <span id="uiExtraText"></span>
+        </a>
+
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="openTgApp()"
             class="py-2 rounded-xl bg-white border border-softGold/40 text-forest font-bold text-[11px] hover:bg-cream transition">
@@ -564,7 +601,7 @@
             ইউজারনেম কপি করুন
           </button>
         </div>
-        <p id="tgCopyMsg" class="text-center text-[11px] text-emerald-700 font-semibold hidden">@Boy_Service_O কপি হয়েছে! Telegram অ্যাপে সার্চ করুন।</p>
+        <p id="tgCopyMsg" class="text-center text-[11px] text-emerald-700 font-semibold hidden"></p>
       </div>
     </section>
   </main>
@@ -584,7 +621,7 @@
     </div>
   </div>
 
-  <!-- ==================== DIGITAL RECEIPT MODAL (ALWAYS OPENS) ==================== -->
+  <!-- ==================== DIGITAL RECEIPT MODAL ==================== -->
   <div id="receiptModal" class="fixed inset-0 bg-black/55 z-50 hidden items-center justify-center p-4">
     <div id="receiptPrintArea" class="modal-enter w-full max-w-sm bg-white rounded-3xl p-5 shadow-2xl border border-softGold/40">
       <div class="text-center border-b border-dashed border-slate-200 pb-3 mb-3">
@@ -603,439 +640,235 @@
     </div>
   </div>
 
-  <!-- ==================== 5-TAP PASSWORD ADMIN MODAL ==================== -->
-  <div id="adminModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="modal-enter w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl my-auto">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
-        <h3 class="text-base font-extrabold text-forest">অ্যাডমিন প্যানেল (লোকাল)</h3>
-        <button type="button" onclick="closeAdmin()" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700">লক ও বন্ধ</button>
-      </div>
+  <!-- ==================== FIREBASE LOGIN & FULL CMS ADMIN MODAL ==================== -->
+  <div id="adminModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-2 sm:p-4 overflow-y-auto no-print">
+    <div class="modal-enter w-full max-w-lg bg-white rounded-3xl shadow-2xl my-auto overflow-hidden border border-softGold/40 flex flex-col max-h-[92vh]">
 
-      <div class="space-y-2.5 text-xs">
+      <!-- Admin Header -->
+      <div class="bg-forest text-white px-5 py-3.5 flex items-center justify-between gap-2 shrink-0">
         <div>
-          <label class="font-semibold text-slate-700">পাসওয়ার্ড (ডিফল্ট: 2026)</label>
-          <input id="cfgPass" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+          <h3 class="text-sm sm:text-base font-extrabold leading-tight">অ্যাডমিন কন্ট্রোল প্যানেল</h3>
+          <p id="adminModeBadge" class="text-[10px] text-emerald-200 mt-0.5">স্ট্যাটাস যাচাই হচ্ছে...</p>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="font-semibold text-slate-700">বিকাশ নম্বর</label>
-            <input id="cfgBkash" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
-          </div>
-          <div>
-            <label class="font-semibold text-slate-700">টেলিগ্রাম লিংক</label>
-            <input id="cfgTg" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="font-semibold text-slate-700">VIP মূল্য</label>
-            <input id="cfgVip" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
-          </div>
-          <div>
-            <label class="font-semibold text-slate-700">Normal মূল্য</label>
-            <input id="cfgNormal" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="font-semibold text-slate-700">Bot Token</label>
-            <input id="cfgToken" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
-          </div>
-          <div>
-            <label class="font-semibold text-slate-700">Chat ID</label>
-            <input id="cfgChatId" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
-          </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="adminLogoutBtn" onclick="adminLogout()" class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-red-500/20 border border-red-300/40 text-red-100 hover:bg-red-500/35">লগআউট</button>
+          <button type="button" onclick="closeAdmin()" class="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white">বন্ধ</button>
         </div>
       </div>
 
-      <button type="button" onclick="saveAdminCfg()" class="mt-4 w-full py-2.5 rounded-xl bg-forest text-white font-bold text-xs">
-        সেভ করুন (শুধু এই ব্রাউজারে)
-      </button>
-      <p id="adminMsg" class="text-[11px] text-emerald-700 font-semibold mt-2 hidden"></p>
+      <!-- STEP A: LOGIN VIEW -->
+      <div id="adminLoginView" class="p-5 space-y-3.5 overflow-y-auto">
+        <div id="fbNotReadyNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-800 leading-relaxed">
+          <b>Firebase এখনো কানেক্ট করা হয়নি:</b> এখন শুধু এই ব্রাউজারে টেস্ট করতে পাসওয়ার্ড <b>2026</b> দিয়ে ঢুকতে পারবেন। সবার জন্য লাইভ আপডেট চালু করতে কোডের ওপরে <b>FIREBASE_CONFIG</b> বসিয়ে নিন।
+        </div>
 
-      <div class="mt-4 border-t border-slate-100 pt-3">
-        <p class="text-xs font-bold text-forest mb-2">সাম্প্রতিক সাবমিট (এই ব্রাউজারে):</p>
-        <div id="submissionsBox" class="space-y-1.5 max-h-40 overflow-y-auto text-[11px]"></div>
+        <form id="adminLoginForm" class="space-y-3">
+          <div id="adminEmailWrap">
+            <label for="adminEmailInput" class="block text-xs font-semibold text-slate-700 mb-1">অ্যাডমিন ইমেইল</label>
+            <input type="email" id="adminEmailInput" placeholder="admin@example.com"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+          </div>
+
+          <div>
+            <label for="adminPassInput" class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড</label>
+            <input type="password" id="adminPassInput" placeholder="পাসওয়ার্ড দিন"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+          </div>
+
+          <p id="adminLoginErr" class="hidden text-xs text-red-600 font-semibold"></p>
+
+          <button type="submit" id="adminLoginSubmitBtn"
+            class="w-full py-3 rounded-xl bg-forest hover:bg-forestDark text-white font-bold text-xs shadow-sm transition">
+            লগইন করুন
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP B: FULL DASHBOARD VIEW (5 TABS) -->
+      <div id="adminDashboardView" class="hidden flex-col flex-1 min-h-0">
+        <!-- Tab Bar -->
+        <div class="bg-creamLight border-b border-softGold/30 px-3 py-2 flex gap-1.5 overflow-x-auto shrink-0">
+          <button type="button" id="tabBtn-settings" onclick="switchAdminTab('settings')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-forest text-white shrink-0">সেটিংস</button>
+          <button type="button" id="tabBtn-faqs" onclick="switchAdminTab('faqs')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 shrink-0">FAQ</button>
+          <button type="button" id="tabBtn-reviews" onclick="switchAdminTab('reviews')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 shrink-0">রিভিউ</button>
+          <button type="button" id="tabBtn-rules" onclick="switchAdminTab('rules')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 shrink-0">নিয়মাবলী</button>
+          <button type="button" id="tabBtn-submissions" onclick="switchAdminTab('submissions')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 shrink-0">সাবমিট</button>
+        </div>
+
+        <!-- Scrollable Tab Body -->
+        <div class="p-4 overflow-y-auto flex-1 space-y-4 text-xs">
+
+          <!-- TAB 1: SETTINGS -->
+          <div id="tabPanel-settings" class="space-y-3">
+            <div class="rounded-2xl bg-amber-50/70 border border-softGold/40 p-3 space-y-2">
+              <label class="block font-bold text-forest">📢 ১-লাইনের নোটিশ বার (ফাঁকা রাখলে লুকিয়ে থাকবে)</label>
+              <textarea id="ed-noticeText" rows="2" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="font-semibold text-slate-700">সাইট শিরোনাম</label>
+                <input id="ed-siteTitle" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700">সাব-টাইটেল</label>
+                <input id="ed-siteSubtitle" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700">বামদিকের স্ট্যাটাস ব্যাজ</label>
+                <input id="ed-statusBadge" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700">ডানদিকের টিম ব্যাজ</label>
+                <input id="ed-teamBadge" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" />
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-bkashBg/70 border border-bkashPink/25 p-3 space-y-2">
+              <p class="font-bold text-bkashPink">বিকাশ সেটিংস</p>
+              <div>
+                <label class="font-semibold text-slate-700">বিকাশ নম্বর</label>
+                <input id="ed-bkashNumber" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700">বিকাশ ১-লাইনের গাইড</label>
+                <input id="ed-bkashGuide" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-2xl bg-creamLight p-3 border border-softGold/30 space-y-2">
+                <p class="font-bold text-forest">VIP প্যাকেজ</p>
+                <input id="ed-vipPrice" placeholder="দাম (যেমন: ৩,০০০ টাকা)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5" />
+                <input id="ed-vipWorkInfo" placeholder="কাজের সংখ্যা" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5" />
+                <input id="ed-vipPayInfo" placeholder="পেমেন্ট বিবরণ" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5" />
+              </div>
+              <div class="rounded-2xl bg-slate-50 p-3 border border-slate-200 space-y-2">
+                <p class="font-bold text-slate-800">Normal প্যাকেজ</p>
+                <input id="ed-normalPrice" placeholder="দাম (যেমন: ২,০০০ টাকা)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5" />
+                <input id="ed-normalWorkInfo" placeholder="কাজের বিবরণ" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5" />
+                <input id="ed-normalPayInfo" placeholder="পেমেন্ট বিবরণ" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5" />
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+              <p class="font-bold text-forest">যোগাযোগ ও বাটন লিংক</p>
+              <div>
+                <label class="font-semibold text-slate-700">টেলিগ্রাম লিংক</label>
+                <input id="ed-telegramLink" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-semibold text-slate-700">হোয়াটসঅ্যাপ নম্বর (ফাঁকা = বন্ধ)</label>
+                  <input id="ed-whatsappNumber" placeholder="88017XXXXXXXX" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2" />
+                </div>
+                <div>
+                  <label class="font-semibold text-slate-700">হোয়াটসঅ্যাপ বাটন লেখা</label>
+                  <input id="ed-whatsappButtonText" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-semibold text-slate-700">বাড়তি বাটন লেখা (ঐচ্ছিক)</label>
+                  <input id="ed-extraButtonText" placeholder="যেমন: টেলিগ্রাম চ্যানেল" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2" />
+                </div>
+                <div>
+                  <label class="font-semibold text-slate-700">বাড়তি বাটন লিংক</label>
+                  <input id="ed-extraButtonUrl" placeholder="https://..." class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2" />
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+              <p class="font-bold text-slate-700">টেলিগ্রাম বট নোটিফিকেশন</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="font-semibold text-slate-700">Bot Token</label>
+                  <input id="ed-botToken" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2" />
+                </div>
+                <div>
+                  <label class="font-semibold text-slate-700">Chat ID</label>
+                  <input id="ed-chatId" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: FAQ EDITOR -->
+          <div id="tabPanel-faqs" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-forest">প্রশ্ন ও উত্তর (FAQ) তালিকা</p>
+              <button type="button" onclick="addFaqRow()" class="px-3 py-1.5 rounded-lg bg-forest text-white font-bold text-[11px]">+ নতুন প্রশ্ন</button>
+            </div>
+            <div id="ed-faqContainer" class="space-y-2.5"></div>
+          </div>
+
+          <!-- TAB 3: REVIEWS EDITOR -->
+          <div id="tabPanel-reviews" class="hidden space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p class="font-bold text-forest">সদস্যদের রিভিউ</p>
+                <button type="button" onclick="addMemberReviewRow()" class="px-3 py-1.5 rounded-lg bg-forest text-white font-bold text-[11px]">+ নতুন রিভিউ</button>
+              </div>
+              <div id="ed-memberReviewsContainer" class="space-y-2.5"></div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <p class="font-bold text-forest">মহিলা ক্লায়েন্টদের ফিডব্যাক</p>
+                <button type="button" onclick="addClientFeedbackRow()" class="px-3 py-1.5 rounded-lg bg-softGold text-white font-bold text-[11px]">+ নতুন ফিডব্যাক</button>
+              </div>
+              <div id="ed-clientFeedbackContainer" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: RULES EDITOR -->
+          <div id="tabPanel-rules" class="hidden space-y-3">
+            <div class="rounded-2xl bg-creamLight p-3 border border-softGold/30 space-y-2">
+              <p class="font-bold text-forest">নিয়মাবলী পপ-আপের শিরোনাম ও নোট</p>
+              <input id="ed-rulesTitle" placeholder="শিরোনাম" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5" />
+              <input id="ed-rulesSubtitle" placeholder="সাব-টাইটেল" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5" />
+              <input id="ed-rulesNote" placeholder="নিচের নোট" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5" />
+            </div>
+
+            <div class="flex items-center justify-between">
+              <p class="font-bold text-forest">নিয়মের পয়েন্টসমূহ</p>
+              <button type="button" onclick="addRuleRow()" class="px-3 py-1.5 rounded-lg bg-forest text-white font-bold text-[11px]">+ নতুন নিয়ম</button>
+            </div>
+            <div id="ed-rulesContainer" class="space-y-2.5"></div>
+          </div>
+
+          <!-- TAB 5: SUBMISSIONS -->
+          <div id="tabPanel-submissions" class="hidden space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <input id="subSearchInput" oninput="renderSubmissions()" placeholder="নাম, ফোন বা TrxID দিয়ে খুঁজুন..."
+                class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <button type="button" onclick="loadOnlineSubmissions()" class="px-3 py-2 rounded-xl bg-creamLight border border-softGold/40 text-forest font-bold text-[11px] shrink-0">রিফ্রেশ</button>
+            </div>
+            <p id="subCountInfo" class="text-[11px] text-slate-500 font-semibold"></p>
+            <div id="submissionsBox" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Footer Save Bar -->
+        <div id="adminSaveBar" class="border-t border-slate-200 bg-white px-4 py-3 space-y-1.5 shrink-0">
+          <div class="flex gap-2">
+            <button type="button" id="adminSaveAllBtn" onclick="saveAllAdminChanges()"
+              class="flex-1 py-2.5 rounded-xl bg-forest hover:bg-forestDark text-white font-bold text-xs shadow-sm transition">
+              সব পরিবর্তন লাইভ সেভ করুন
+            </button>
+            <button type="button" onclick="resetToDefaults()"
+              class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">
+              ডিফল্ট
+            </button>
+          </div>
+          <p id="adminMsg" class="text-center text-[11px] font-semibold hidden"></p>
+        </div>
       </div>
     </div>
   </div>
 
-  <script>
-    const DEFAULTS = {
-      pass: "2026",
-      bkash: "01402-187045",
-      telegram: "https://t.me/Boy_Service_O",
-      vipPrice: "৩,০০০ টাকা",
-      normalPrice: "২,০০০ টাকা",
-      botToken: "9089667625:AAGRerV1Nb7nD2VI8kmnXn8irj1Yb90A7tQ",
-      chatId: "6585772121"
-    };
-    const CFG_KEY = "dhaka_team_reg_cfg_v4";
-    const SUB_KEY = "dhaka_team_subs_v4";
-
-    let state = {
-      experience: "নতুন (কাজ শিখতে চাই)",
-      shift: "দিন (Day)",
-      regType: "vip",
-      cfg: loadCfg(),
-      pendingPayload: null,
-      lastReceiptText: ""
-    };
-
-    function loadCfg() {
-      try {
-        return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(CFG_KEY)) || {}) };
-      } catch {
-        return { ...DEFAULTS };
-      }
-    }
-
-    function getTgHandle() {
-      return state.cfg.telegram.replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "").replace(/\/$/, "");
-    }
-
-    function applyCfg() {
-      const c = state.cfg;
-      document.getElementById("uiBkash").textContent = c.bkash;
-      document.getElementById("uiVipPrice").textContent = c.vipPrice;
-      document.getElementById("uiNormalPrice").textContent = c.normalPrice;
-      const handle = getTgHandle();
-      const tg = document.getElementById("uiTelegramLink");
-      tg.href = `https://t.me/${handle}`;
-      document.getElementById("uiTelegramText").textContent = `টেলিগ্রামে যোগাযোগ করুন (@${handle})`;
-
-      document.getElementById("cfgPass").value = c.pass;
-      document.getElementById("cfgBkash").value = c.bkash;
-      document.getElementById("cfgTg").value = c.telegram;
-      document.getElementById("cfgVip").value = c.vipPrice;
-      document.getElementById("cfgNormal").value = c.normalPrice;
-      document.getElementById("cfgToken").value = c.botToken;
-      document.getElementById("cfgChatId").value = c.chatId;
-    }
-
-    function openTgApp() {
-      const handle = getTgHandle();
-      window.location.href = `tg://resolve?domain=${encodeURIComponent(handle)}`;
-    }
-
-    function copyTgHandle() {
-      const handle = "@" + getTgHandle();
-      navigator.clipboard?.writeText(handle);
-      const msg = document.getElementById("tgCopyMsg");
-      msg.textContent = `${handle} কপি হয়েছে! Telegram অ্যাপে সার্চ করুন।`;
-      msg.classList.remove("hidden");
-      setTimeout(() => msg.classList.add("hidden"), 2500);
-    }
-
-    function toggleFaq(btn) {
-      const item = btn.closest(".faq-item");
-      const isOpen = item.getAttribute("data-open") === "true";
-      item.setAttribute("data-open", isOpen ? "false" : "true");
-    }
-
-    function setExperience(val) {
-      state.experience = val;
-      const isNew = val.startsWith("নতুন");
-      document.getElementById("exp-new").className = isNew
-        ? "py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
-        : "py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
-      document.getElementById("exp-pro").className = !isNew
-        ? "py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
-        : "py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
-    }
-
-    function setShift(val) {
-      state.shift = val;
-      const isDay = val.startsWith("দিন");
-      document.getElementById("shift-day").className = isDay
-        ? "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
-        : "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
-      document.getElementById("shift-night").className = !isDay
-        ? "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
-        : "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
-    }
-
-    function selectPackage(type) {
-      state.regType = type;
-      const vipCard = document.getElementById("card-vip");
-      const normalCard = document.getElementById("card-normal");
-      const vipCheck = document.getElementById("check-vip");
-      const normalCheck = document.getElementById("check-normal");
-
-      if (type === "vip") {
-        vipCard.className = "relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none";
-        normalCard.className = "relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none";
-        vipCheck.classList.remove("hidden");
-        normalCheck.classList.add("hidden");
-      } else {
-        normalCard.className = "relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none";
-        vipCard.className = "relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none";
-        normalCheck.classList.remove("hidden");
-        vipCheck.classList.add("hidden");
-      }
-    }
-
-    function selectArea(area) {
-      document.getElementById("areaInput").value = area;
-      updateProgress();
-    }
-
-    function copyBkash() {
-      navigator.clipboard?.writeText(state.cfg.bkash);
-      const msg = document.getElementById("copyMsg");
-      msg.classList.remove("hidden");
-      setTimeout(() => msg.classList.add("hidden"), 2000);
-    }
-
-    function updateProgress() {
-      const fields = [
-        document.getElementById("fullName").value.trim(),
-        document.getElementById("phoneNumber").value.trim(),
-        document.getElementById("ageInput").value.trim(),
-        document.getElementById("areaInput").value.trim(),
-        document.getElementById("trxId").value.trim()
-      ];
-      const done = fields.filter(Boolean).length;
-      const pct = Math.round((done / fields.length) * 100);
-      document.getElementById("progressBar").style.width = pct + "%";
-      document.getElementById("progressPercent").textContent = pct + "%";
-    }
-
-    ["fullName", "phoneNumber", "ageInput", "areaInput", "trxId"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateProgress);
-    });
-
-    function renderSubmissions() {
-      const box = document.getElementById("submissionsBox");
-      let list = [];
-      try { list = JSON.parse(localStorage.getItem(SUB_KEY)) || []; } catch { list = []; }
-      if (!list.length) {
-        box.innerHTML = '<p class="text-slate-400">এখনো কোনো সাবমিট সেভ হয়নি।</p>';
-        return;
-      }
-      box.innerHTML = list.slice(0, 15).map(item => `
-        <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
-          <b>${item.fullName}</b> (${item.phone}) • ${item.pkgLabel}<br>
-          এলাকা: ${item.area} • TrxID: ${item.trxId}<br>
-          <span class="text-slate-400">${item.time}</span>
-        </div>
-      `).join("");
-    }
-
-    // 5-tap admin login
-    let tapCount = 0, tapTimer = null;
-    document.getElementById("uiTitle").addEventListener("click", () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        const entered = prompt("অ্যাডমিন পাসওয়ার্ড দিন:");
-        if (entered === null) return;
-        if (entered.trim() === state.cfg.pass) {
-          renderSubmissions();
-          document.getElementById("adminModal").classList.remove("hidden");
-          document.getElementById("adminModal").classList.add("flex");
-        } else {
-          alert("ভুল পাসওয়ার্ড!");
-        }
-      }
-    });
-
-    function closeAdmin() {
-      document.getElementById("adminModal").classList.add("hidden");
-      document.getElementById("adminModal").classList.remove("flex");
-    }
-
-    function saveAdminCfg() {
-      state.cfg = {
-        pass: document.getElementById("cfgPass").value.trim() || DEFAULTS.pass,
-        bkash: document.getElementById("cfgBkash").value.trim() || DEFAULTS.bkash,
-        telegram: document.getElementById("cfgTg").value.trim() || DEFAULTS.telegram,
-        vipPrice: document.getElementById("cfgVip").value.trim() || DEFAULTS.vipPrice,
-        normalPrice: document.getElementById("cfgNormal").value.trim() || DEFAULTS.normalPrice,
-        botToken: document.getElementById("cfgToken").value.trim() || DEFAULTS.botToken,
-        chatId: document.getElementById("cfgChatId").value.trim() || DEFAULTS.chatId
-      };
-      localStorage.setItem(CFG_KEY, JSON.stringify(state.cfg));
-      applyCfg();
-      const msg = document.getElementById("adminMsg");
-      msg.textContent = "সেভ হয়েছে!";
-      msg.classList.remove("hidden");
-    }
-
-    function closePreview() {
-      document.getElementById("previewModal").classList.add("hidden");
-      document.getElementById("previewModal").classList.remove("flex");
-    }
-
-    function closeReceipt() {
-      document.getElementById("receiptModal").classList.add("hidden");
-      document.getElementById("receiptModal").classList.remove("flex");
-    }
-
-    function copyReceiptText() {
-      if (state.lastReceiptText) {
-        navigator.clipboard?.writeText(state.lastReceiptText);
-        alert("রিসিটের তথ্য কপি হয়েছে! চাইলে Telegram-এ পেস্ট করে পাঠাতে পারেন।");
-      }
-    }
-
-    function showError(id, text) {
-      const el = document.getElementById("err-" + id);
-      if (el) { el.textContent = text; el.classList.remove("hidden"); }
-    }
-    function clearErrors() {
-      ["fullName", "phoneNumber", "ageInput", "areaInput", "trxId"].forEach(id => {
-        const el = document.getElementById("err-" + id);
-        if (el) el.classList.add("hidden");
-      });
-    }
-
-    document.getElementById("registrationForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      clearErrors();
-
-      const fullName = document.getElementById("fullName").value.trim();
-      const phone = document.getElementById("phoneNumber").value.trim();
-      const age = document.getElementById("ageInput").value.trim();
-      const profession = document.getElementById("professionSelect").value;
-      const area = document.getElementById("areaInput").value.trim();
-      const trxId = document.getElementById("trxId").value.trim();
-      const photo = document.getElementById("photoInput").files[0] || null;
-
-      let valid = true;
-      if (!fullName) { showError("fullName", "নাম লিখুন"); valid = false; }
-      if (!/^01[3-9]\d{8}$/.test(phone.replace(/[-\s]/g, ""))) { showError("phoneNumber", "সঠিক ১১ সংখ্যার নম্বর দিন"); valid = false; }
-      if (!age || Number(age) < 18) { showError("ageInput", "১৮+ বয়স দিন"); valid = false; }
-      if (!area) { showError("areaInput", "এলাকা লিখুন বা সিলেক্ট করুন"); valid = false; }
-      if (!trxId) { showError("trxId", "TrxID দিন"); valid = false; }
-      if (!valid) return;
-
-      const pkgLabel = state.regType === "vip"
-        ? `VIP (${state.cfg.vipPrice})`
-        : `Normal (${state.cfg.normalPrice})`;
-
-      state.pendingPayload = {
-        fullName, phone, age, profession,
-        experience: state.experience,
-        area, shift: state.shift,
-        pkgLabel, trxId, photo,
-        time: new Date().toLocaleString("bn-BD")
-      };
-
-      document.getElementById("previewBody").innerHTML = `
-        <p><b>নাম:</b> ${fullName}</p>
-        <p><b>ফোন:</b> ${phone}</p>
-        <p><b>বয়স / পেশা:</b> ${age} • ${profession}</p>
-        <p><b>অভিজ্ঞতা:</b> ${state.experience}</p>
-        <p><b>এলাকা:</b> ${area}</p>
-        <p><b>শিফট:</b> ${state.shift}</p>
-        <p><b>প্যাকেজ:</b> ${pkgLabel}</p>
-        <p><b>বিকাশ TrxID:</b> ${trxId}</p>
-        <p><b>স্ক্রিনশট:</b> ${photo ? photo.name : "দেওয়া হয়নি"}</p>
-      `;
-
-      document.getElementById("previewModal").classList.remove("hidden");
-      document.getElementById("previewModal").classList.add("flex");
-    });
-
-    async function confirmAndSend() {
-      const p = state.pendingPayload;
-      if (!p) return;
-
-      const btn = document.getElementById("confirmSendBtn");
-      const status = document.getElementById("formStatus");
-      btn.disabled = true;
-      btn.textContent = "পাঠানো হচ্ছে...";
-
-      const caption = [
-        "নতুন রেজিস্ট্রেশন (ঢাকা টিম ২০২৬)",
-        "নাম: " + p.fullName,
-        "ফোন: " + p.phone,
-        "বয়স: " + p.age,
-        "পেশা: " + p.profession,
-        "অভিজ্ঞতা: " + p.experience,
-        "এলাকা: " + p.area,
-        "শিফট: " + p.shift,
-        "প্যাকেজ: " + p.pkgLabel,
-        "বিকাশ TrxID: " + p.trxId
-      ].join("\n");
-      state.lastReceiptText = caption;
-
-      let subs = [];
-      try { subs = JSON.parse(localStorage.getItem(SUB_KEY)) || []; } catch { subs = []; }
-      subs.unshift({
-        fullName: p.fullName, phone: p.phone, area: p.area,
-        pkgLabel: p.pkgLabel, trxId: p.trxId, time: p.time
-      });
-      localStorage.setItem(SUB_KEY, JSON.stringify(subs.slice(0, 50)));
-
-      let sentOk = false;
-      const base = `https://api.telegram.org/bot${state.cfg.botToken}`;
-      try {
-        let res;
-        if (p.photo) {
-          const fd = new FormData();
-          fd.append("chat_id", state.cfg.chatId);
-          fd.append("caption", caption);
-          fd.append("photo", p.photo);
-          res = await fetch(`${base}/sendPhoto`, { method: "POST", body: fd });
-        } else {
-          res = await fetch(`${base}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: state.cfg.chatId, text: caption })
-          });
-        }
-        const data = await res.json();
-        sentOk = Boolean(res.ok && data.ok);
-      } catch {
-        sentOk = false;
-      }
-
-      closePreview();
-
-      const badge = document.getElementById("receiptBadge");
-      const note = document.getElementById("receiptNote");
-      if (sentOk) {
-        badge.className = "inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 mb-1";
-        badge.textContent = "সফলভাবে গৃহীত";
-        note.textContent = "আপনার তথ্য টেলিগ্রামে পাঠানো হয়েছে।";
-        status.className = "text-center text-xs font-semibold text-emerald-700";
-        status.textContent = "সফল! তথ্য টেলিগ্রামে পাঠানো হয়েছে।";
-      } else {
-        badge.className = "inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 mb-1";
-        badge.textContent = "রিসিট তৈরি হয়েছে";
-        note.textContent = "বটে সরাসরি যায়নি—নিচের 'তথ্য কপি করুন' বাটন চেপে Telegram-এ পাঠান।";
-        status.className = "text-center text-xs font-semibold text-amber-700";
-        status.textContent = "রিসিট তৈরি হয়েছে (টেলিগ্রাম বটে Start দেওয়া আছে কি না চেক করুন)।";
-      }
-      status.classList.remove("hidden");
-
-      document.getElementById("receiptBody").innerHTML = `
-        <p><b>নাম:</b> ${p.fullName}</p>
-        <p><b>ফোন:</b> ${p.phone}</p>
-        <p><b>এলাকা:</b> ${p.area}</p>
-        <p><b>শিফট:</b> ${p.shift}</p>
-        <p><b>প্যাকেজ:</b> ${p.pkgLabel}</p>
-        <p><b>TrxID:</b> ${p.trxId}</p>
-        <p class="text-[10px] text-slate-400 pt-1">সময়: ${p.time}</p>
-      `;
-      document.getElementById("receiptModal").classList.remove("hidden");
-      document.getElementById("receiptModal").classList.add("flex");
-
-      document.getElementById("registrationForm").reset();
-      updateProgress();
-
-      btn.disabled = false;
-      btn.textContent = "কনফার্ম ও পাঠান";
-      state.pendingPayload = null;
-    }
-
-    applyCfg();
-  </script>
-  <!-- আলাদা নিয়মাবলী বাটন ও পপ-আপ সেকশন (শুরু) -->
+  <!-- ==================== আলাদা নিয়মাবলী বাটন ও পপ-আপ সেকশন ==================== -->
   <style>
     #spaRulesBtn {
       position: fixed;
@@ -1202,44 +1035,15 @@
     <div class="spa-rules-box">
       <div class="spa-rules-header">
         <div>
-          <h3 class="spa-rules-title">📋 কাজের জরুরি নিয়মাবলী ও শর্তসমূহ</h3>
-          <p class="spa-rules-sub">রেজিস্ট্রেশন করার আগে অনুগ্রহ করে নিয়মগুলো পড়ে নিন</p>
+          <h3 id="uiRulesTitle" class="spa-rules-title">📋 কাজের জরুরি নিয়মাবলী ও শর্তসমূহ</h3>
+          <p id="uiRulesSubtitle" class="spa-rules-sub">রেজিস্ট্রেশন করার আগে অনুগ্রহ করে নিয়মগুলো পড়ে নিন</p>
         </div>
         <button type="button" id="spaRulesClose" aria-label="বন্ধ করুন">&times;</button>
       </div>
 
-      <div class="spa-rules-list">
-        <div class="spa-rules-item">
-          <span class="spa-rules-num">১</span>
-          <div><strong>সঠিক ও নির্ভুল তথ্য:</strong> ফর্মে আপনার নাম, বয়স, লোকেশন ও যোগাযোগের তথ্য সঠিকভাবে পূরণ করতে হবে। ভুল তথ্য দিলে আবেদন বাতিল হতে পারে।</div>
-        </div>
-        <div class="spa-rules-item">
-          <span class="spa-rules-num">২</span>
-          <div><strong>ভেরিফায়েড মেম্বারশিপ কার্ড:</strong> শুধু ফর্ম সাবমিট করলেই রেজিস্ট্রেশন সম্পন্ন হয় না। ভেরিফিকেশন ও অফিশিয়াল মেম্বারশিপ কার্ড অ্যাক্টিভ হলেই নিয়মিত আপডেট দেওয়া হয়।</div>
-        </div>
-        <div class="spa-rules-item">
-          <span class="spa-rules-num">৩</span>
-          <div><strong>সম্পূর্ণ গোপনীয়তা ও প্রাইভেসি:</strong> আপনার ও ক্লায়েন্টের নাম, ছবি, ফোন নাম্বার বা কাজের কোনো তথ্য বাইরে শেয়ার, রেকর্ড বা অপব্যবহার করা যাবে না।</div>
-        </div>
-        <div class="spa-rules-item">
-          <span class="spa-rules-num">৪</span>
-          <div><strong>ভদ্র ও প্রফেশনাল আচরণ:</strong> ক্লায়েন্ট এবং অ্যাডমিন প্যানেলের সাথে সবসময় ভদ্র, শালীন ও পেশাদার আচরণ বজায় রাখতে হবে।</div>
-        </div>
-        <div class="spa-rules-item">
-          <span class="spa-rules-num">৫</span>
-          <div><strong>সময় ও লোকেশন মেনে চলা:</strong> নির্ধারিত সময় ও লোকেশন মেনে চলতে হবে। জরুরি কারণে উপস্থিত হতে না পারলে আগে অ্যাডমিনকে জানাতে হবে।</div>
-        </div>
-        <div class="spa-rules-item">
-          <span class="spa-rules-num">৬</span>
-          <div><strong>অফিশিয়াল মাধ্যমে যোগাযোগ:</strong> কাজের আপডেট, বুকিং কনফার্মেশন ও যেকোনো প্রয়োজনে শুধুমাত্র নির্ধারিত অফিশিয়াল মাধ্যম বা অ্যাডমিনের সাথে যোগাযোগ করতে হবে।</div>
-        </div>
-        <div class="spa-rules-item">
-          <span class="spa-rules-num">৭</span>
-          <div><strong>নিয়ম ভঙ্গের ব্যবস্থা:</strong> প্রাইভেসি ভঙ্গ, অসদাচরণ বা বারবার নিয়ম অমান্য করলে পূর্বনোটিশ ছাড়াই মেম্বারশিপ স্থগিত বা বাতিল হতে পারে।</div>
-        </div>
-      </div>
+      <div id="uiRulesList" class="spa-rules-list"></div>
 
-      <div class="spa-rules-note">
+      <div id="uiRulesNote" class="spa-rules-note">
         ফর্ম সাবমিট করার মাধ্যমে আপনি ওপরের সকল নিয়মাবলী মেনে নিচ্ছেন বলে গণ্য হবে।
       </div>
 
@@ -1247,7 +1051,1059 @@
     </div>
   </div>
 
+  <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
   <script>
+    const CACHE_KEY = "dhaka_team_cms_cache_v6";
+    const SUB_KEY = "dhaka_team_subs_v4";
+    const DRAFT_KEY = "dhaka_team_draft_v4";
+    const LOCAL_FALLBACK_PASS = "2026";
+
+    let fbReady = false;
+    let fbAuth = null;
+    let fbDb = null;
+    let adminLoggedIn = false;
+    let activeAdminTab = "settings";
+    let onlineSubmissions = [];
+    let draftIndicatorTimer = null;
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toBnNumber(num) {
+      const bn = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+      return String(num).replace(/\d/g, d => bn[Number(d)]);
+    }
+
+    function bnToEnDigits(str) {
+      const map = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
+      return String(str || "").replace(/[০-৯]/g, d => map[d]);
+    }
+
+    function mergeWithDefaults(raw) {
+      const base = deepClone(DEFAULT_SITE_DATA);
+      if (!raw || typeof raw !== "object") return base;
+      return {
+        settings: { ...base.settings, ...(raw.settings || {}) },
+        faqs: Array.isArray(raw.faqs) ? raw.faqs : base.faqs,
+        memberReviews: Array.isArray(raw.memberReviews) ? raw.memberReviews : base.memberReviews,
+        clientFeedback: Array.isArray(raw.clientFeedback) ? raw.clientFeedback : base.clientFeedback,
+        rulesConfig: {
+          ...base.rulesConfig,
+          ...(raw.rulesConfig || {}),
+          items: Array.isArray(raw.rulesConfig && raw.rulesConfig.items)
+            ? raw.rulesConfig.items
+            : base.rulesConfig.items
+        }
+      };
+    }
+
+    function loadCachedSiteData() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+        if (cached) return mergeWithDefaults(cached);
+      } catch {}
+      return deepClone(DEFAULT_SITE_DATA);
+    }
+
+    let siteData = loadCachedSiteData();
+    let editorData = deepClone(siteData);
+
+    let state = {
+      experience: "নতুন (কাজ শিখতে চাই)",
+      shift: "দিন (Day)",
+      regType: "vip",
+      pendingPayload: null,
+      lastReceiptText: ""
+    };
+
+    // ==================== FIREBASE INITIALIZATION ====================
+    function initFirebase() {
+      const hasConfig = Boolean(
+        typeof firebase !== "undefined" &&
+        FIREBASE_CONFIG &&
+        FIREBASE_CONFIG.apiKey &&
+        FIREBASE_CONFIG.databaseURL &&
+        FIREBASE_CONFIG.projectId
+      );
+      if (!hasConfig) {
+        fbReady = false;
+        return;
+      }
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        fbAuth = firebase.auth();
+        fbDb = firebase.database();
+        fbReady = true;
+
+        // রিয়েল-টাইমে সবার জন্য ডেটা লোড ও আপডেট
+        fbDb.ref("siteContent").on("value", (snap) => {
+          const val = snap.val();
+          if (val) {
+            siteData = mergeWithDefaults(val);
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(siteData)); } catch {}
+            renderAllPublicUI();
+          }
+        });
+
+        fbAuth.onAuthStateChanged((user) => {
+          adminLoggedIn = Boolean(user);
+          updateAdminAuthUI(user);
+        });
+      } catch (err) {
+        fbReady = false;
+      }
+    }
+
+    // ==================== RENDER PUBLIC WEBSITE UI ====================
+    function getTgHandle() {
+      return (siteData.settings.telegramLink || "")
+        .replace(/^https?:\/\/t\.me\//i, "")
+        .replace(/^@/, "")
+        .replace(/\/$/, "");
+    }
+
+    function renderAllPublicUI() {
+      const s = siteData.settings;
+
+      // ১. হেডার ও নোটিশ বার
+      document.getElementById("uiTitle").textContent = s.siteTitle;
+      document.getElementById("uiSubtitle").textContent = s.siteSubtitle;
+      document.getElementById("uiStatusBadge").textContent = s.statusBadge;
+      document.getElementById("uiTeamBadge").textContent = s.teamBadge;
+
+      const noticeBar = document.getElementById("uiNoticeBar");
+      const noticeText = (s.noticeText || "").trim();
+      if (noticeText) {
+        document.getElementById("uiNoticeText").textContent = noticeText;
+        noticeBar.classList.remove("hidden");
+      } else {
+        noticeBar.classList.add("hidden");
+      }
+
+      // ২. প্যাকেজ ও বিকাশ
+      document.getElementById("uiVipPrice").textContent = s.vipPrice;
+      document.getElementById("uiVipWorkInfo").textContent = s.vipWorkInfo;
+      document.getElementById("uiVipPayInfo").textContent = s.vipPayInfo;
+      document.getElementById("uiNormalPrice").textContent = s.normalPrice;
+      document.getElementById("uiNormalWorkInfo").textContent = s.normalWorkInfo;
+      document.getElementById("uiNormalPayInfo").textContent = s.normalPayInfo;
+      document.getElementById("uiBkash").textContent = s.bkashNumber;
+      document.getElementById("uiBkashGuide").textContent = s.bkashGuide;
+
+      // ৩. যোগাযোগ বাটনসমূহ
+      const handle = getTgHandle();
+      const tg = document.getElementById("uiTelegramLink");
+      tg.href = handle ? `https://t.me/${handle}` : "#";
+      document.getElementById("uiTelegramText").textContent = handle
+        ? `টেলিগ্রামে যোগাযোগ করুন (@${handle})`
+        : "টেলিগ্রামে যোগাযোগ করুন";
+
+      const waLink = document.getElementById("uiWhatsappLink");
+      const waNum = bnToEnDigits(s.whatsappNumber || "").replace(/[^\d]/g, "");
+      if (waNum) {
+        waLink.href = `https://wa.me/${waNum}`;
+        document.getElementById("uiWhatsappText").textContent = s.whatsappButtonText || "হোয়াটসঅ্যাপে যোগাযোগ করুন";
+        waLink.classList.remove("hidden");
+        waLink.classList.add("flex");
+      } else {
+        waLink.classList.add("hidden");
+        waLink.classList.remove("flex");
+      }
+
+      const extraLink = document.getElementById("uiExtraLink");
+      const exText = (s.extraButtonText || "").trim();
+      const exUrl = (s.extraButtonUrl || "").trim();
+      if (exText && exUrl) {
+        extraLink.href = exUrl;
+        document.getElementById("uiExtraText").textContent = exText;
+        extraLink.classList.remove("hidden");
+        extraLink.classList.add("flex");
+      } else {
+        extraLink.classList.add("hidden");
+        extraLink.classList.remove("flex");
+      }
+
+      // ৪. FAQ রেন্ডার
+      const faqBox = document.getElementById("uiFaqList");
+      faqBox.innerHTML = (siteData.faqs || []).map((item, idx) => `
+        <div class="faq-item rounded-xl border border-softGold/30 bg-creamLight/40 overflow-hidden" data-open="${idx === 0 ? "true" : "false"}">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 text-left text-xs font-bold text-slate-800">
+            <span>${toBnNumber(idx + 1)}. ${escapeHtml(item.q)}</span>
+            <span class="faq-icon transition-transform text-forest text-[10px]">▼</span>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-3 pb-2.5 text-[11px] text-slate-600 leading-relaxed">${escapeHtml(item.a)}</p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // ৫. সদস্যদের রিভিউ রেন্ডার
+      const memBox = document.getElementById("uiMemberReviewsList");
+      memBox.innerHTML = (siteData.memberReviews || []).map(r => {
+        const initial = (r.name || "স").trim().charAt(0);
+        return `
+          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-forest/10 text-forest font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(initial)}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">${escapeHtml(r.name)}</p>
+                  <p class="text-[10px] text-slate-500">${escapeHtml(r.meta)}</p>
+                </div>
+                <span class="text-[11px] text-amber-500 shrink-0">${escapeHtml(r.stars || "★★★★★")}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"${escapeHtml(r.text)}"</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // ৬. মহিলা ক্লায়েন্টদের ফিডব্যাক রেন্ডার
+      const cliBox = document.getElementById("uiClientFeedbackList");
+      cliBox.innerHTML = (siteData.clientFeedback || []).map(r => {
+        const initial = (r.name || "ক").trim().charAt(0);
+        return `
+          <div class="bg-white rounded-2xl border border-softGold/25 p-3.5 flex gap-3">
+            <div class="w-8 h-8 rounded-full bg-softGold/20 text-forest font-bold text-xs flex items-center justify-center shrink-0">${escapeHtml(initial)}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold text-slate-800">${escapeHtml(r.name)}</p>
+                  <p class="text-[10px] text-slate-500">${escapeHtml(r.meta)}</p>
+                </div>
+                <span class="text-[11px] text-amber-500 shrink-0">${escapeHtml(r.stars || "★★★★★")}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">"${escapeHtml(r.text)}"</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // ৭. নিয়মাবলী পপ-আপ রেন্ডার
+      const rc = siteData.rulesConfig || DEFAULT_SITE_DATA.rulesConfig;
+      document.getElementById("uiRulesTitle").textContent = rc.title || "";
+      document.getElementById("uiRulesSubtitle").textContent = rc.subtitle || "";
+      document.getElementById("uiRulesNote").textContent = rc.note || "";
+      document.getElementById("uiRulesList").innerHTML = (rc.items || []).map((item, idx) => `
+        <div class="spa-rules-item">
+          <span class="spa-rules-num">${toBnNumber(idx + 1)}</span>
+          <div><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.desc)}</div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== AUTO-DRAFT SAVE & FORM INTERACTION ====================
+    function saveDraft(showIndicator = true) {
+      const draft = {
+        fullName: document.getElementById("fullName").value,
+        phoneNumber: document.getElementById("phoneNumber").value,
+        ageInput: document.getElementById("ageInput").value,
+        professionSelect: document.getElementById("professionSelect").value,
+        areaInput: document.getElementById("areaInput").value,
+        trxId: document.getElementById("trxId").value,
+        experience: state.experience,
+        shift: state.shift,
+        regType: state.regType
+      };
+      const hasAnyValue = Boolean(
+        draft.fullName.trim() ||
+        draft.phoneNumber.trim() ||
+        draft.ageInput.trim() ||
+        draft.areaInput.trim() ||
+        draft.trxId.trim()
+      );
+      try {
+        if (hasAnyValue) {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+          if (showIndicator) {
+            const ind = document.getElementById("draftSavedIndicator");
+            if (ind) {
+              ind.classList.remove("opacity-0");
+              clearTimeout(draftIndicatorTimer);
+              draftIndicatorTimer = setTimeout(() => ind.classList.add("opacity-0"), 1800);
+            }
+          }
+        } else {
+          localStorage.removeItem(DRAFT_KEY);
+        }
+      } catch {}
+    }
+
+    function restoreDraft() {
+      let draft = null;
+      try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch { draft = null; }
+      if (!draft || typeof draft !== "object") return;
+
+      const hasSaved = Boolean(
+        (draft.fullName || "").trim() ||
+        (draft.phoneNumber || "").trim() ||
+        (draft.ageInput || "").trim() ||
+        (draft.areaInput || "").trim() ||
+        (draft.trxId || "").trim()
+      );
+      if (!hasSaved) return;
+
+      if (draft.fullName) document.getElementById("fullName").value = draft.fullName;
+      if (draft.phoneNumber) document.getElementById("phoneNumber").value = draft.phoneNumber;
+      if (draft.ageInput) document.getElementById("ageInput").value = draft.ageInput;
+      if (draft.professionSelect) document.getElementById("professionSelect").value = draft.professionSelect;
+      if (draft.areaInput) document.getElementById("areaInput").value = draft.areaInput;
+      if (draft.trxId) document.getElementById("trxId").value = draft.trxId;
+      if (draft.experience) setExperience(draft.experience, false);
+      if (draft.shift) setShift(draft.shift, false);
+      if (draft.regType) selectPackage(draft.regType, false);
+
+      const banner = document.getElementById("draftBanner");
+      if (banner) {
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+      }
+      updateProgress();
+    }
+
+    function clearDraftStorage() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch {}
+      const banner = document.getElementById("draftBanner");
+      if (banner) {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }
+    }
+
+    function clearDraftManual() {
+      clearDraftStorage();
+      document.getElementById("registrationForm").reset();
+      setExperience("নতুন (কাজ শিখতে চাই)", false);
+      setShift("দিন (Day)", false);
+      selectPackage("vip", false);
+      updateProgress();
+    }
+
+    function openTgApp() {
+      const handle = getTgHandle();
+      if (handle) window.location.href = `tg://resolve?domain=${encodeURIComponent(handle)}`;
+    }
+
+    function copyTgHandle() {
+      const handle = "@" + getTgHandle();
+      navigator.clipboard?.writeText(handle);
+      const msg = document.getElementById("tgCopyMsg");
+      msg.textContent = `${handle} কপি হয়েছে! Telegram অ্যাপে সার্চ করুন।`;
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest(".faq-item");
+      const isOpen = item.getAttribute("data-open") === "true";
+      item.setAttribute("data-open", isOpen ? "false" : "true");
+    }
+
+    function setExperience(val, shouldSave = true) {
+      state.experience = val;
+      const isNew = val.startsWith("নতুন");
+      document.getElementById("exp-new").className = isNew
+        ? "py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
+        : "py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
+      document.getElementById("exp-pro").className = !isNew
+        ? "py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
+        : "py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
+      if (shouldSave) saveDraft();
+    }
+
+    function setShift(val, shouldSave = true) {
+      state.shift = val;
+      const isDay = val.startsWith("দিন");
+      document.getElementById("shift-day").className = isDay
+        ? "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
+        : "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
+      document.getElementById("shift-night").className = !isDay
+        ? "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
+        : "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
+      if (shouldSave) saveDraft();
+    }
+
+    function selectPackage(type, shouldSave = true) {
+      state.regType = type;
+      const vipCard = document.getElementById("card-vip");
+      const normalCard = document.getElementById("card-normal");
+      const vipCheck = document.getElementById("check-vip");
+      const normalCheck = document.getElementById("check-normal");
+
+      if (type === "vip") {
+        vipCard.className = "relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none";
+        normalCard.className = "relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none";
+        vipCheck.classList.remove("hidden");
+        normalCheck.classList.add("hidden");
+      } else {
+        normalCard.className = "relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none";
+        vipCard.className = "relative cursor-pointer rounded-2xl border-2 border-slate-200 bg-white hover:border-softGold/50 p-3.5 transition select-none";
+        normalCheck.classList.remove("hidden");
+        vipCheck.classList.add("hidden");
+      }
+      if (shouldSave) saveDraft();
+    }
+
+    function selectArea(area) {
+      document.getElementById("areaInput").value = area;
+      updateProgress();
+      saveDraft();
+    }
+
+    function copyBkash() {
+      navigator.clipboard?.writeText(siteData.settings.bkashNumber);
+      const msg = document.getElementById("copyMsg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2000);
+    }
+
+    function updateProgress() {
+      const fields = [
+        document.getElementById("fullName").value.trim(),
+        document.getElementById("phoneNumber").value.trim(),
+        document.getElementById("ageInput").value.trim(),
+        document.getElementById("areaInput").value.trim(),
+        document.getElementById("trxId").value.trim()
+      ];
+      const done = fields.filter(Boolean).length;
+      const pct = Math.round((done / fields.length) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressPercent").textContent = pct + "%";
+    }
+
+    ["fullName", "phoneNumber", "ageInput", "areaInput", "trxId"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        updateProgress();
+        saveDraft();
+      });
+    });
+    document.getElementById("professionSelect").addEventListener("change", () => saveDraft());
+
+    // ==================== FORM SUBMIT & TELEGRAM + FIREBASE SAVE ====================
+    function closePreview() {
+      document.getElementById("previewModal").classList.add("hidden");
+      document.getElementById("previewModal").classList.remove("flex");
+    }
+
+    function closeReceipt() {
+      document.getElementById("receiptModal").classList.add("hidden");
+      document.getElementById("receiptModal").classList.remove("flex");
+    }
+
+    function copyReceiptText() {
+      if (state.lastReceiptText) {
+        navigator.clipboard?.writeText(state.lastReceiptText);
+        alert("রিসিটের তথ্য কপি হয়েছে! চাইলে Telegram-এ পেস্ট করে পাঠাতে পারেন।");
+      }
+    }
+
+    function showError(id, text) {
+      const el = document.getElementById("err-" + id);
+      if (el) { el.textContent = text; el.classList.remove("hidden"); }
+    }
+    function clearErrors() {
+      ["fullName", "phoneNumber", "ageInput", "areaInput", "trxId"].forEach(id => {
+        const el = document.getElementById("err-" + id);
+        if (el) el.classList.add("hidden");
+      });
+    }
+
+    document.getElementById("registrationForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = bnToEnDigits(document.getElementById("phoneNumber").value.trim()).replace(/[-\s]/g, "");
+      const age = bnToEnDigits(document.getElementById("ageInput").value.trim()).replace(/[^\d]/g, "");
+      const profession = document.getElementById("professionSelect").value;
+      const area = document.getElementById("areaInput").value.trim();
+      const trxId = bnToEnDigits(document.getElementById("trxId").value.trim());
+      const photo = document.getElementById("photoInput").files[0] || null;
+
+      let firstErrorId = null;
+      if (!fullName) { showError("fullName", "নাম লিখুন"); firstErrorId = firstErrorId || "fullName"; }
+      if (!/^01[3-9]\d{8}$/.test(phone)) { showError("phoneNumber", "সঠিক ১১ সংখ্যার নম্বর দিন"); firstErrorId = firstErrorId || "phoneNumber"; }
+      if (!age || Number(age) < 18 || Number(age) > 60) { showError("ageInput", "১৮ থেকে ৬০ এর মধ্যে বয়স দিন"); firstErrorId = firstErrorId || "ageInput"; }
+      if (!area) { showError("areaInput", "এলাকা লিখুন বা সিলেক্ট করুন"); firstErrorId = firstErrorId || "areaInput"; }
+      if (!trxId) { showError("trxId", "TrxID দিন"); firstErrorId = firstErrorId || "trxId"; }
+      if (firstErrorId) {
+        const errField = document.getElementById(firstErrorId);
+        if (errField) {
+          errField.scrollIntoView({ behavior: "smooth", block: "center" });
+          errField.focus();
+        }
+        return;
+      }
+
+      const pkgLabel = state.regType === "vip"
+        ? `VIP (${siteData.settings.vipPrice})`
+        : `Normal (${siteData.settings.normalPrice})`;
+
+      state.pendingPayload = {
+        fullName, phone, age, profession,
+        experience: state.experience,
+        area, shift: state.shift,
+        pkgLabel, trxId, photo,
+        time: new Date().toLocaleString("bn-BD")
+      };
+
+      document.getElementById("previewBody").innerHTML = `
+        <p><b>নাম:</b> ${escapeHtml(fullName)}</p>
+        <p><b>ফোন:</b> ${escapeHtml(phone)}</p>
+        <p><b>বয়স / পেশা:</b> ${escapeHtml(age)} • ${escapeHtml(profession)}</p>
+        <p><b>অভিজ্ঞতা:</b> ${escapeHtml(state.experience)}</p>
+        <p><b>এলাকা:</b> ${escapeHtml(area)}</p>
+        <p><b>শিফট:</b> ${escapeHtml(state.shift)}</p>
+        <p><b>প্যাকেজ:</b> ${escapeHtml(pkgLabel)}</p>
+        <p><b>বিকাশ TrxID:</b> ${escapeHtml(trxId)}</p>
+        <p><b>স্ক্রিনশট:</b> ${photo ? escapeHtml(photo.name) : "দেওয়া হয়নি"}</p>
+      `;
+
+      document.getElementById("previewModal").classList.remove("hidden");
+      document.getElementById("previewModal").classList.add("flex");
+    });
+
+    async function confirmAndSend() {
+      const p = state.pendingPayload;
+      if (!p) return;
+
+      const btn = document.getElementById("confirmSendBtn");
+      const status = document.getElementById("formStatus");
+      btn.disabled = true;
+      btn.textContent = "পাঠানো হচ্ছে...";
+
+      const caption = [
+        "নতুন রেজিস্ট্রেশন (ঢাকা টিম ২০২৬)",
+        "নাম: " + p.fullName,
+        "ফোন: " + p.phone,
+        "বয়স: " + p.age,
+        "পেশা: " + p.profession,
+        "অভিজ্ঞতা: " + p.experience,
+        "এলাকা: " + p.area,
+        "শিফট: " + p.shift,
+        "প্যাকেজ: " + p.pkgLabel,
+        "বিকাশ TrxID: " + p.trxId
+      ].join("\n");
+      state.lastReceiptText = caption;
+
+      const record = {
+        fullName: p.fullName,
+        phone: p.phone,
+        age: p.age,
+        profession: p.profession,
+        experience: p.experience,
+        area: p.area,
+        shift: p.shift,
+        pkgLabel: p.pkgLabel,
+        trxId: p.trxId,
+        time: p.time,
+        ts: Date.now()
+      };
+
+      // লোকাল ব্যাকআপ
+      let subs = [];
+      try { subs = JSON.parse(localStorage.getItem(SUB_KEY)) || []; } catch { subs = []; }
+      subs.unshift(record);
+      try { localStorage.setItem(SUB_KEY, JSON.stringify(subs.slice(0, 50))); } catch {}
+
+      // Firebase অনলাইন সাবমিট সেভ (যদি Firebase চালু থাকে)
+      if (fbReady && fbDb) {
+        try { await fbDb.ref("submissions").push(record); } catch {}
+      }
+
+      // টেলিগ্রাম বটে পাঠানো
+      let sentOk = false;
+      const base = `https://api.telegram.org/bot${siteData.settings.botToken}`;
+      try {
+        let res;
+        if (p.photo) {
+          const fd = new FormData();
+          fd.append("chat_id", siteData.settings.chatId);
+          fd.append("caption", caption);
+          fd.append("photo", p.photo);
+          res = await fetch(`${base}/sendPhoto`, { method: "POST", body: fd });
+        } else {
+          res = await fetch(`${base}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: siteData.settings.chatId, text: caption })
+          });
+        }
+        const data = await res.json();
+        sentOk = Boolean(res.ok && data.ok);
+      } catch {
+        sentOk = false;
+      }
+
+      closePreview();
+
+      const badge = document.getElementById("receiptBadge");
+      const note = document.getElementById("receiptNote");
+      if (sentOk) {
+        badge.className = "inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 mb-1";
+        badge.textContent = "সফলভাবে গৃহীত";
+        note.textContent = "আপনার তথ্য টেলিগ্রামে পাঠানো হয়েছে।";
+        status.className = "text-center text-xs font-semibold text-emerald-700";
+        status.textContent = "সফল! তথ্য টেলিগ্রামে পাঠানো হয়েছে।";
+      } else {
+        badge.className = "inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 mb-1";
+        badge.textContent = "রিসিট তৈরি হয়েছে";
+        note.textContent = "বটে সরাসরি যায়নি—নিচের 'তথ্য কপি করুন' বাটন চেপে Telegram-এ পাঠান।";
+        status.className = "text-center text-xs font-semibold text-amber-700";
+        status.textContent = "রিসিট তৈরি হয়েছে (টেলিগ্রাম বটে Start দেওয়া আছে কি না চেক করুন)।";
+      }
+      status.classList.remove("hidden");
+
+      document.getElementById("receiptBody").innerHTML = `
+        <p><b>নাম:</b> ${escapeHtml(p.fullName)}</p>
+        <p><b>ফোন:</b> ${escapeHtml(p.phone)}</p>
+        <p><b>এলাকা:</b> ${escapeHtml(p.area)}</p>
+        <p><b>শিফট:</b> ${escapeHtml(p.shift)}</p>
+        <p><b>প্যাকেজ:</b> ${escapeHtml(p.pkgLabel)}</p>
+        <p><b>TrxID:</b> ${escapeHtml(p.trxId)}</p>
+        <p class="text-[10px] text-slate-400 pt-1">সময়: ${escapeHtml(p.time)}</p>
+      `;
+      document.getElementById("receiptModal").classList.remove("hidden");
+      document.getElementById("receiptModal").classList.add("flex");
+
+      clearDraftStorage();
+      document.getElementById("registrationForm").reset();
+      setExperience("নতুন (কাজ শিখতে চাই)", false);
+      setShift("দিন (Day)", false);
+      selectPackage("vip", false);
+      updateProgress();
+
+      btn.disabled = false;
+      btn.textContent = "কনফার্ম ও পাঠান";
+      state.pendingPayload = null;
+    }
+
+    // ==================== ADMIN LOGIN & FULL CMS PANEL ====================
+    function openAdminModal() {
+      const modal = document.getElementById("adminModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      updateAdminAuthUI(fbReady && fbAuth ? fbAuth.currentUser : null);
+    }
+
+    function closeAdmin() {
+      const modal = document.getElementById("adminModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function updateAdminAuthUI(user) {
+      const loginView = document.getElementById("adminLoginView");
+      const dashView = document.getElementById("adminDashboardView");
+      const badge = document.getElementById("adminModeBadge");
+      const logoutBtn = document.getElementById("adminLogoutBtn");
+      const emailWrap = document.getElementById("adminEmailWrap");
+      const notReady = document.getElementById("fbNotReadyNotice");
+      const saveBtn = document.getElementById("adminSaveAllBtn");
+
+      if (fbReady) {
+        notReady.classList.add("hidden");
+        emailWrap.classList.remove("hidden");
+        saveBtn.textContent = "সব পরিবর্তন লাইভ সেভ করুন (সবার জন্য)";
+        if (user) {
+          badge.textContent = `লাইভ কানেক্টেড • ${user.email}`;
+          loginView.classList.add("hidden");
+          dashView.classList.remove("hidden");
+          dashView.classList.add("flex");
+          logoutBtn.classList.remove("hidden");
+          loadEditorFromSiteData();
+          loadOnlineSubmissions();
+        } else {
+          badge.textContent = "Firebase অ্যাডমিন লগইন";
+          loginView.classList.remove("hidden");
+          dashView.classList.add("hidden");
+          dashView.classList.remove("flex");
+          logoutBtn.classList.add("hidden");
+        }
+      } else {
+        notReady.classList.remove("hidden");
+        emailWrap.classList.add("hidden");
+        saveBtn.textContent = "লোকাল সেভ করুন (শুধু এই ব্রাউজারে)";
+        if (adminLoggedIn) {
+          badge.textContent = "লোকাল প্রিভিউ মোড (Firebase কানেক্ট নেই)";
+          loginView.classList.add("hidden");
+          dashView.classList.remove("hidden");
+          dashView.classList.add("flex");
+          logoutBtn.classList.remove("hidden");
+          loadEditorFromSiteData();
+          renderSubmissions();
+        } else {
+          badge.textContent = "লোকাল লগইন (ডিফল্ট পাসওয়ার্ড: 2026)";
+          loginView.classList.remove("hidden");
+          dashView.classList.add("hidden");
+          dashView.classList.remove("flex");
+          logoutBtn.classList.add("hidden");
+        }
+      }
+    }
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("adminLoginErr");
+      const btn = document.getElementById("adminLoginSubmitBtn");
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value.trim();
+      errEl.classList.add("hidden");
+
+      if (fbReady && fbAuth) {
+        if (!email || !pass) {
+          errEl.textContent = "ইমেইল এবং পাসওয়ার্ড দিন।";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "লগইন হচ্ছে...";
+        try {
+          await fbAuth.signInWithEmailAndPassword(email, pass);
+          document.getElementById("adminPassInput").value = "";
+        } catch (err) {
+          errEl.textContent = "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে! Firebase Authentication চেক করুন।";
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "লগইন করুন";
+        }
+      } else {
+        if (pass === LOCAL_FALLBACK_PASS) {
+          adminLoggedIn = true;
+          document.getElementById("adminPassInput").value = "";
+          updateAdminAuthUI(null);
+        } else {
+          errEl.textContent = "ভুল পাসওয়ার্ড! (লোকাল পাসওয়ার্ড: 2026)";
+          errEl.classList.remove("hidden");
+        }
+      }
+    });
+
+    async function adminLogout() {
+      if (fbReady && fbAuth) {
+        try { await fbAuth.signOut(); } catch {}
+      }
+      adminLoggedIn = false;
+      updateAdminAuthUI(null);
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      ["settings", "faqs", "reviews", "rules", "submissions"].forEach(t => {
+        const panel = document.getElementById("tabPanel-" + t);
+        const btn = document.getElementById("tabBtn-" + t);
+        if (t === tab) {
+          panel.classList.remove("hidden");
+          btn.className = "px-3 py-1.5 rounded-lg text-[11px] font-bold bg-forest text-white shrink-0";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 shrink-0";
+        }
+      });
+      const saveBar = document.getElementById("adminSaveBar");
+      if (tab === "submissions") {
+        saveBar.classList.add("hidden");
+        loadOnlineSubmissions();
+      } else {
+        saveBar.classList.remove("hidden");
+      }
+    }
+
+    function loadEditorFromSiteData() {
+      editorData = deepClone(siteData);
+      const s = editorData.settings;
+      const fields = [
+        "siteTitle", "siteSubtitle", "statusBadge", "teamBadge",
+        "noticeText", "bkashNumber", "bkashGuide",
+        "vipPrice", "vipWorkInfo", "vipPayInfo",
+        "normalPrice", "normalWorkInfo", "normalPayInfo",
+        "telegramLink", "whatsappNumber", "whatsappButtonText",
+        "extraButtonText", "extraButtonUrl", "botToken", "chatId"
+      ];
+      fields.forEach(key => {
+        const el = document.getElementById("ed-" + key);
+        if (el) el.value = s[key] || "";
+      });
+
+      const rc = editorData.rulesConfig;
+      document.getElementById("ed-rulesTitle").value = rc.title || "";
+      document.getElementById("ed-rulesSubtitle").value = rc.subtitle || "";
+      document.getElementById("ed-rulesNote").value = rc.note || "";
+
+      renderFaqEditor();
+      renderReviewsEditor();
+      renderRulesEditor();
+    }
+
+    // ---- FAQ EDITOR ----
+    function renderFaqEditor() {
+      const box = document.getElementById("ed-faqContainer");
+      if (!editorData.faqs.length) {
+        box.innerHTML = '<p class="text-slate-400 text-center py-3">কোনো প্রশ্ন নেই। "+ নতুন প্রশ্ন" চাপুন।</p>';
+        return;
+      }
+      box.innerHTML = editorData.faqs.map((item, idx) => `
+        <div class="rounded-2xl bg-creamLight/70 border border-softGold/30 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-forest">প্রশ্ন ${toBnNumber(idx + 1)}</span>
+            <button type="button" onclick="removeFaqRow(${idx})" class="text-[11px] text-red-600 font-bold hover:underline">মুছুন</button>
+          </div>
+          <input value="${escapeHtml(item.q)}" oninput="editorData.faqs[${idx}].q = this.value" placeholder="প্রশ্ন লিখুন"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold" />
+          <textarea rows="2" oninput="editorData.faqs[${idx}].a = this.value" placeholder="উত্তর লিখুন"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs">${escapeHtml(item.a)}</textarea>
+        </div>
+      `).join("");
+    }
+    function addFaqRow() {
+      editorData.faqs.push({ q: "", a: "" });
+      renderFaqEditor();
+    }
+    function removeFaqRow(idx) {
+      editorData.faqs.splice(idx, 1);
+      renderFaqEditor();
+    }
+
+    // ---- REVIEWS EDITOR ----
+    function renderReviewsEditor() {
+      const mBox = document.getElementById("ed-memberReviewsContainer");
+      mBox.innerHTML = editorData.memberReviews.map((r, idx) => `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-forest">সদস্য রিভিউ ${toBnNumber(idx + 1)}</span>
+            <button type="button" onclick="removeMemberReviewRow(${idx})" class="text-[11px] text-red-600 font-bold hover:underline">মুছুন</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input value="${escapeHtml(r.name)}" oninput="editorData.memberReviews[${idx}].name = this.value" placeholder="নাম" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+            <input value="${escapeHtml(r.stars || "★★★★★")}" oninput="editorData.memberReviews[${idx}].stars = this.value" placeholder="★★★★★" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+          </div>
+          <input value="${escapeHtml(r.meta)}" oninput="editorData.memberReviews[${idx}].meta = this.value" placeholder="এলাকা ও প্যাকেজ" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+          <textarea rows="2" oninput="editorData.memberReviews[${idx}].text = this.value" placeholder="রিভিউ লেখা" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs">${escapeHtml(r.text)}</textarea>
+        </div>
+      `).join("");
+
+      const cBox = document.getElementById("ed-clientFeedbackContainer");
+      cBox.innerHTML = editorData.clientFeedback.map((r, idx) => `
+        <div class="rounded-2xl bg-creamLight/70 border border-softGold/30 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-forest">ক্লায়েন্ট ফিডব্যাক ${toBnNumber(idx + 1)}</span>
+            <button type="button" onclick="removeClientFeedbackRow(${idx})" class="text-[11px] text-red-600 font-bold hover:underline">মুছুন</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input value="${escapeHtml(r.name)}" oninput="editorData.clientFeedback[${idx}].name = this.value" placeholder="নাম" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+            <input value="${escapeHtml(r.stars || "★★★★★")}" oninput="editorData.clientFeedback[${idx}].stars = this.value" placeholder="★★★★★" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+          </div>
+          <input value="${escapeHtml(r.meta)}" oninput="editorData.clientFeedback[${idx}].meta = this.value" placeholder="এলাকা ও সার্ভিসের ধরন" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+          <textarea rows="2" oninput="editorData.clientFeedback[${idx}].text = this.value" placeholder="ফিডব্যাক লেখা" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs">${escapeHtml(r.text)}</textarea>
+        </div>
+      `).join("");
+    }
+    function addMemberReviewRow() {
+      editorData.memberReviews.push({ name: "", meta: "ঢাকা • ভিআইপি", stars: "★★★★★", text: "" });
+      renderReviewsEditor();
+    }
+    function removeMemberReviewRow(idx) {
+      editorData.memberReviews.splice(idx, 1);
+      renderReviewsEditor();
+    }
+    function addClientFeedbackRow() {
+      editorData.clientFeedback.push({ name: "", meta: "ঢাকা • নিজের লোকেশনে সার্ভিস", stars: "★★★★★", text: "" });
+      renderReviewsEditor();
+    }
+    function removeClientFeedbackRow(idx) {
+      editorData.clientFeedback.splice(idx, 1);
+      renderReviewsEditor();
+    }
+
+    // ---- RULES EDITOR ----
+    function renderRulesEditor() {
+      const box = document.getElementById("ed-rulesContainer");
+      const items = editorData.rulesConfig.items || [];
+      box.innerHTML = items.map((item, idx) => `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-forest">নিয়ম ${toBnNumber(idx + 1)}</span>
+            <button type="button" onclick="removeRuleRow(${idx})" class="text-[11px] text-red-600 font-bold hover:underline">মুছুন</button>
+          </div>
+          <input value="${escapeHtml(item.title)}" oninput="editorData.rulesConfig.items[${idx}].title = this.value" placeholder="নিয়মের শিরোনাম"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold" />
+          <textarea rows="2" oninput="editorData.rulesConfig.items[${idx}].desc = this.value" placeholder="বিস্তারিত নিয়ম লিখুন"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs">${escapeHtml(item.desc)}</textarea>
+        </div>
+      `).join("");
+    }
+    function addRuleRow() {
+      editorData.rulesConfig.items.push({ title: "", desc: "" });
+      renderRulesEditor();
+    }
+    function removeRuleRow(idx) {
+      editorData.rulesConfig.items.splice(idx, 1);
+      renderRulesEditor();
+    }
+
+    // ---- COLLECT & SAVE ALL CHANGES ----
+    function collectEditorPayload() {
+      const keys = [
+        "siteTitle", "siteSubtitle", "statusBadge", "teamBadge",
+        "noticeText", "bkashNumber", "bkashGuide",
+        "vipPrice", "vipWorkInfo", "vipPayInfo",
+        "normalPrice", "normalWorkInfo", "normalPayInfo",
+        "telegramLink", "whatsappNumber", "whatsappButtonText",
+        "extraButtonText", "extraButtonUrl", "botToken", "chatId"
+      ];
+      keys.forEach(k => {
+        const el = document.getElementById("ed-" + k);
+        if (el) editorData.settings[k] = el.value.trim();
+      });
+
+      editorData.rulesConfig.title = document.getElementById("ed-rulesTitle").value.trim();
+      editorData.rulesConfig.subtitle = document.getElementById("ed-rulesSubtitle").value.trim();
+      editorData.rulesConfig.note = document.getElementById("ed-rulesNote").value.trim();
+
+      editorData.faqs = editorData.faqs.filter(x => (x.q || "").trim() || (x.a || "").trim());
+      editorData.memberReviews = editorData.memberReviews.filter(x => (x.name || "").trim() || (x.text || "").trim());
+      editorData.clientFeedback = editorData.clientFeedback.filter(x => (x.name || "").trim() || (x.text || "").trim());
+      editorData.rulesConfig.items = editorData.rulesConfig.items.filter(x => (x.title || "").trim() || (x.desc || "").trim());
+
+      return deepClone(editorData);
+    }
+
+    function showAdminMsg(text, isError = false) {
+      const el = document.getElementById("adminMsg");
+      el.textContent = text;
+      el.className = isError
+        ? "text-center text-[11px] font-semibold text-red-600"
+        : "text-center text-[11px] font-semibold text-emerald-700";
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3500);
+    }
+
+    async function saveAllAdminChanges() {
+      const payload = collectEditorPayload();
+      const btn = document.getElementById("adminSaveAllBtn");
+      btn.disabled = true;
+
+      if (fbReady && fbDb && fbAuth && fbAuth.currentUser) {
+        try {
+          await fbDb.ref("siteContent").set(payload);
+          siteData = mergeWithDefaults(payload);
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(siteData)); } catch {}
+          renderAllPublicUI();
+          showAdminMsg("✓ সফলভাবে লাইভ সেভ হয়েছে! এখন সব ভিজিটরের ফোনে আপডেট দেখাবে।");
+        } catch (err) {
+          showAdminMsg("সেভ ব্যর্থ হয়েছে! Firebase Realtime Database Rules চেক করুন।", true);
+        }
+      } else {
+        siteData = mergeWithDefaults(payload);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(siteData)); } catch {}
+        renderAllPublicUI();
+        showAdminMsg("লোকাল সেভ হয়েছে (Firebase কানেক্ট করলে সবার জন্য লাইভ সেভ হবে)।");
+      }
+      btn.disabled = false;
+    }
+
+    async function resetToDefaults() {
+      if (!confirm("সবকিছু ডিফল্ট লেখায় ফিরিয়ে আনতে চান?")) return;
+      editorData = deepClone(DEFAULT_SITE_DATA);
+      siteData = deepClone(DEFAULT_SITE_DATA);
+      loadEditorFromSiteData();
+      renderAllPublicUI();
+      try { localStorage.removeItem(CACHE_KEY); } catch {}
+      if (fbReady && fbDb && fbAuth && fbAuth.currentUser) {
+        try { await fbDb.ref("siteContent").set(DEFAULT_SITE_DATA); } catch {}
+      }
+      showAdminMsg("ডিফল্ট কনটেন্ট ফিরিয়ে আনা হয়েছে।");
+    }
+
+    // ---- SUBMISSIONS VIEW (FIREBASE + LOCAL) ----
+    async function loadOnlineSubmissions() {
+      if (fbReady && fbDb && fbAuth && fbAuth.currentUser) {
+        try {
+          const snap = await fbDb.ref("submissions").limitToLast(100).once("value");
+          const val = snap.val() || {};
+          onlineSubmissions = Object.keys(val).map(id => ({ id, ...val[id] }))
+            .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        } catch {
+          onlineSubmissions = [];
+        }
+      } else {
+        try { onlineSubmissions = JSON.parse(localStorage.getItem(SUB_KEY)) || []; } catch { onlineSubmissions = []; }
+      }
+      renderSubmissions();
+    }
+
+    function renderSubmissions() {
+      const box = document.getElementById("submissionsBox");
+      const info = document.getElementById("subCountInfo");
+      const q = (document.getElementById("subSearchInput")?.value || "").trim().toLowerCase();
+
+      const filtered = onlineSubmissions.filter(item => {
+        if (!q) return true;
+        return [item.fullName, item.phone, item.area, item.trxId, item.pkgLabel]
+          .join(" ").toLowerCase().includes(q);
+      });
+
+      info.textContent = fbReady
+        ? `অনলাইন সাবমিট: মোট ${toBnNumber(filtered.length)}টি`
+        : `লোকাল সাবমিট: মোট ${toBnNumber(filtered.length)}টি`;
+
+      if (!filtered.length) {
+        box.innerHTML = '<p class="text-slate-400 text-center py-4">কোনো সাবমিট পাওয়া যায়নি।</p>';
+        return;
+      }
+      box.innerHTML = filtered.slice(0, 50).map((item, idx) => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-bold text-slate-900">${escapeHtml(item.fullName)} (${escapeHtml(item.phone)})</p>
+            ${item.id ? `<button type="button" onclick="deleteSubmission('${escapeHtml(item.id)}')" class="text-[10px] text-red-600 font-bold hover:underline shrink-0">মুছুন</button>` : ""}
+          </div>
+          <p class="text-slate-700">${escapeHtml(item.pkgLabel)} • শিফট: ${escapeHtml(item.shift || "-")}</p>
+          <p class="text-slate-700">এলাকা: ${escapeHtml(item.area)} • TrxID: <b>${escapeHtml(item.trxId)}</b></p>
+          <p class="text-[10px] text-slate-400">${escapeHtml(item.time || "")}</p>
+        </div>
+      `).join("");
+    }
+
+    async function deleteSubmission(id) {
+      if (!confirm("এই সাবমিটটি মুছে ফেলবেন?")) return;
+      if (fbReady && fbDb && fbAuth && fbAuth.currentUser) {
+        try {
+          await fbDb.ref("submissions/" + id).remove();
+          loadOnlineSubmissions();
+        } catch {}
+      }
+    }
+
+    // ৫-ট্যাপ অথবা #admin লিংক দিয়ে অ্যাডমিন প্যানেল খোলা
+    let tapCount = 0, tapTimer = null;
+    document.getElementById("uiTitle").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openAdminModal();
+      }
+    });
+
+    // নিয়মাবলী পপ-আপ লজিক
     (function () {
       const btn = document.getElementById('spaRulesBtn');
       const overlay = document.getElementById('spaRulesOverlay');
@@ -1261,7 +2117,6 @@
         btn.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
       }
-
       function closeRules() {
         overlay.classList.remove('open');
         overlay.setAttribute('aria-hidden', 'true');
@@ -1279,7 +2134,14 @@
         if (e.key === 'Escape' && overlay.classList.contains('open')) closeRules();
       });
     })();
+
+    // INIT
+    renderAllPublicUI();
+    restoreDraft();
+    initFirebase();
+    if (window.location.hash === "#admin") {
+      openAdminModal();
+    }
   </script>
-  <!-- আলাদা নিয়মাবলী বাটন ও পপ-আপ সেকশন (শেষ) -->
 </body>
 </html>
