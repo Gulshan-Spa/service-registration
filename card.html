@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Membership Card Generator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Luxury), Plus Jakarta Sans (Modern), Hind Siliguri (Bangla) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        luxury: ['"Cinzel"', 'serif'],
+                        modern: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0b0b0e',
+                        surface: '#141419',
+                        gold: {
+                            light: '#f7e7b4',
+                            DEFAULT: '#d4af37',
+                            dark: '#996515',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b0b0e;
+            color: #f3f4f6;
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f7e7b4 0%, #d4af37 50%, #9c7118 100%);
+            color: #0b0b0e;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 18px rgba(212, 175, 55, 0.28);
+        }
+        .btn-gold:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(212, 175, 55, 0.42);
+        }
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        .luxury-input {
+            background-color: #0e0e12;
+            border: 1px solid #272730;
+            color: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .luxury-input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.22);
+        }
+
+        .canvas-glow {
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.78), 0 0 30px rgba(212, 175, 55, 0.14);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0b0e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272730;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.38s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Admin PIN/Password Lock Screen Overlay -->
+    <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0b0e]">
+        <div id="lockCard" class="w-full max-w-md bg-[#141419] border border-gold/35 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-dark via-gold-light to-gold-dark"></div>
+            <div class="flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center shadow-lg mb-4">
+                    <svg class="w-8 h-8 text-[#0b0b0e]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-amber-500">
+                    অ্যাডমিন প্যানেল লক করা আছে
+                </h2>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1.5">
+                    কার্ড তৈরি করতে আপনার গোপন পিন দিন
+                </p>
+            </div>
+
+            <form id="unlockForm" class="mt-6 space-y-4">
+                <div class="relative">
+                    <input type="password" id="pinInput" autocomplete="off" inputmode="numeric" placeholder="গোপন পিন লিখুন..." class="luxury-input w-full pl-4 pr-12 py-3.5 rounded-xl text-base tracking-widest text-center font-semibold">
+                    <button type="button" id="togglePinBtn" aria-label="পিন দেখুন বা লুকান" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-zinc-400 hover:text-gold transition cursor-pointer">
+                        <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        <svg id="eyeClosedIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <p id="pinError" class="hidden text-center text-xs sm:text-sm text-red-400 font-medium bg-red-950/40 border border-red-800/50 rounded-lg py-2 px-3">
+                    ভুল পিন! সঠিক পিন দিয়ে আবার চেষ্টা করুন।
+                </p>
+
+                <button type="submit" id="unlockBtn" class="btn-gold w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base cursor-pointer flex items-center justify-center gap-2">
+                    <span>🔓</span> আনলক করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Wrapper (Hidden until unlocked) -->
+    <div id="appWrapper" class="hidden flex-1 flex flex-col">
+
+        <!-- Top Navigation Header -->
+        <header class="border-b border-zinc-800/80 bg-[#111116]/90 backdrop-blur-md sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center shadow-lg">
+                        <svg class="w-6 h-6 text-[#0b0b0e]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-amber-500">
+                            VIP মেম্বারশিপ কার্ড জেনারেটর
+                        </h1>
+                        <p class="text-xs text-zinc-400">রেজিস্টার্ড মেম্বারদের জন্য অফিশিয়াল ভেরিফায়েড কার্ড</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gold/10 text-gold border border-gold/30">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        HD 1200×750 PNG
+                    </span>
+                    <button id="lockAppBtn" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-800/90 hover:bg-red-950/70 border border-zinc-700 hover:border-red-500/60 text-zinc-200 hover:text-red-300 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                        <span>🔒</span> লক করুন
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 lg:py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+                <!-- LIVE CARD PREVIEW (Top on Mobile, Sticky Right on Desktop) -->
+                <section class="lg:col-span-7 lg:order-2 lg:sticky lg:top-24 space-y-4">
+                    <div class="bg-surface border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-sm font-semibold text-zinc-300 flex items-center gap-2">
+                                <span class="text-gold">✦</span> লাইভ কার্ড প্রিভিউ
+                            </h2>
+                            <span id="activeThemePill" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-800/90 text-gold font-medium border border-gold/25">
+                                VIP ব্ল্যাক ও গোল্ড
+                            </span>
+                        </div>
+
+                        <!-- Responsive 1.6:1 Credit-Card Aspect Ratio Canvas -->
+                        <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-black canvas-glow border border-zinc-800">
+                            <canvas id="cardCanvas" width="1200" height="750" class="w-full h-full block object-contain"></canvas>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button id="downloadBtn" type="button" class="btn-gold w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                                <span>📥</span> HD কার্ড ডাউনলোড করুন (PNG)
+                            </button>
+                            <button id="copyMsgBtn" type="button" class="w-full py-3.5 px-5 rounded-xl font-semibold text-sm sm:text-base bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                                <span>📋</span> অভিনন্দন মেসেজ কপি করুন
+                            </button>
+                        </div>
+
+                        <div class="mt-3 flex items-center justify-between text-xs text-zinc-500 px-1">
+                            <span>* কার্ডে শুধুমাত্র রেজিস্টার্ড মেম্বারের তথ্য ও ভেরিফিকেশন থাকবে।</span>
+                            <button id="resetBtn" type="button" class="text-zinc-400 hover:text-red-400 transition underline cursor-pointer ml-2 whitespace-nowrap">
+                                🔄 রিসেট
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MEMBER INPUT FORM (Bottom on Mobile, Left on Desktop) -->
+                <section class="lg:col-span-5 lg:order-1 bg-surface border border-zinc-800/90 rounded-2xl p-5 sm:p-6 space-y-5">
+                    <div class="border-b border-zinc-800 pb-3">
+                        <h2 class="text-base sm:text-lg font-bold text-white">রেজিস্টার্ড মেম্বারের তথ্য</h2>
+                        <p class="text-xs text-zinc-400 mt-0.5">নিচের ঘরগুলো পূরণ করলেই সাথে সাথে কার্ড আপডেট হবে</p>
+                    </div>
+
+                    <!-- 1. Package / Theme Toggle -->
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-300 mb-2">প্যাকেজ সিলেক্ট করুন</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" data-pkg="VIP" class="pkg-btn py-3 px-3 rounded-xl text-sm font-bold border transition cursor-pointer flex items-center justify-center gap-2 bg-gold/20 border-gold text-gold">
+                                <span>👑</span> VIP প্যাকেজ
+                            </button>
+                            <button type="button" data-pkg="NORMAL" class="pkg-btn py-3 px-3 rounded-xl text-sm font-bold border transition cursor-pointer flex items-center justify-center gap-2 bg-zinc-900 border-zinc-700 text-zinc-400 hover:border-zinc-500">
+                                <span>🛡️</span> নরমাল প্যাকেজ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Card Header Name (Optional/Editable) -->
+                    <div>
+                        <label for="headerTitle" class="block text-sm font-medium text-zinc-300 mb-1.5">কার্ডের হেডার নাম (ঐচ্ছিক)</label>
+                        <input type="text" id="headerTitle" value="VIP EXCLUSIVE PANEL" placeholder="যেমন: VIP EXCLUSIVE PANEL" class="luxury-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    </div>
+
+                    <!-- 3. Member Photo Upload -->
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-300 mb-1.5">মেম্বারের ছবি আপলোড</label>
+                        <div class="flex items-center gap-2.5">
+                            <label for="photoUpload" class="flex-1 py-2.5 px-4 rounded-xl border border-dashed border-zinc-600 hover:border-gold bg-zinc-900/70 text-zinc-300 text-xs sm:text-sm text-center cursor-pointer transition flex items-center justify-center gap-2">
+                                <span>📷</span> <span id="photoLabelText">ছবি সিলেক্ট করুন (অটো-ক্রপ)</span>
+                                <input type="file" id="photoUpload" accept="image/*" class="hidden">
+                            </label>
+                            <button id="removePhotoBtn" type="button" class="hidden py-2.5 px-3.5 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-800/60 text-red-300 text-xs font-semibold transition cursor-pointer">
+                                সরান
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Member Full Name -->
+                    <div>
+                        <label for="memberName" class="block text-sm font-medium text-zinc-300 mb-1.5">মেম্বারের নাম (বাংলা বা ইংরেজি)</label>
+                        <input type="text" id="memberName" value="MD. TANVIR AHMED" placeholder="মেম্বারের পুরো নাম লিখুন" class="luxury-input w-full px-3.5 py-2.5 rounded-xl text-sm font-medium">
+                    </div>
+
+                    <!-- 5. Member ID + Random Generator -->
+                    <div>
+                        <label for="memberId" class="block text-sm font-medium text-zinc-300 mb-1.5">মেম্বার আইডি (Member ID)</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="memberId" value="VIP-2026-4821" class="luxury-input flex-1 px-3.5 py-2.5 rounded-xl text-sm font-mono tracking-wider">
+                            <button id="genIdBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-gold text-xs sm:text-sm font-semibold transition whitespace-nowrap cursor-pointer">
+                                🎲 নতুন আইডি
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. Age & Location -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="memberAge" class="block text-sm font-medium text-zinc-300 mb-1.5">বয়স (ঐচ্ছিক)</label>
+                            <input type="text" id="memberAge" value="24 বছর" placeholder="যেমন: 24 বছর (ফাঁকা রাখলে দেখাবে না)" class="luxury-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label for="memberLocation" class="block text-sm font-medium text-zinc-300 mb-1.5">লোকেশন (ঐচ্ছিক)</label>
+                            <input type="text" id="memberLocation" value="গুলশান, ঢাকা" placeholder="যেমন: গুলশান, ঢাকা" class="luxury-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        </div>
+                    </div>
+
+                    <!-- 7. Member's Own Mobile Number (Optional) -->
+                    <div>
+                        <label for="memberPhone" class="block text-sm font-medium text-zinc-300 mb-1.5">
+                            মেম্বারের মোবাইল নাম্বার <span class="text-xs text-zinc-500">(মেম্বারের নিজস্ব নাম্বার - ঐচ্ছিক)</span>
+                        </label>
+                        <input type="text" id="memberPhone" value="" placeholder="ফাঁকা রাখলে কার্ডে নাম্বার দেখাবে না" class="luxury-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    </div>
+
+                    <!-- 8. Issue Date & Validity -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="issueDate" class="block text-sm font-medium text-zinc-300 mb-1.5">রেজিস্ট্রেশন তারিখ</label>
+                            <input type="date" id="issueDate" class="luxury-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label for="validity" class="block text-sm font-medium text-zinc-300 mb-1.5">মেয়াদ (Validity)</label>
+                            <input type="text" id="validity" value="Lifetime" placeholder="যেমন: Lifetime বা Dec 2027" class="luxury-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-zinc-900 border border-gold/50 text-white text-sm font-medium shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <span id="toastIcon">✅</span>
+        <span id="toastMessage">কাজটি সফল হয়েছে!</span>
+    </div>
+
+    <script>
+        const ADMIN_PIN = "8520"; // এখানে আপনার নিজের পিন বা পাসওয়ার্ড বসান
+
+        // --- Toast Helper ---
+        let toastTimer = null;
+        function showToast(message, icon = "✅") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastIcon").textContent = icon;
+            document.getElementById("toastMessage").textContent = message;
+            toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+            toast.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+                toast.classList.remove("opacity-100", "translate-y-0");
+            }, 2600);
+        }
+
+        // --- Admin PIN Lock Screen Controller ---
+        (function initAdminLock() {
+            const SESSION_KEY = "vip_card_admin_unlocked";
+            const MAX_ATTEMPTS = 5;
+            const LOCKOUT_SECONDS = 30;
+
+            const lockScreen = document.getElementById("lockScreen");
+            const lockCard = document.getElementById("lockCard");
+            const appWrapper = document.getElementById("appWrapper");
+            const unlockForm = document.getElementById("unlockForm");
+            const pinInput = document.getElementById("pinInput");
+            const togglePinBtn = document.getElementById("togglePinBtn");
+            const eyeOpenIcon = document.getElementById("eyeOpenIcon");
+            const eyeClosedIcon = document.getElementById("eyeClosedIcon");
+            const pinError = document.getElementById("pinError");
+            const unlockBtn = document.getElementById("unlockBtn");
+            const lockAppBtn = document.getElementById("lockAppBtn");
+
+            let wrongAttempts = 0;
+            let lockoutInterval = null;
+            let isLockedOut = false;
+
+            function unlockApp() {
+                sessionStorage.setItem(SESSION_KEY, "1");
+                lockScreen.classList.add("hidden");
+                appWrapper.classList.remove("hidden");
+                pinInput.value = "";
+                pinError.classList.add("hidden");
+                wrongAttempts = 0;
+                if (typeof drawCard === "function") drawCard();
+            }
+
+            function lockApp() {
+                sessionStorage.removeItem(SESSION_KEY);
+                appWrapper.classList.add("hidden");
+                lockScreen.classList.remove("hidden");
+                pinInput.value = "";
+                pinInput.focus();
+                showToast("অ্যাডমিন প্যানেল লক করা হয়েছে", "🔒");
+            }
+
+            function triggerShake() {
+                lockCard.classList.remove("animate-shake");
+                void lockCard.offsetWidth;
+                lockCard.classList.add("animate-shake");
+            }
+
+            function startLockout() {
+                isLockedOut = true;
+                let remaining = LOCKOUT_SECONDS;
+                pinInput.disabled = true;
+                unlockBtn.disabled = true;
+                unlockBtn.classList.add("opacity-60", "cursor-not-allowed");
+                pinError.classList.remove("hidden");
+                pinError.textContent = `অতিরিক্ত ভুল পিন! ${remaining} সেকেন্ড পর আবার চেষ্টা করুন।`;
+
+                clearInterval(lockoutInterval);
+                lockoutInterval = setInterval(() => {
+                    remaining--;
+                    if (remaining <= 0) {
+                        clearInterval(lockoutInterval);
+                        isLockedOut = false;
+                        wrongAttempts = 0;
+                        pinInput.disabled = false;
+                        unlockBtn.disabled = false;
+                        unlockBtn.classList.remove("opacity-60", "cursor-not-allowed");
+                        pinError.classList.add("hidden");
+                        pinInput.focus();
+                    } else {
+                        pinError.textContent = `অতিরিক্ত ভুল পিন! ${remaining} সেকেন্ড পর আবার চেষ্টা করুন।`;
+                    }
+                }, 1000);
+            }
+
+            if (sessionStorage.getItem(SESSION_KEY) === "1") {
+                unlockApp();
+            } else {
+                setTimeout(() => pinInput.focus(), 100);
+            }
+
+            togglePinBtn.addEventListener("click", () => {
+                const isPassword = pinInput.type === "password";
+                pinInput.type = isPassword ? "text" : "password";
+                eyeOpenIcon.classList.toggle("hidden", isPassword);
+                eyeClosedIcon.classList.toggle("hidden", !isPassword);
+            });
+
+            unlockForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                if (isLockedOut) return;
+
+                const entered = pinInput.value.trim();
+                if (entered === ADMIN_PIN) {
+                    unlockApp();
+                    showToast("সফলভাবে আনলক হয়েছে!", "🔓");
+                } else {
+                    wrongAttempts++;
+                    triggerShake();
+                    pinInput.value = "";
+                    pinInput.focus();
+                    if (wrongAttempts >= MAX_ATTEMPTS) {
+                        startLockout();
+                    } else {
+                        const left = MAX_ATTEMPTS - wrongAttempts;
+                        pinError.classList.remove("hidden");
+                        pinError.textContent = `ভুল পিন! আর ${left} বার চেষ্টা করতে পারবেন।`;
+                    }
+                }
+            });
+
+            lockAppBtn.addEventListener("click", lockApp);
+        })();
+
+        // --- VIP Card Generator Engine ---
+        const canvas = document.getElementById("cardCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const elHeaderTitle = document.getElementById("headerTitle");
+        const elMemberName = document.getElementById("memberName");
+        const elMemberId = document.getElementById("memberId");
+        const elMemberAge = document.getElementById("memberAge");
+        const elMemberLocation = document.getElementById("memberLocation");
+        const elMemberPhone = document.getElementById("memberPhone");
+        const elIssueDate = document.getElementById("issueDate");
+        const elValidity = document.getElementById("validity");
+        const elPhotoUpload = document.getElementById("photoUpload");
+        const elPhotoLabelText = document.getElementById("photoLabelText");
+        const elRemovePhotoBtn = document.getElementById("removePhotoBtn");
+        const elActiveThemePill = document.getElementById("activeThemePill");
+
+        let currentPkg = "VIP";
+        let uploadedPhoto = null;
+
+        // Default today's date
+        function setTodayDate() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, "0");
+            const dd = String(now.getDate()).padStart(2, "0");
+            elIssueDate.value = `${yyyy}-${mm}-${dd}`;
+        }
+        setTodayDate();
+
+        function formatDisplayDate(dateStr) {
+            if (!dateStr) return "N/A";
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return dateStr;
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const mIdx = parseInt(parts[1], 10) - 1;
+            return `${parts[2]} ${months[mIdx] || parts[1]} ${parts[0]}`;
+        }
+
+        function generateNewId(pkg) {
+            const year = new Date().getFullYear();
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            const prefix = pkg === "VIP" ? "VIP" : "MEM";
+            return `${prefix}-${year}-${rand}`;
+        }
+
+        // Theme definitions
+        const THEMES = {
+            VIP: {
+                bg1: "#09090d",
+                bg2: "#17140d",
+                bg3: "#0a0a0e",
+                accentLight: "#f9eab9",
+                accent: "#d4af37",
+                accentDark: "#8f6514",
+                textPrimary: "#ffffff",
+                textMuted: "#b9a87a",
+                borderAlpha: "rgba(212, 175, 55, 0.55)",
+                softGlow: "rgba(212, 175, 55, 0.16)",
+                badgeBg: "rgba(212, 175, 55, 0.14)",
+                tierLabel: "VIP EXCLUSIVE MEMBER",
+                pillText: "VIP ব্ল্যাক ও গোল্ড"
+            },
+            NORMAL: {
+                bg1: "#08101c",
+                bg2: "#122238",
+                bg3: "#09111e",
+                accentLight: "#e8f1fa",
+                accent: "#a9bdd3",
+                accentDark: "#5e7691",
+                textPrimary: "#ffffff",
+                textMuted: "#9db1c7",
+                borderAlpha: "rgba(169, 189, 211, 0.5)",
+                softGlow: "rgba(148, 185, 224, 0.16)",
+                badgeBg: "rgba(169, 189, 211, 0.14)",
+                tierLabel: "VERIFIED REGULAR MEMBER",
+                pillText: "নরমাল নেভি ও সিলভার"
+            }
+        };
+
+        // Helper: Rounded Rectangle
+        function roundRectPath(c, x, y, w, h, r) {
+            c.beginPath();
+            c.moveTo(x + r, y);
+            c.arcTo(x + w, y, x + w, y + h, r);
+            c.arcTo(x + w, y + h, x, y + h, r);
+            c.arcTo(x, y + h, x, y, r);
+            c.arcTo(x, y, x + w, y, r);
+            c.closePath();
+        }
+
+        // Draw metallic EMV chip
+        function drawChip(x, y, w, h, theme) {
+            ctx.save();
+            const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+            grad.addColorStop(0, theme.accentLight);
+            grad.addColorStop(0.45, theme.accent);
+            grad.addColorStop(1, theme.accentDark);
+
+            roundRectPath(ctx, x, y, w, h, 10);
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            ctx.strokeStyle = "rgba(15, 15, 20, 0.55)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Internal chip traces
+            ctx.beginPath();
+            ctx.moveTo(x, y + h * 0.35);
+            ctx.lineTo(x + w * 0.33, y + h * 0.35);
+            ctx.moveTo(x, y + h * 0.65);
+            ctx.lineTo(x + w * 0.33, y + h * 0.65);
+            ctx.moveTo(x + w * 0.67, y + h * 0.35);
+            ctx.lineTo(x + w, y + h * 0.35);
+            ctx.moveTo(x + w * 0.67, y + h * 0.65);
+            ctx.lineTo(x + w, y + h * 0.65);
+            ctx.moveTo(x + w * 0.33, y);
+            ctx.lineTo(x + w * 0.33, y + h);
+            ctx.moveTo(x + w * 0.67, y);
+            ctx.lineTo(x + w * 0.67, y + h);
+            ctx.stroke();
+
+            roundRectPath(ctx, x + w * 0.33, y + h * 0.28, w * 0.34, h * 0.44, 4);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Draw Luxury Crown Icon
+        function drawCrown(cx, cy, size, color) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(-size * 0.55, size * 0.3);
+            ctx.lineTo(-size * 0.72, -size * 0.28);
+            ctx.lineTo(-size * 0.25, size * 0.02);
+            ctx.lineTo(0, -size * 0.45);
+            ctx.lineTo(size * 0.25, size * 0.02);
+            ctx.lineTo(size * 0.72, -size * 0.28);
+            ctx.lineTo(size * 0.55, size * 0.3);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillRect(-size * 0.55, size * 0.38, size * 1.1, size * 0.14);
+            ctx.restore();
+        }
+
+        // Deterministic Matrix QR-style Verification Code
+        function drawQRCode(x, y, size, seedText, theme) {
+            ctx.save();
+            const pad = 10;
+            roundRectPath(ctx, x, y, size, size, 12);
+            ctx.fillStyle = "#ffffff";
+            ctx.fill();
+            ctx.strokeStyle = theme.accent;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            const grid = 21;
+            const inner = size - pad * 2;
+            const cell = inner / grid;
+            const ox = x + pad;
+            const oy = y + pad;
+
+            // Simple hash from seedText
+            let hash = 2166136261;
+            for (let i = 0; i < seedText.length; i++) {
+                hash ^= seedText.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            function nextBit() {
+                hash ^= hash << 13;
+                hash ^= hash >>> 17;
+                hash ^= hash << 5;
+                return (hash >>> 0) % 2 === 0;
+            }
+
+            function drawFinder(gx, gy) {
+                ctx.fillStyle = "#0b0b0e";
+                ctx.fillRect(ox + gx * cell, oy + gy * cell, 7 * cell, 7 * cell);
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(ox + (gx + 1) * cell, oy + (gy + 1) * cell, 5 * cell, 5 * cell);
+                ctx.fillStyle = "#0b0b0e";
+                ctx.fillRect(ox + (gx + 2) * cell, oy + (gy + 2) * cell, 3 * cell, 3 * cell);
+            }
+
+            drawFinder(0, 0);
+            drawFinder(grid - 7, 0);
+            drawFinder(0, grid - 7);
+
+            ctx.fillStyle = "#0b0b0e";
+            for (let r = 0; r < grid; r++) {
+                for (let c = 0; c < grid; c++) {
+                    const inTL = r < 8 && c < 8;
+                    const inTR = r < 8 && c >= grid - 8;
+                    const inBL = r >= grid - 8 && c < 8;
+                    if (inTL || inTR || inBL) continue;
+                    if (nextBit()) {
+                        ctx.fillRect(ox + c * cell, oy + r * cell, Math.ceil(cell), Math.ceil(cell));
+                    }
+                }
+            }
+            ctx.restore();
+        }
+
+        // Draw Verified Checkmark Seal
+        function drawVerifiedPill(x, y, theme) {
+            ctx.save();
+            const w = 210;
+            const h = 44;
+            roundRectPath(ctx, x, y, w, h, 22);
+            ctx.fillStyle = theme.badgeBg;
+            ctx.fill();
+            ctx.strokeStyle = theme.accent;
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            // Check Circle
+            const cx = x + 26;
+            const cy = y + h / 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+            ctx.fillStyle = "#10b981";
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(cx - 5.5, cy + 0.5);
+            ctx.lineTo(cx - 1.5, cy + 4.5);
+            ctx.lineTo(cx + 6, cy - 4);
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2.6;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.stroke();
+
+            ctx.fillStyle = theme.accentLight;
+            ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText("VERIFIED ID", x + 50, cy + 1);
+            ctx.restore();
+        }
+
+        // Draw circular photo or silhouette
+        function drawMemberAvatar(cx, cy, radius, theme) {
+            ctx.save();
+
+            // Outer glowing metallic ring
+            const ringGrad = ctx.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
+            ringGrad.addColorStop(0, theme.accentLight);
+            ringGrad.addColorStop(0.5, theme.accent);
+            ringGrad.addColorStop(1, theme.accentDark);
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius + 7, 0, Math.PI * 2);
+            ctx.fillStyle = ringGrad;
+            ctx.fill();
+
+            // Inner dark base
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.fillStyle = "#14161c";
+            ctx.fill();
+
+            // Clip circle
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius - 2, 0, Math.PI * 2);
+            ctx.clip();
+
+            if (uploadedPhoto) {
+                const img = uploadedPhoto;
+                const scale = Math.max((radius * 2) / img.width, (radius * 2) / img.height);
+                const dw = img.width * scale;
+                const dh = img.height * scale;
+                ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+            } else {
+                // Clean luxury silhouette
+                const bgG = ctx.createRadialGradient(cx, cy - 25, 10, cx, cy, radius);
+                bgG.addColorStop(0, "#242733");
+                bgG.addColorStop(1, "#0f1117");
+                ctx.fillStyle = bgG;
+                ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+                ctx.fillStyle = theme.accent;
+                ctx.globalAlpha = 0.72;
+                // Head
+                ctx.beginPath();
+                ctx.arc(cx, cy - 26, 36, 0, Math.PI * 2);
+                ctx.fill();
+                // Shoulders
+                ctx.beginPath();
+                ctx.arc(cx, cy + 92, 74, Math.PI * 1.08, Math.PI * 1.92);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+            ctx.restore();
+        }
+
+        // Main Canvas Draw Function
+        function drawCard() {
+            const W = canvas.width;
+            const H = canvas.height;
+            const theme = THEMES[currentPkg];
+
+            const headerText = (elHeaderTitle.value.trim() || "VIP EXCLUSIVE PANEL").toUpperCase();
+            const nameText = elMemberName.value.trim() || "MEMBER NAME";
+            const idText = elMemberId.value.trim() || "VIP-2026-0001";
+            const ageText = elMemberAge.value.trim();
+            const locText = elMemberLocation.value.trim();
+            const phoneText = elMemberPhone.value.trim();
+            const dateText = formatDisplayDate(elIssueDate.value);
+            const validityText = elValidity.value.trim() || "Lifetime";
+
+            ctx.clearRect(0, 0, W, H);
+
+            // 1. Luxury Background Gradient
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, theme.bg1);
+            bgGrad.addColorStop(0.5, theme.bg2);
+            bgGrad.addColorStop(1, theme.bg3);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Ambient Radial Glows
+            const glow1 = ctx.createRadialGradient(W * 0.82, H * 0.16, 20, W * 0.82, H * 0.16, 460);
+            glow1.addColorStop(0, theme.softGlow);
+            glow1.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = glow1;
+            ctx.fillRect(0, 0, W, H);
+
+            const glow2 = ctx.createRadialGradient(W * 0.18, H * 0.85, 10, W * 0.18, H * 0.85, 380);
+            glow2.addColorStop(0, theme.softGlow);
+            glow2.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = glow2;
+            ctx.fillRect(0, 0, W, H);
+
+            // 3. Subtle Geometric Guilloche / Luxury Accent Lines
+            ctx.save();
+            ctx.strokeStyle = theme.accent;
+            ctx.globalAlpha = 0.08;
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < 6; i++) {
+                ctx.beginPath();
+                ctx.arc(W - 80, H / 2, 220 + i * 58, Math.PI * 0.65, Math.PI * 1.35);
+                ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.moveTo(0, 145);
+            ctx.lineTo(W, 145);
+            ctx.stroke();
+            ctx.restore();
+
+            // 4. Double Metallic Border Frame
+            const frameGrad = ctx.createLinearGradient(0, 0, W, H);
+            frameGrad.addColorStop(0, theme.accentDark);
+            frameGrad.addColorStop(0.25, theme.accentLight);
+            frameGrad.addColorStop(0.5, theme.accent);
+            frameGrad.addColorStop(0.75, theme.accentLight);
+            frameGrad.addColorStop(1, theme.accentDark);
+
+            roundRectPath(ctx, 22, 22, W - 44, H - 44, 28);
+            ctx.strokeStyle = frameGrad;
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+
+            roundRectPath(ctx, 34, 34, W - 68, H - 68, 22);
+            ctx.strokeStyle = theme.borderAlpha;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // 5. Top Header Section
+            drawCrown(94, 88, 34, theme.accent);
+
+            const titleGrad = ctx.createLinearGradient(140, 62, 680, 112);
+            titleGrad.addColorStop(0, theme.accentLight);
+            titleGrad.addColorStop(0.5, theme.accent);
+            titleGrad.addColorStop(1, theme.accentLight);
+
+            ctx.fillStyle = titleGrad;
+            ctx.font = '700 32px "Cinzel", "Hind Siliguri", serif';
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(headerText, 142, 79, 730);
+
+            ctx.fillStyle = theme.textMuted;
+            ctx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(theme.tierLabel, 144, 113);
+
+            // Verified Pill Top Right
+            drawVerifiedPill(W - 266, 67, theme);
+
+            // Header Divider Line
+            const divGrad = ctx.createLinearGradient(58, 146, W - 58, 146);
+            divGrad.addColorStop(0, "rgba(255,255,255,0)");
+            divGrad.addColorStop(0.2, theme.accent);
+            divGrad.addColorStop(0.8, theme.accent);
+            divGrad.addColorStop(1, "rgba(255,255,255,0)");
+            ctx.strokeStyle = divGrad;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(58, 146);
+            ctx.lineTo(W - 58, 146);
+            ctx.stroke();
+
+            // 6. Left Column: Avatar + EMV Chip + Tier Stamp
+            drawMemberAvatar(195, 340, 116, theme);
+            drawChip(151, 495, 88, 62, theme);
+
+            // Small Package Pill under Chip
+            roundRectPath(ctx, 98, 582, 194, 42, 21);
+            ctx.fillStyle = theme.badgeBg;
+            ctx.fill();
+            ctx.strokeStyle = theme.borderAlpha;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            ctx.fillStyle = theme.accentLight;
+            ctx.font = '700 17px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(currentPkg === "VIP" ? "★ VIP TIER ★" : "◆ REGULAR TIER ◆", 195, 603);
+
+            // 7. Right/Center Column: Member Info
+            const infoX = 372;
+
+            // Member Name Label
+            ctx.textAlign = "left";
+            ctx.fillStyle = theme.textMuted;
+            ctx.font = '600 15px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
+            ctx.fillText("MEMBER NAME", infoX, 206);
+
+            // Member Name (auto-fit font size)
+            let nameFontSize = 44;
+            ctx.font = `700 ${nameFontSize}px "Plus Jakarta Sans", "Hind Siliguri", sans-serif`;
+            while (ctx.measureText(nameText).width > 740 && nameFontSize > 26) {
+                nameFontSize -= 2;
+                ctx.font = `700 ${nameFontSize}px "Plus Jakarta Sans", "Hind Siliguri", sans-serif`;
+            }
+            ctx.fillStyle = theme.textPrimary;
+            ctx.fillText(nameText, infoX, 250, 755);
+
+            // Member ID Highlight Box
+            roundRectPath(ctx, infoX, 292, 465, 68, 14);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+            ctx.fill();
+            ctx.strokeStyle = theme.borderAlpha;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+
+            ctx.fillStyle = theme.textMuted;
+            ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText("OFFICIAL MEMBER ID", infoX + 20, 313);
+
+            ctx.fillStyle = theme.accentLight;
+            ctx.font = '700 28px "Plus Jakarta Sans", monospace';
+            ctx.fillText(idText, infoX + 20, 342, 425);
+
+            // Dynamic Optional Fields Grid (Auto-hides empty fields cleanly)
+            const fields = [];
+            if (ageText) fields.push({ label: "বয়স / AGE", value: ageText });
+            if (locText) fields.push({ label: "লোকেশন / LOCATION", value: locText });
+            if (phoneText) fields.push({ label: "মোবাইল / PHONE", value: phoneText });
+            fields.push({ label: "ইস্যু তারিখ / ISSUED", value: dateText });
+            fields.push({ label: "মেয়াদ / VALIDITY", value: validityText });
+
+            const startY = 408;
+            const colGap = 275;
+            const rowGap = 86;
+
+            fields.slice(0, 6).forEach((item, idx) => {
+                const col = idx % 2;
+                const row = Math.floor(idx / 2);
+                const fx = infoX + col * colGap;
+                const fy = startY + row * rowGap;
+
+                ctx.fillStyle = theme.textMuted;
+                ctx.font = '600 14px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(item.label, fx, fy);
+
+                ctx.fillStyle = theme.textPrimary;
+                ctx.font = '600 24px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(item.value, fx, fy + 32, 255);
+            });
+
+            // 8. QR Code & Verification Stamp (Bottom Right)
+            const qrSize = 152;
+            const qrX = W - qrSize - 68;
+            const qrY = H - qrSize - 92;
+            drawQRCode(qrX, qrY, qrSize, `${idText}|${nameText}|${currentPkg}`, theme);
+
+            ctx.fillStyle = theme.textMuted;
+            ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = "center";
+            ctx.fillText("SCAN TO VERIFY", qrX + qrSize / 2, qrY + qrSize + 24);
+
+            // 9. Bottom Confidentiality Footer Line
+            ctx.textAlign = "left";
+            ctx.fillStyle = theme.textMuted;
+            ctx.globalAlpha = 0.78;
+            ctx.font = '500 14px "Plus Jakarta Sans", "Hind Siliguri", sans-serif';
+            ctx.fillText("CONFIDENTIAL & NON-TRANSFERABLE • AUTHORIZED REGISTERED MEMBER ONLY", 62, H - 56);
+            ctx.globalAlpha = 1;
+        }
+
+        // Package Button Listeners
+        document.querySelectorAll(".pkg-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                currentPkg = btn.dataset.pkg;
+                document.querySelectorAll(".pkg-btn").forEach((b) => {
+                    const active = b.dataset.pkg === currentPkg;
+                    if (active) {
+                        b.className = currentPkg === "VIP"
+                            ? "pkg-btn py-3 px-3 rounded-xl text-sm font-bold border transition cursor-pointer flex items-center justify-center gap-2 bg-gold/20 border-gold text-gold"
+                            : "pkg-btn py-3 px-3 rounded-xl text-sm font-bold border transition cursor-pointer flex items-center justify-center gap-2 bg-sky-400/15 border-sky-300 text-sky-200";
+                    } else {
+                        b.className = "pkg-btn py-3 px-3 rounded-xl text-sm font-bold border transition cursor-pointer flex items-center justify-center gap-2 bg-zinc-900 border-zinc-700 text-zinc-400 hover:border-zinc-500";
+                    }
+                });
+
+                elActiveThemePill.textContent = THEMES[currentPkg].pillText;
+                if (elMemberId.value.startsWith("VIP-") || elMemberId.value.startsWith("MEM-")) {
+                    elMemberId.value = elMemberId.value.replace(/^(VIP|MEM)-/, currentPkg === "VIP" ? "VIP-" : "MEM-");
+                }
+                drawCard();
+            });
+        });
+
+        // Live Update Listeners
+        [elHeaderTitle, elMemberName, elMemberId, elMemberAge, elMemberLocation, elMemberPhone, elIssueDate, elValidity].forEach((input) => {
+            input.addEventListener("input", drawCard);
+        });
+
+        // Generate Random ID
+        document.getElementById("genIdBtn").addEventListener("click", () => {
+            elMemberId.value = generateNewId(currentPkg);
+            drawCard();
+            showToast("নতুন মেম্বার আইডি তৈরি হয়েছে!", "🎲");
+        });
+
+        // Photo Upload & Auto-Crop
+        elPhotoUpload.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    uploadedPhoto = img;
+                    elPhotoLabelText.textContent = file.name.slice(0, 22);
+                    elRemovePhotoBtn.classList.remove("hidden");
+                    drawCard();
+                    showToast("ছবি সফলভাবে যুক্ত হয়েছে!", "📷");
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        elRemovePhotoBtn.addEventListener("click", () => {
+            uploadedPhoto = null;
+            elPhotoUpload.value = "";
+            elPhotoLabelText.textContent = "ছবি সিলেক্ট করুন (অটো-ক্রপ)";
+            elRemovePhotoBtn.classList.add("hidden");
+            drawCard();
+            showToast("ছবি সরানো হয়েছে", "🗑️");
+        });
+
+        // Download HD PNG
+        document.getElementById("downloadBtn").addEventListener("click", () => {
+            drawCard();
+            const safeId = (elMemberId.value.trim() || "VIP-CARD").replace(/[^a-zA-Z0-9_-]/g, "_");
+            const filename = `Membership_Card_${safeId}.png`;
+
+            if (canvas.toBlob) {
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 1500);
+                    showToast("HD কার্ড ডাউনলোড শুরু হয়েছে!", "📥");
+                }, "image/png", 1.0);
+            } else {
+                const a = document.createElement("a");
+                a.href = canvas.toDataURL("image/png");
+                a.download = filename;
+                a.click();
+                showToast("HD কার্ড ডাউনলোড হয়েছে!", "📥");
+            }
+        });
+
+        // Copy Congratulations Message (No admin phone number)
+        document.getElementById("copyMsgBtn").addEventListener("click", async () => {
+            const name = elMemberName.value.trim() || "সম্মানিত মেম্বার";
+            const id = elMemberId.value.trim() || "N/A";
+            const pkgName = currentPkg === "VIP" ? "VIP প্যাকেজ 👑" : "নরমাল প্যাকেজ 🛡️";
+            const dateStr = formatDisplayDate(elIssueDate.value);
+            const valStr = elValidity.value.trim() || "Lifetime";
+
+            const msg = `🎉 অভিনন্দন ${name}!\n\nআমাদের প্যানেলে আপনার রেজিস্ট্রেশন সফলভাবে সম্পন্ন ও ভেরিফাইড হয়েছে। ✅\n\n🪪 মেম্বার আইডি: ${id}\n⭐ প্যাকেজ: ${pkgName}\n📅 রেজিস্ট্রেশন তারিখ: ${dateStr}\n⏳ মেয়াদ: ${valStr}\n\nআপনার অফিশিয়াল মেম্বারশিপ কার্ডটি নিচে দেওয়া হলো। দয়া করে কার্ডটি সংরক্ষণ করে রাখুন এবং আমাদের নিয়ম ও গোপনীয়তা মেনে চলুন। ধন্যবাদ!`;
+
+            try {
+                await navigator.clipboard.writeText(msg);
+                showToast("অভিনন্দন মেসেজ কপি হয়েছে!", "📋");
+            } catch {
+                const ta = document.createElement("textarea");
+                ta.value = msg;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                showToast("অভিনন্দন মেসেজ কপি হয়েছে!", "📋");
+            }
+        });
+
+        // Reset Form
+        document.getElementById("resetBtn").addEventListener("click", () => {
+            elMemberName.value = "";
+            elMemberId.value = generateNewId(currentPkg);
+            elMemberAge.value = "";
+            elMemberLocation.value = "";
+            elMemberPhone.value = "";
+            elValidity.value = "Lifetime";
+            setTodayDate();
+            uploadedPhoto = null;
+            elPhotoUpload.value = "";
+            elPhotoLabelText.textContent = "ছবি সিলেক্ট করুন (অটো-ক্রপ)";
+            elRemovePhotoBtn.classList.add("hidden");
+            drawCard();
+            showToast("নতুন মেম্বারের জন্য ফর্ম রিসেট হয়েছে!", "🔄");
+        });
+
+        // Initial Draw after fonts load
+        drawCard();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(drawCard);
+        }
+    </script>
+</body>
+</html>
