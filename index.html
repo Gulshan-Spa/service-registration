@@ -1,4 +1,4 @@
-base_html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -1035,9 +1035,6 @@ base_html = r'''<!DOCTYPE html>
 
     applyCfg();
   </script>
-'''
-
-rules_snippet = r'''
   <!-- আলাদা নিয়মাবলী বাটন ও পপ-আপ সেকশন (শুরু) -->
   <style>
     #spaRulesBtn {
@@ -1286,73 +1283,3 @@ rules_snippet = r'''
   <!-- আলাদা নিয়মাবলী বাটন ও পপ-আপ সেকশন (শেষ) -->
 </body>
 </html>
-'''
-
-full_html = base_html + rules_snippet
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(full_html)
-
-import re, html.parser
-
-class Validator(html.parser.HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.ids = []
-    def handle_starttag(self, tag, attrs):
-        d = dict(attrs)
-        if "id" in d:
-            self.ids.append(d["id"])
-
-v = Validator()
-v.feed(full_html)
-dups = [x for x in set(v.ids) if v.ids.count(x) > 1]
-print("Total lines:", len(full_html.splitlines()), "Chars:", len(full_html))
-print("Total IDs:", len(v.ids), "Duplicate IDs:", dups)
-
-for tag in ["html", "head", "body", "main", "header", "form", "section", "div", "style", "script"]:
-    o = len(re.findall(rf"<{tag}(?:\s|>)", full_html))
-    c = len(re.findall(rf"</{tag}>", full_html))
-    print(f"<{tag}>: open={o}, close={c}")
-
-scripts = re.findall(r"<script>(.*?)</script>", full_html, re.S)
-print("Inline script blocks:", len(scripts))
-for idx, s in enumerate(scripts, 1):
-    # strip regex literals for quick bracket check
-    s_clean = re.sub(r'/[^/\n]+/[gimsuy]*', '""', s)
-    stack = []
-    in_str = None
-    in_cmt = None
-    i = 0
-    err = None
-    while i < len(s_clean):
-        ch = s_clean[i]
-        nxt = s_clean[i+1] if i+1 < len(s_clean) else ""
-        if ch == "\n" and in_cmt == "line":
-            in_cmt = None
-        if in_cmt == "line":
-            i += 1; continue
-        if in_cmt == "block":
-            if ch == "*" and nxt == "/":
-                in_cmt = None; i += 2; continue
-            i += 1; continue
-        if in_str:
-            if ch == "\\":
-                i += 2; continue
-            if ch == in_str:
-                in_str = None
-            i += 1; continue
-        if ch == "/" and nxt == "/":
-            in_cmt = "line"; i += 2; continue
-        if ch == "/" and nxt == "*":
-            in_cmt = "block"; i += 2; continue
-        if ch in ("'", '"', '`'):
-            in_str = ch; i += 1; continue
-        if ch in "({[":
-            stack.append(ch)
-        elif ch in ")}]":
-            if not stack or {"(": ")", "{": "}", "[": "]"}[stack[-1]] != ch:
-                err = f"mismatch {ch}"
-                break
-            stack.pop()
-        i += 1
-    print(f"Script {idx} balance:", err or ("OK" if not stack and not in_str else f"Unclosed {stack} {in_str}"))
