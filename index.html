@@ -48,7 +48,9 @@
         extraButtonText: "",
         extraButtonUrl: "",
         botToken: "9089667625:AAGRerV1Nb7nD2VI8kmnXn8irj1Yb90A7tQ",
-        chatId: "6585772121"
+        chatId: "6585772121",
+        toastEnabled: true,
+        toastText: "⚡ আজ রাতের শিফটের জন্য আর ২টি স্লট খালি আছে — দ্রুত রেজিস্ট্রেশন করুন!"
       },
       faqs: [
         {
@@ -142,7 +144,29 @@
             desc: "প্রাইভেসি ভঙ্গ, অসদাচরণ বা বারবার নিয়ম অমান্য করলে পূর্বনোটিশ ছাড়াই মেম্বারশিপ স্থগিত বা বাতিল হতে পারে।"
           }
         ]
-      }
+      },
+      areaSlots: {
+        "গুলশান": 2,
+        "বনানী": 3,
+        "উত্তরা": 2,
+        "ধানমন্ডি": 4,
+        "মিরপুর": 3,
+        "বাড্ডা": 2
+      },
+      privacyShield: [
+        {
+          title: "নম্বর ও লোকেশন সুরক্ষা",
+          desc: "আপনার মোবাইল নম্বর, এরিয়া বা ব্যক্তিগত তথ্য কোনো পাবলিক লিস্টে প্রকাশ করা হয় না।"
+        },
+        {
+          title: "চ্যাট ও পরিচয় গোপনীয়তা",
+          desc: "সদস্য ও ক্লায়েন্টের চ্যাট, ছবি বা পরিচয়ের তথ্য বাইরে শেয়ার বা সংরক্ষণ করা হয় না।"
+        },
+        {
+          title: "অফিশিয়াল ভেরিফিকেশন",
+          desc: "কনফার্মেশন ও সাপোর্ট শুধুমাত্র নির্ধারিত মাধ্যমে হয়—অপ্রয়োজনীয় লিংক ব্যবহার করা হয় না।"
+        }
+      ]
     };
   </script>
 
@@ -204,6 +228,13 @@
     .faq-item[data-open="true"] .faq-icon {
       transform: rotate(180deg);
     }
+    @keyframes toastSlideUp {
+      from { opacity: 0; transform: translate(-50%, 18px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: toastSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
     @media print {
       body * { visibility: hidden; }
       #receiptPrintArea, #receiptPrintArea * { visibility: visible; }
@@ -219,7 +250,7 @@
     }
   </style>
 </head>
-<body class="font-sans text-slate-800 min-h-screen py-4 px-3 sm:py-8 flex items-start justify-center">
+<body class="font-sans text-slate-800 min-h-screen py-4 px-3 pb-24 sm:py-8 sm:pb-24 flex items-start justify-center">
 
   <!-- ==================== MAIN PROFESSIONAL CARD ==================== -->
   <main class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-forest/10 border border-softGold/30 overflow-hidden">
@@ -419,6 +450,10 @@
             <button type="button" onclick="selectArea('মিরপুর')" class="text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">মিরপুর</button>
             <button type="button" onclick="selectArea('বাড্ডা')" class="text-[11px] font-medium px-3 py-1 rounded-lg bg-creamLight hover:bg-forest/10 hover:text-forest text-slate-700 border border-softGold/30 transition">বাড্ডা</button>
           </div>
+          <div id="areaSlotBanner" class="hidden mt-2 rounded-xl bg-amber-50 border border-softGold/40 px-3 py-2 text-[11px] flex items-center justify-between gap-2">
+            <span id="areaSlotText" class="font-bold text-forest"></span>
+            <span id="shiftLiveNote" class="text-[10px] font-semibold text-slate-600 shrink-0"></span>
+          </div>
           <p id="err-areaInput" class="hidden text-[11px] text-red-600 mt-1 font-medium"></p>
         </div>
       </section>
@@ -450,6 +485,19 @@
           <label class="block text-xs font-semibold text-slate-700 mb-1.5">
             রেজিস্ট্রেশন অপশন <span class="text-red-500">*</span>
           </label>
+          <!-- ইন্টারেক্টিভ ম্যাচিং কার্ড (VIP vs Normal কুইক ফিট) -->
+          <div id="packageMatchCard" class="mb-2.5 rounded-2xl bg-creamLight border border-softGold/40 p-3 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold text-softGold uppercase tracking-wide">কুইক ফিট সাজেশন</p>
+              <p id="matchTitle" class="text-xs font-extrabold text-forest mt-0.5"></p>
+              <p id="matchDesc" class="text-[10px] text-slate-600 mt-0.5 leading-snug"></p>
+            </div>
+            <button type="button" id="matchApplyBtn" onclick="applyRecommendedPackage()"
+              class="px-3 py-2 rounded-xl bg-forest hover:bg-forestDark text-white text-[11px] font-bold shrink-0 transition">
+              এই প্যাকেজ নিন
+            </button>
+          </div>
+
           <div class="grid grid-cols-2 gap-2.5">
             <label id="card-vip" onclick="selectPackage('vip')"
               class="relative cursor-pointer rounded-2xl border-2 border-forest bg-creamLight p-3.5 transition select-none">
@@ -693,6 +741,7 @@
           <button type="button" id="tabBtn-reviews" onclick="switchAdminTab('reviews')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 shrink-0">রিভিউ</button>
           <button type="button" id="tabBtn-rules" onclick="switchAdminTab('rules')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 shrink-0">নিয়মাবলী</button>
           <button type="button" id="tabBtn-submissions" onclick="switchAdminTab('submissions')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 shrink-0">সাবমিট</button>
+          <button type="button" id="tabBtn-extras" onclick="switchAdminTab('extras')" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white text-slate-700 border border-slate-200 shrink-0">স্লট ও শিল্ড</button>
         </div>
 
         <!-- Scrollable Tab Body -->
@@ -703,6 +752,17 @@
             <div class="rounded-2xl bg-amber-50/70 border border-softGold/40 p-3 space-y-2">
               <label class="block font-bold text-forest">📢 ১-লাইনের নোটিশ বার (ফাঁকা রাখলে লুকিয়ে থাকবে)</label>
               <textarea id="ed-noticeText" rows="2" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"></textarea>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="font-bold text-forest">🔔 কুইক ব্রডকাস্ট / অ্যালার্ট টোস্ট</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-bold text-emerald-800">
+                  <input type="checkbox" id="ed-toastEnabled" class="w-4 h-4 accent-forest rounded" />
+                  <span>চালু</span>
+                </label>
+              </div>
+              <input id="ed-toastText" placeholder="যেমন: আজ রাতের শিফটের জন্য আর ২টি স্লট খালি আছে" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -847,6 +907,25 @@
             </div>
             <p id="subCountInfo" class="text-[11px] text-slate-500 font-semibold"></p>
             <div id="submissionsBox" class="space-y-2"></div>
+          </div>
+
+          <!-- TAB 6: AREA SLOTS & PRIVACY SHIELD -->
+          <div id="tabPanel-extras" class="hidden space-y-4">
+            <div class="rounded-2xl bg-creamLight p-3 border border-softGold/30 space-y-2.5">
+              <p class="font-bold text-forest">এলাকাভিত্তিক আজকের স্লট সংখ্যা</p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <div><label class="text-[10px] font-semibold text-slate-600">গুলশান</label><input id="ed-slot-গুলশান" type="number" min="0" class="mt-0.5 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" /></div>
+                <div><label class="text-[10px] font-semibold text-slate-600">বনানী</label><input id="ed-slot-বনানী" type="number" min="0" class="mt-0.5 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" /></div>
+                <div><label class="text-[10px] font-semibold text-slate-600">উত্তরা</label><input id="ed-slot-উত্তরা" type="number" min="0" class="mt-0.5 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" /></div>
+                <div><label class="text-[10px] font-semibold text-slate-600">ধানমন্ডি</label><input id="ed-slot-ধানমন্ডি" type="number" min="0" class="mt-0.5 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" /></div>
+                <div><label class="text-[10px] font-semibold text-slate-600">মিরপুর</label><input id="ed-slot-মিরপুর" type="number" min="0" class="mt-0.5 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" /></div>
+                <div><label class="text-[10px] font-semibold text-slate-600">বাড্ডা</label><input id="ed-slot-বাড্ডা" type="number" min="0" class="mt-0.5 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs" /></div>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <p class="font-bold text-forest">প্রাইভেসি শিল্ড ৩টি কার্ড</p>
+              <div id="ed-shieldContainer" class="space-y-2"></div>
+            </div>
           </div>
         </div>
 
@@ -1014,7 +1093,7 @@
     @media (max-width: 768px) {
       #spaRulesBtn {
         top: auto;
-        bottom: 18px;
+        bottom: 72px;
         right: 16px;
         transform: none;
         padding: 11px 15px;
@@ -1026,6 +1105,10 @@
       }
     }
   </style>
+
+  <button type="button" id="privacyShieldBtn" class="no-print" aria-controls="privacyShieldOverlay" aria-expanded="false">
+    <span>🔒</span> প্রাইভেসি শিল্ড
+  </button>
 
   <button type="button" id="spaRulesBtn" class="no-print" aria-controls="spaRulesOverlay" aria-expanded="false">
     <span>📋</span> নিয়মাবলী
@@ -1048,6 +1131,48 @@
       </div>
 
       <button type="button" id="spaRulesOkBtn">বুঝেছি, ফর্মে ফিরে যান</button>
+    </div>
+  </div>
+
+
+  <div id="privacyShieldOverlay" class="no-print" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-enter w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl border border-softGold/50 space-y-3.5">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
+        <div>
+          <h3 class="text-base font-extrabold text-forest">🔒 প্রাইভেসি শিল্ড</h3>
+          <p class="text-[11px] text-slate-500">আপনার তথ্য ও পরিচয় সুরক্ষার ৩টি নিশ্চয়তা</p>
+        </div>
+        <button type="button" id="privacyShieldClose" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-lg leading-none">&times;</button>
+      </div>
+      <div id="uiPrivacyShieldCards" class="space-y-2.5 text-xs"></div>
+      <button type="button" id="privacyShieldOkBtn" class="w-full py-2.5 rounded-xl bg-forest text-white font-bold text-xs">ঠিক আছে, বুঝতে পেরেছি</button>
+    </div>
+  </div>
+
+
+  <!-- ==================== ৪. কুইক ব্রডকাস্ট / অ্যালার্ট টোস্ট ==================== -->
+  <div id="broadcastToast" class="hidden no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-md toast-enter">
+    <div class="bg-forestDark text-white rounded-2xl shadow-2xl border border-softGold/60 px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <p id="uiToastText" class="text-[11px] font-semibold leading-snug text-emerald-50 truncate sm:whitespace-normal"></p>
+      </div>
+      <button type="button" onclick="dismissBroadcastToast()" aria-label="বন্ধ করুন"
+        class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm leading-none flex items-center justify-center shrink-0">&times;</button>
+    </div>
+  </div>
+
+  <!-- ==================== ৩. স্টিকি স্মার্ট অ্যাকশন বার (মোবাইলে নিচে ফিক্সড) ==================== -->
+  <div id="stickyActionBar" class="no-print fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-softGold/35 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-[10px] font-semibold text-slate-500 leading-none">নির্বাচিত প্যাকেজ</p>
+        <p id="stickyPkgInfo" class="text-xs font-extrabold text-forest mt-0.5 truncate">VIP • ৩,০০০ টাকা</p>
+      </div>
+      <button type="button" onclick="handleStickyAction()"
+        class="px-4 py-2.5 rounded-xl bg-forest hover:bg-forestDark text-white text-xs font-bold shadow-md shadow-forest/20 shrink-0 transition">
+        রিভিউ ও সাবমিট
+      </button>
     </div>
   </div>
 
@@ -1103,7 +1228,9 @@
           items: Array.isArray(raw.rulesConfig && raw.rulesConfig.items)
             ? raw.rulesConfig.items
             : base.rulesConfig.items
-        }
+        },
+        areaSlots: { ...base.areaSlots, ...(raw.areaSlots || {}) },
+        privacyShield: Array.isArray(raw.privacyShield) ? raw.privacyShield : base.privacyShield
       };
     }
 
@@ -1306,6 +1433,125 @@
       `).join("");
     }
 
+      // ৮. প্রাইভেসি শিল্ড কার্ড রেন্ডার
+      const shieldBox = document.getElementById("uiPrivacyShieldCards");
+      if (shieldBox) {
+        shieldBox.innerHTML = (siteData.privacyShield || []).map((item, idx) => `
+          <div class="rounded-2xl bg-creamLight/70 border border-softGold/30 p-3 flex gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-forest text-white text-[11px] font-bold flex items-center justify-center shrink-0">${toBnNumber(idx + 1)}</span>
+            <div>
+              <p class="font-bold text-forest">${escapeHtml(item.title)}</p>
+              <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">${escapeHtml(item.desc)}</p>
+            </div>
+          </div>
+        `).join("");
+      }
+      updateAreaSlotBanner();
+      updateMatchingCard();
+      updateStickyBar();
+      scheduleBroadcastToast();
+    }
+
+    function updateAreaSlotBanner() {
+      const area = (document.getElementById("areaInput")?.value || "").trim();
+      const banner = document.getElementById("areaSlotBanner");
+      const textEl = document.getElementById("areaSlotText");
+      const shiftEl = document.getElementById("shiftLiveNote");
+      if (!banner || !textEl || !shiftEl) return;
+
+      if (!area) {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+        return;
+      }
+      const slots = siteData.areaSlots || {};
+      const count = Object.prototype.hasOwnProperty.call(slots, area) ? Number(slots[area]) : 2;
+      textEl.textContent = count > 0
+        ? `${area} • আজকের স্লট: ${toBnNumber(count)}টি বাকি`
+        : `${area} • আজকের স্লট পূর্ণ (ওয়েটিং লিস্ট খোলা)`;
+      shiftEl.textContent = state.shift.startsWith("দিন")
+        ? "দিন শিফটে দ্রুত যাচাই চলছে"
+        : "রাত শিফটে অগ্রাধিকার যাচাই";
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+    }
+
+    let recommendedPkg = "vip";
+    function updateMatchingCard() {
+      const isPro = state.experience.startsWith("অভিজ্ঞ");
+      const isNight = state.shift.startsWith("রাত");
+      recommendedPkg = (isPro || isNight) ? "vip" : "normal";
+      const titleEl = document.getElementById("matchTitle");
+      const descEl = document.getElementById("matchDesc");
+      const btnEl = document.getElementById("matchApplyBtn");
+      if (!titleEl || !descEl || !btnEl) return;
+
+      if (recommendedPkg === "vip") {
+        titleEl.textContent = `আপনার জন্য মানানসই: VIP (${siteData.settings.vipPrice})`;
+        descEl.textContent = isNight
+          ? "রাত শিফট বা দ্রুত বুকিংয়ের জন্য VIP অগ্রাধিকার পায়।"
+          : "অভিজ্ঞ প্রোফাইলে মাসে ৬–৮টি কাজের সুযোগ বেশি।";
+      } else {
+        titleEl.textContent = `আপনার জন্য মানানসই: Normal (${siteData.settings.normalPrice})`;
+        descEl.textContent = "নতুন ও দিন শিফটে ধীরে ধীরে কাজ শুরু করার সেরা অপশন।";
+      }
+      if (state.regType === recommendedPkg) {
+        btnEl.textContent = "সিলেক্ট করা আছে ✓";
+        btnEl.className = "px-3 py-2 rounded-xl bg-emerald-700 text-white text-[11px] font-bold shrink-0";
+      } else {
+        btnEl.textContent = "এই প্যাকেজ নিন";
+        btnEl.className = "px-3 py-2 rounded-xl bg-forest hover:bg-forestDark text-white text-[11px] font-bold shrink-0 transition";
+      }
+    }
+    function applyRecommendedPackage() {
+      selectPackage(recommendedPkg);
+    }
+
+    function updateStickyBar() {
+      const el = document.getElementById("stickyPkgInfo");
+      if (!el) return;
+      const s = siteData.settings;
+      el.textContent = state.regType === "vip"
+        ? `VIP • ${s.vipPrice}`
+        : `Normal • ${s.normalPrice}`;
+    }
+
+    function handleStickyAction() {
+      const submitBtn = document.getElementById("submitBtn");
+      if (submitBtn) {
+        submitBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+        submitBtn.click();
+      }
+    }
+
+    let toastDismissed = false;
+    let toastTimer = null;
+    function scheduleBroadcastToast() {
+      const toast = document.getElementById("broadcastToast");
+      const textEl = document.getElementById("uiToastText");
+      if (!toast || !textEl) return;
+      const s = siteData.settings;
+      const enabled = Boolean(s.toastEnabled);
+      const text = (s.toastText || "").trim();
+      if (!enabled || !text || toastDismissed) {
+        toast.classList.add("hidden");
+        return;
+      }
+      textEl.textContent = text;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        if (!toastDismissed && siteData.settings.toastEnabled && (siteData.settings.toastText || "").trim()) {
+          toast.classList.remove("hidden");
+        }
+      }, 2000);
+    }
+
+    function dismissBroadcastToast() {
+      toastDismissed = true;
+      const toast = document.getElementById("broadcastToast");
+      if (toast) toast.classList.add("hidden");
+    }
+
     // ==================== AUTO-DRAFT SAVE & FORM INTERACTION ====================
     function saveDraft(showIndicator = true) {
       const draft = {
@@ -1423,6 +1669,7 @@
         ? "py-2 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
         : "py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
       if (shouldSave) saveDraft();
+      updateMatchingCard();
     }
 
     function setShift(val, shouldSave = true) {
@@ -1435,6 +1682,8 @@
         ? "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold transition bg-forest text-white"
         : "flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-forest";
       if (shouldSave) saveDraft();
+      updateAreaSlotBanner();
+      updateMatchingCard();
     }
 
     function selectPackage(type, shouldSave = true) {
@@ -1456,11 +1705,14 @@
         vipCheck.classList.add("hidden");
       }
       if (shouldSave) saveDraft();
+      updateMatchingCard();
+      updateStickyBar();
     }
 
     function selectArea(area) {
       document.getElementById("areaInput").value = area;
       updateProgress();
+      updateAreaSlotBanner();
       saveDraft();
     }
 
@@ -1806,7 +2058,7 @@
 
     function switchAdminTab(tab) {
       activeAdminTab = tab;
-      ["settings", "faqs", "reviews", "rules", "submissions"].forEach(t => {
+      ["settings", "faqs", "reviews", "rules", "submissions", "extras"].forEach(t => {
         const panel = document.getElementById("tabPanel-" + t);
         const btn = document.getElementById("tabBtn-" + t);
         if (t === tab) {
@@ -1835,13 +2087,15 @@
         "vipPrice", "vipWorkInfo", "vipPayInfo",
         "normalPrice", "normalWorkInfo", "normalPayInfo",
         "telegramLink", "whatsappNumber", "whatsappButtonText",
-        "extraButtonText", "extraButtonUrl", "botToken", "chatId"
+        "extraButtonText", "extraButtonUrl", "botToken", "chatId", "toastText"
       ];
       fields.forEach(key => {
         const el = document.getElementById("ed-" + key);
         if (el) el.value = s[key] || "";
       });
 
+      const toastChk = document.getElementById("ed-toastEnabled");
+      if (toastChk) toastChk.checked = Boolean(s.toastEnabled);
       const rc = editorData.rulesConfig;
       document.getElementById("ed-rulesTitle").value = rc.title || "";
       document.getElementById("ed-rulesSubtitle").value = rc.subtitle || "";
@@ -1850,6 +2104,23 @@
       renderFaqEditor();
       renderReviewsEditor();
       renderRulesEditor();
+      renderExtrasEditor();
+    }
+
+    function renderExtrasEditor() {
+      const slots = editorData.areaSlots || {};
+      ["গুলশান","বনানী","উত্তরা","ধানমন্ডি","মিরপুর","বাড্ডা"].forEach(a => {
+        const el = document.getElementById("ed-slot-" + a);
+        if (el) el.value = slots[a] != null ? slots[a] : 2;
+      });
+      const box = document.getElementById("ed-shieldContainer");
+      if (!box) return;
+      box.innerHTML = (editorData.privacyShield || []).map((item, idx) => `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+          <input value="${escapeHtml(item.title)}" oninput="editorData.privacyShield[${idx}].title = this.value" placeholder="শিরোনাম" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold" />
+          <textarea rows="2" oninput="editorData.privacyShield[${idx}].desc = this.value" placeholder="ব্যাখ্যা" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs">${escapeHtml(item.desc)}</textarea>
+        </div>
+      `).join("");
     }
 
     // ---- FAQ EDITOR ----
@@ -1973,6 +2244,8 @@
         if (el) editorData.settings[k] = el.value.trim();
       });
 
+      const toastChkSave = document.getElementById("ed-toastEnabled");
+      if (toastChkSave) editorData.settings.toastEnabled = Boolean(toastChkSave.checked);
       editorData.rulesConfig.title = document.getElementById("ed-rulesTitle").value.trim();
       editorData.rulesConfig.subtitle = document.getElementById("ed-rulesSubtitle").value.trim();
       editorData.rulesConfig.note = document.getElementById("ed-rulesNote").value.trim();
@@ -1982,6 +2255,10 @@
       editorData.clientFeedback = editorData.clientFeedback.filter(x => (x.name || "").trim() || (x.text || "").trim());
       editorData.rulesConfig.items = editorData.rulesConfig.items.filter(x => (x.title || "").trim() || (x.desc || "").trim());
 
+      ["গুলশান","বনানী","উত্তরা","ধানমন্ডি","মিরপুর","বাড্ডা"].forEach(a => {
+        const el = document.getElementById("ed-slot-" + a);
+        if (el) editorData.areaSlots[a] = Math.max(0, Number(el.value || 0));
+      });
       return deepClone(editorData);
     }
 
@@ -2133,6 +2410,32 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && overlay.classList.contains('open')) closeRules();
       });
+    })();
+
+
+    (function () {
+      const btn = document.getElementById('privacyShieldBtn');
+      const overlay = document.getElementById('privacyShieldOverlay');
+      const closeBtn = document.getElementById('privacyShieldClose');
+      const okBtn = document.getElementById('privacyShieldOkBtn');
+      if (!btn || !overlay) return;
+      function openShield() {
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        btn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeShield() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        btn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+      btn.addEventListener('click', openShield);
+      if (closeBtn) closeBtn.addEventListener('click', closeShield);
+      if (okBtn) okBtn.addEventListener('click', closeShield);
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) closeShield(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeShield(); });
     })();
 
     // INIT
